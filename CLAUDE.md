@@ -2,6 +2,14 @@
 
 Bachelorarbeit: Vergleich der Scala Effect-Systems Futures, Cats Effect und Kyo
 nach Typsicherheit, Code-Umfang und Kombinierbarkeit von Effekten. Exposé: `src/expose-scala-effect-systems.pdf`.
+Überblick (Forschungsfrage, Ausbaustufen, Metriken): `README.md`.
+
+## Wichtig fürs Implementieren
+
+- Fachlogik in allen drei Varianten (Futures, Cats Effect, Kyo) identisch halten, sonst sind die Metriken nicht vergleichbar.
+- Kyo ist Release Candidate: Version fest pinnen, keine Updates ohne Rückfrage.
+- Future dient als Nullpunkt. Fehlende Cancellation wird nicht bewertet.
+- Code mit scalafmt formatieren, bevor Zeilen gezählt werden.
 
 ## Ordner
 
