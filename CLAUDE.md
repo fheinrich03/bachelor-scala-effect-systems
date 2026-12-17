@@ -1,8 +1,9 @@
 # CLAUDE.md
 
 Bachelorarbeit: Vergleich der Scala Effect-Systems Futures, Cats Effect und Kyo
-nach Typsicherheit, Code-Umfang und Kombinierbarkeit von Effekten. Exposé: `src/expose-scala-effect-systems.pdf`.
+nach Typsicherheit, Code-Umfang und Kombinierbarkeit von Effekten. Exposé: `src/expose/expose-scala-effect-systems.pdf`.
 Überblick (Forschungsfrage, Ausbaustufen, Metriken): `README.md`.
+Index mit Stand und wichtigsten Dateien: @ai-context.md (bei Änderungen am Stand mitpflegen).
 
 ## Wichtig fürs Implementieren
 

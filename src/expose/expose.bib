@@ -1,0 +1,257 @@
+% Reference list for the thesis proposal -- biblatex/biber, authoryear (Harvard)
+%
+% CITING IN TEXT (natbib compatibility mode, usable unchanged):
+%   Paraphrase:      \citep[cf.][p.~19f.]{key}
+%   Direct quote:    "wording" \citep[][p.~8]{key}
+%   In running text: \citet[p.~12]{key} shows that ...
+%
+% RULES that have proven useful:
+%   - ALWAYS verify numbers in the original PDF, never from search-engine
+%     snippets. (The /beleg-check skill does this automatically.)
+%   - Always give a page number.
+%   - Mark association/vendor studies in the text ("according to a survey by
+%     association X"), don't present them as neutral evidence.
+%   - Give URLs via the native `url` + `urldate` fields (not via `note` +
+%     manual \href) -- biblatex/biber automatically renders a clickable
+%     "URL: ... [visited on: ...]" line in the bibliography.
+
+% ---------------------------------------------------------------------------
+% TEMPLATE: study / report / whitepaper (online)
+% ---------------------------------------------------------------------------
+% @techreport{key,
+%   author      = {Last, First and Last, First},
+%   title       = {Title of the Study. Subtitle},
+%   institution = {Publishing Organization},
+%   address     = {Location},
+%   year        = {2025},
+%   url         = {https://full.url/document.pdf},
+%   urldate     = {YYYY-MM-DD}
+% }
+
+% ---------------------------------------------------------------------------
+% TEMPLATE: journal article
+% ---------------------------------------------------------------------------
+% @article{key,
+%   author  = {Last, First},
+%   title   = {Title of the Article},
+%   journal = {Journal Name},
+%   volume  = {12},
+%   number  = {3},
+%   pages   = {90--100},
+%   year    = {2024}
+% }
+
+% ---------------------------------------------------------------------------
+% TEMPLATE: book
+% ---------------------------------------------------------------------------
+% @book{key,
+%   author    = {Last, First},
+%   title     = {Title of the Book},
+%   edition   = {3},
+%   publisher = {Publisher},
+%   address   = {Location},
+%   year      = {2023}
+% }
+
+% ===========================================================================
+% SOURCES FOR THE EXPOSE DRAFT -- Future vs. Cats Effect vs. Kyo
+% Durch /beleg-check gegengeprueft am 2026-10-21 (Felix Heinrich + Claude).
+%
+% Geprueft wurden: Titel/Autor/Jahr/Status direkt im Original (GitHub via
+% `gh issue view`/`gh repo view`, Blogposts via WebFetch des Originaltexts,
+% PDFs seitenweise gelesen). Entfernt wurden zwei Eintraege, die der Check
+% nicht bestaetigen konnte: "geekabyte2018" (die beiden einschlaegigen
+% geekAbyte-Posts verlinken nur noch auf laengst abgeschaltete Twitter-
+% Moments, kein eigener Fliesstext mehr vorhanden -- nicht nachpruefbar) und
+% "scala_contributors_2022" (contributors.scala-lang.org war zum
+% Pruefzeitpunkt nicht erreichbar, Thread-Titel war ohnehin nur geraten --
+% durch die bereits verifizierte VirtusLab-Quelle ersetzt, die dieselbe
+% Future-Cancellation-Aussage woertlich belegt). Verbleibende offene Punkte
+% sind einzeln mit "noch zu verifizieren" markiert. Details: siehe
+% context/thema/recherche/virtuslab-abgrenzung.md,
+% context/thema/recherche/faktencheck-und-machbarkeit.md,
+% context/thema/recherche/metriken-methodik.md und
+% context/thema/recherche/praezedenz-thesisarbeiten.md.
+% ===========================================================================
+
+@misc{kyo_readme,
+  author  = {{getkyo/kyo}},
+  title   = {Kyo -- Toolkit for Scala Development},
+  year    = {2026},
+  note    = {GitHub-Repository, README. Release-Candidate-Stand gegengeprueft via \texttt{gh release list}: neuester Tag \texttt{v1.0.0-RC7} (veroeffentlicht 2026-09-28), noch keine 1.0-Version. Repository erstellt 2022-03-08, erster Release Candidate Richtung 1.0 (\texttt{v1.0-RC1}, "A New Era of Simplicity and Stability") veroeffentlicht 2025-07-11 -- beides gegengeprueft via \texttt{gh repo view}/\texttt{gh release view}. Sterne-Zahl gegengeprueft via \texttt{gh repo view}: 821 (Stand 21.10.2026)},
+  url     = {https://github.com/getkyo/kyo},
+  urldate = {2026-10-21}
+}
+
+@misc{cats_effect_github_repo,
+  author  = {{typelevel/cats-effect}},
+  title   = {cats-effect -- The Pure Asynchronous Runtime for Scala},
+  year    = {2026},
+  note    = {Sterne-Zahl gegengeprueft via \texttt{gh repo view}: 2.245 (Stand 21.10.2026), zum Vergleich mit Kyos 821 Sternen (\texttt{kyo\_readme})},
+  url     = {https://github.com/typelevel/cats-effect},
+  urldate = {2026-10-21}
+}
+
+@inproceedings{kiselyov2013extensible,
+  author    = {Kiselyov, Oleg and Sabry, Amr and Swords, Cameron},
+  title     = {Extensible Effects: An Alternative to Monad Transformers},
+  booktitle = {Haskell'13: Proceedings of the 2013 ACM SIGPLAN Symposium on Haskell},
+  pages     = {59--70},
+  year      = {2013},
+  doi       = {10.1145/2503778.2503791},
+  note      = {Titel, Venue (Haskell'13, Boston, MA) und DOI direkt im PDF-Titelblatt gegengeprueft},
+  url       = {https://okmij.org/ftp/Haskell/extensible/exteff.pdf},
+  urldate   = {2026-10-21}
+}
+
+@misc{bogard_boilerplate,
+  author  = {Bogard, Guillaume},
+  title   = {Functional Error Handling with Monads, Monad Transformers and Cats MTL},
+  year    = {2020},
+  note    = {Praktiker-Blogpost; Autor/Titel/Datum direkt auf der Seite gegengeprueft. Woertliches Zitat zum Boilerplate-Befund: "stacking monad transformers in Scala require a shocking amount of boilerplate, leading developers to the idea that maybe they should drop monad transformers altogether." Ersetzt den fruehren Platzhalter-Eintrag "Bogard, Jimmy", der auf einer Verwechslung beruhte -- der tatsaechliche Autor ist Guillaume Bogard},
+  url     = {https://guillaumebogard.dev/posts/functional-error-handling/},
+  urldate = {2026-10-21}
+}
+
+@misc{virtuslab2026_teil1,
+  author  = {{VirtusLab}},
+  title   = {Comparing Effect Systems in Scala -- Part 1: The Problem and Future},
+  year    = {2026},
+  note    = {Woertliches Zitat zur fehlenden \texttt{Future}-Cancellation, direkt auf der Seite gegengeprueft: "Outside of shutting down the Executor underlying the ExecutionContext used by all of our components, we have no way to interrupt or cancel tasks waiting on I/O and therefore one of our requirements cannot be fulfilled reliably."},
+  url     = {https://virtuslab.com/blog/scala/comparing-effect-systems-in-scala},
+  urldate = {2026-10-21}
+}
+
+@misc{virtuslab2026_teil2,
+  author  = {{VirtusLab}},
+  title   = {Comparing Effect Systems in Scala -- Part 2: Cats Effect and ZIO},
+  year    = {2026},
+  note    = {Enthaelt nur die unbelegte Behauptung "They represent the most widely adopted effect system in the Scala ecosystem", OHNE Prozentzahl/Umfragequelle -- direkt auf der Seite gegengeprueft. Fuer die tatsaechliche Nutzungszahl siehe stattdessen \texttt{virtuslab\_scala\_survey\_2026}, nicht diesen Eintrag},
+  url     = {https://virtuslab.com/blog/scala/comparing-effect-systems-in-scala-cats-effect-and-zio},
+  urldate = {2026-10-21}
+}
+
+@misc{virtuslab2026_teil3,
+  author  = {{VirtusLab}},
+  title   = {Comparing Effect Systems in Scala -- Part 3: Kyo, Gears, and Ox},
+  year    = {2026},
+  note    = {Fuenf Vergleichsdimensionen (Ergonomics, Type safety, Footguns, Cancellation, Maturity) sowie Zitate ("the choice between them is largely one of taste and team experience"; Interessenkonflikt-Eingestaendnis zu Ox als VirtusLabs eigener Bibliothek) direkt auf der Seite gegengeprueft},
+  url     = {https://virtuslab.com/blog/scala/comparing-effect-systems-in-scala-kyo-gears-and-ox},
+  urldate = {2026-10-21}
+}
+
+@misc{virtuslab_cloc_analysis,
+  author  = {Biały, Łukasz},
+  title   = {comparing-effect-systems (Begleit-Repository zur VirtusLab-Blogserie)},
+  year    = {2026},
+  note    = {Eigene \texttt{cloc}-v2.10-Analyse (Felix Heinrich, 21.10.2026) des Commits \texttt{6a1ed30} (2026-03-02): \texttt{kyo.scala} 69~LOC (längste von sechs Low-Level-Implementierungen), \texttt{kyo-high.scala} 50~LOC (Rang 5 von 7 High-Level-Implementierungen), verglichen mit \texttt{ox.scala} (48~LOC) bzw. \texttt{ox-high.scala} (44~LOC) als jeweils kürzester Implementierung},
+  url     = {https://github.com/lbialy/comparing-effect-systems},
+  urldate = {2026-10-18}
+}
+
+@techreport{lux2021,
+  author      = {Lux, Konrad},
+  title       = {Vergleich der Programmiersprache Rust mit C und Java anhand einer prototypischen Implementierung eines Webservers},
+  institution = {Hochschule Mittweida, University of Applied Sciences},
+  year        = {2021},
+  note        = {Bachelorarbeit. Titel wortgetreu vom PDF-Titelblatt uebernommen; Zitat auf S.~52 woertlich im PDF gegengeprueft: "Diese Zahl kann zwar durch kürzere oder ausführlichere Konstrukte beeinflusst werden. Im vorliegenden Fall ist dieses Problem aber nicht relevant, da alle drei Implementierungen von dem selben Programmierer stammen und damit grundlegend ähnlich programmiert und formatiert sind."},
+  url         = {https://monami.hs-mittweida.de/files/13427/BA_Lux.pdf},
+  urldate     = {2026-10-21}
+}
+
+@article{green_petre_1996,
+  author  = {Green, Thomas R. G. and Petre, Marian},
+  title   = {Usability Analysis of Visual Programming Environments: A `Cognitive Dimensions' Framework},
+  journal = {Journal of Visual Languages \& Computing},
+  volume  = {7},
+  number  = {2},
+  pages   = {131--174},
+  year    = {1996},
+  doi     = {10.1006/jvlc.1996.0009},
+  note    = {Bibliografische Angaben (Band/Heft/Seiten/DOI) gegengeprueft (dblp, ScienceOpen)}
+}
+
+@inproceedings{clarke2005,
+  author    = {Clarke, Steven},
+  title     = {Describing and Measuring API Usability with the Cognitive Dimensions},
+  booktitle = {Cognitive Dimensions of Notations: 10th Anniversary Workshop},
+  pages     = {131--132},
+  year      = {2005},
+  note      = {Ersetzt den fruehren Eintrag "clarke2004" (Dr. Dobb's Journal, Mai 2004, totes Link-Ziel nach Einstellung der Publikation). Gleicher Autor, inhaltlich fast identisch (dieselben zwoelf Dimensionen -- Abstraction Level, Learning Style, Working Framework, Work-Step Unit, Progressive Evaluation, Premature Commitment, Penetrability, API Elaboration, API Viscosity, Consistency, Role Expressiveness, Domain Correspondence --, direkt im PDF gegengeprueft), aber mit tatsaechlich auffindbaren Seitenzahlen. Venue/Jahr/Seitenzahlen zusaetzlich bestaetigt durch Murphy-Hill et al., "Discovering API Usability Problems at Scale" (WAPI'18), deren Literaturverzeichnis denselben Beitrag mit identischer Seitenangabe (131--132) fuehrt},
+  url       = {https://www.cl.cam.ac.uk/~afb21/CognitiveDimensions/workshop2005/Clarke_position_paper.pdf},
+  urldate   = {2026-10-22}
+}
+
+@techreport{hakansson_badran_2016,
+  author      = {Håkansson, Jesper and Badran, Sherief},
+  title       = {Evaluating Cyclomatic Complexity on Functional JavaScript},
+  institution = {Linnéuniversitetet, Institutionen för datavetenskap},
+  year        = {2016},
+  note        = {Bachelorarbeit, VT 2016. Autorennamen korrigiert (Vorname "Richard" war falsch, korrekt: "Sherief"); Titel/Autoren direkt vom PDF-Deckblatt gegengeprueft. Praezisierung der im Exposé zitierten Kernaussage: laut Abstract ist nicht "zyklomatische Komplexität generell" ungeeignet fuer funktionalen Code, sondern konkret McCabes unveraenderte Standardformel ("McCabe's formula will not be sufficient since it is a formula most suitable for imperative code"); S.~24 (Abschnitt 3.3.1) woertlich gegengeprueft: "all cyclomatic complexity measurements are done by the authors of this thesis [...] it would have been preferable to let measurements be conducted by people external to this project [...] This way of improving the validity of measurements is suggested for a replicated study."},
+  url         = {https://www.diva-portal.org/smash/get/diva2:955893/FULLTEXT01.pdf},
+  urldate     = {2026-10-21}
+}
+
+@inproceedings{nanz_et_al_2013,
+  author    = {Nanz, Sebastian and West, Scott and Soares da Silveira, Kaue and Meyer, Bertrand},
+  title     = {Benchmarking Usability and Performance of Multicore Languages},
+  booktitle = {Proceedings of the 7th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM 2013)},
+  pages     = {183--192},
+  year      = {2013},
+  url       = {https://arxiv.org/abs/1302.2837},
+  urldate   = {2026-10-21}
+}
+
+@book{wohlin2012,
+  author    = {Wohlin, Claes and Runeson, Per and Höst, Martin and Ohlsson, Magnus C. and Regnell, Björn and Wesslén, Anders},
+  title     = {Experimentation in Software Engineering},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2012}
+}
+
+@misc{cats_effect_461,
+  author  = {{typelevel/cats-effect GitHub Issue \#461}},
+  title   = {finalizer of `Bracket.guarantee` is not executed upon `fiber.cancel`},
+  year    = {2018},
+  note    = {Titel/Status via \texttt{gh issue view} gegengeprueft: erstellt 2018-12-31, geschlossen 2019-01-01},
+  url     = {https://github.com/typelevel/cats-effect/issues/461},
+  urldate = {2026-10-21}
+}
+
+@misc{cats_effect_4489,
+  author  = {{typelevel/cats-effect GitHub Issue \#4489}},
+  title   = {Possible Issue with Timeout in Cats-Effect 3.6.x which resulted in Http4s Connection Leaks},
+  year    = {2025},
+  note    = {Titel/Status via \texttt{gh issue view} gegengeprueft: erstellt 2025-09-18 von einem Produktionsnutzer (http4s/Hikari-Verbindungslecks nach Upgrade auf 3.6.x), geschlossen 2026-08-24 (knapp 11 Monate offen). Die genaue Fix-PR-Nummer (\#4625) aus den fruehren Recherche-Notizen wurde NICHT erneut verifiziert -- nicht ohne erneute Pruefung uebernehmen},
+  url     = {https://github.com/typelevel/cats-effect/issues/4489},
+  urldate = {2026-10-21}
+}
+
+@misc{skunk_572,
+  author  = {{typelevel/skunk GitHub Issue \#572}},
+  title   = {Pool\$ResourceLeak in ScalaCheck Weaver Suite},
+  year    = {2021},
+  note    = {Titel/Status via \texttt{gh issue view} gegengeprueft (vorheriger Platzhalter-Titel war falsch): erstellt 2021-10-27, Status weiterhin OPEN zum Pruefzeitpunkt 21.10.2026. Via wiederholten ScalaCheck-Eigenschaftstests gefunden, nicht aus einer Portierung der cats-effect-/doobie-Faelle},
+  url     = {https://github.com/typelevel/skunk/issues/572},
+  urldate = {2026-10-21}
+}
+
+@misc{kyo_issue_1820,
+  author  = {{getkyo/kyo GitHub Issue \#1820}},
+  title   = {Scope.acquireRelease Registers the Finalizer After Acquire Returns, Leaking the Resource on Interrupt},
+  year    = {2026},
+  note    = {Titel/Status via \texttt{gh issue view} gegengeprueft (vorheriger Platzhalter-Titel war falsch): erstellt 2026-07-30, geschlossen 2026-09-24},
+  url     = {https://github.com/getkyo/kyo/issues/1820},
+  urldate = {2026-10-21}
+}
+
+@techreport{htw_richtlinie_ai_2024,
+  author      = {Schmidt, C.},
+  title       = {Richtlinie zur Anfertigung einer Abschlussarbeit im Studiengang Angewandte Informatik},
+  institution = {HTW Berlin, Fachbereich 4},
+  year        = {2024},
+  note        = {As of winter term 2024/25. German-language official policy document -- title kept in the original German, as is standard bibliographic practice for citing a source document verbatim},
+  url         = {https://ai.htw-berlin.de/files/Stg/AI/Richtlinie_Abschlussarbeit_AI.pdf},
+  urldate     = {2026-08-31}
+}

@@ -4,7 +4,7 @@
 
 HTW Berlin, FB 4, Angewandte Informatik (B.Sc.) · Felix Heinrich
 Erstgutachter: Prof. Dr.-Ing. Hendrik Gärtner · Zweitgutachter: Prof. Dr. Christian Herta
-Exposé: [`src/expose-scala-effect-systems.pdf`](src/expose-scala-effect-systems.pdf)
+Exposé: [`src/expose/expose-scala-effect-systems.pdf`](src/expose/expose-scala-effect-systems.pdf)
 
 ## Worum geht es
 
@@ -14,6 +14,15 @@ Das ist bisher nur von Kyo selbst belegt. Die Arbeit prüft das mit eigenen Mess
 
 **Forschungsfrage:** Wie unterscheiden sich Futures, Cats Effect und Kyo in Typsicherheit, Code-Umfang und
 Kombinierbarkeit von Effekten, gemessen an einer identisch implementierten Beispielanwendung in fünf Ausbaustufen?
+
+**Sub-Fragen:**
+
+1. Absoluter Code-Umfang je Ansatz und Stufe (bei identischer Fachlogik)
+2. Verteilung der Fehlerklassen je Ansatz und Stufe, besonders Cats Effect vs. Kyo
+3. Zusätzlicher Code beim Übergang zwischen zwei Stufen, besonders Stufe 2 → 3 (Fehler + Nebenläufigkeit)
+   und benötigte Monad-Transformer-Schichten
+4. Bestätigt, relativiert oder widerlegt die Messung Kyos Boilerplate-Versprechen?
+5. *(optional)* Ressourcen-Leck-Rate bei hartem Verbindungsabbruch, Cats Effect vs. Kyo
 
 ## Vorgehen
 
@@ -35,6 +44,31 @@ Ein HTTP-Dienst mit PostgreSQL (Docker Compose, minimales `orders`-Schema) wird 
 
 Optional: Resource-Safety-Testfall (harter DB-Verbindungsabbruch über Toxiproxy) für Cats Effect vs. Kyo.
 
+**Rahmenbedingungen:**
+
+- Future ist der Nullpunkt. Die fehlende Cancellation wird nicht bewertet, Stufe 4 testet Timeout plus Umgang mit der Ressource.
+- Stufe 5 wird zweimal gemessen: mit einem einfachen, für alle gleichen DB-Zugriff und mit der jeweils üblichen Bibliothek
+  (doobie/skunk bzw. Kyos SQL-Modul).
+- Kyo ist Release Candidate: Version zu Beginn fest pinnen.
+- Bias-Gegenmaßnahmen: Kriterien und Taxonomie vor der Implementierung fixieren, externer Review durch eine
+  Scala-erfahrene Person vor der finalen Messung, Abschnitt „Bedrohungen der Validität".
+
+## Zeitplan
+
+| Woche | Inhalt |
+| --- | --- |
+| 1–2 | Grundlagen, Wertesystem (Taxonomie, Rubrik) fixieren, technisches Setup, Review-Person anfragen |
+| 3–6 | Fünf Ausbaustufen in allen drei Varianten, parallel Grundlagen- und Methodik-Kapitel |
+| 5–7 | Entscheidung und ggf. Umsetzung des optionalen Resource-Safety-Tests |
+| 7 | Externer Review |
+| 8 | Finale Metrik-Erhebung |
+| 9–10 | Auswertung, Diskussion, Fazit, Gesamtredaktion |
+
+## Stand
+
+Woche 1 (ab 14.12.2026): Einarbeitung in Scala, Cats Effect und Kyo. Tagesprotokoll in [`log/`](log/),
+offene Aufgaben in [`todo.md`](todo.md).
+
 ## Struktur
 
 | Ordner | Inhalt |
@@ -43,3 +77,5 @@ Optional: Resource-Safety-Testfall (harter DB-Verbindungsabbruch über Toxiproxy
 | `notes/` | Recherche, Erkenntnisse, Erfahrungen |
 | `test/` | Prototyp-Setups zum Ausprobieren |
 | `src/` | Quellen: eigene Dokumente (z. B. Exposé) und Literatur. Nur lesen |
+
+Weitere Dateien: [`todo.md`](todo.md) (offene Aufgaben), [`ai-context.md`](ai-context.md) (Index für KI-Agenten).
