@@ -39,7 +39,3 @@ Datei: `notes/evaluation-framework.md`. Muss laut Exposé **vor** Implementierun
 - [ ] Externe Review-Person (Scala-erfahren) anfragen und bestätigen
 - [ ] Related Work: VirtusLab-Serie „Comparing effect systems in Scala" Teil 1–3 lesen, Notizen in `notes/`
 - [ ] Setup: Docker Compose mit gepinntem PostgreSQL-Image, Migrationsskript für `orders`, sbt-Multiprojekt mit drei Varianten (`futures`, `cats-effect`, `kyo`)
-
-## Repo-Aufräumen
-
-- [ ] `.gitignore`, `todo.md`, `ai-context.md` und die Umstrukturierung committen
