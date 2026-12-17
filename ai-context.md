@@ -8,11 +8,24 @@ Bachelorarbeit (HTW Berlin, Angewandte Informatik) von Felix Heinrich, Betreuer 
 Vergleich von `scala.concurrent.Future`, Cats Effect `IO` und Kyo (`A < S`) nach Typsicherheit, Code-Umfang und
 Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Problem wirklich mit weniger Boilerplate löst als Cats Effect.
 
+## Offizielle Daten
+
+| | |
+| --- | --- |
+| Kandidat | Felix Heinrich, Matrikel-Nr. 593933 |
+| Thema | Scala Effect-Systems im Vergleich: Futures, Cats Effect und Kyo nach Typsicherheit, Code-Umfang und Kombinierbarkeit von Effekten |
+| Bearbeitungsbeginn | 14.12.2026 |
+| **Abgabe** | **22.02.2027** (Montag, genau 10 Wochen) |
+| Vorsitz und Erstgutachter | Prof. Dr.-Ing. Hendrik Gärtner |
+| Zweitgutachter | Prof. Dr. Christian Herta (laut Exposé) |
+
 ## Aktueller Stand
 
 - **Phase:** Woche 1 (ab 2026-12-14): Einarbeitung Scala, Cats Effect, Kyo. Noch kein Code für die Beispielanwendung.
 - **Erledigt:** Scala-Basics, sbt, Cats Effect Getting Started + Vortrag (Notizen in `notes/cats-effect-intro.md`), CE-Tutorial begonnen.
-- **Als Nächstes:** siehe [`todo.md`](todo.md): Kyo kennenlernen, Wertesystem (Metriken, Taxonomie, Rubrik) entwerfen, Mail an Prof.
+  Plan-Review und Notizen-Korrektur (2026-12-17), Ordner `thesis/` angelegt.
+- **Als Nächstes:** siehe [`todo.md`](todo.md): Mail an Prof und Review-Person, dann Kyo und `EitherT`, parallel Wertesystem v0.
+- **Offene Kernfrage:** Müssen Fehler getypt sein? Nur dann braucht Cats Effect `EitherT` (entscheidet Sub-Frage 3).
 - Tagesprotokoll: [`log/`](log/) (`wocheN.md`)
 
 ## Wichtige Dateien
@@ -21,9 +34,13 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 | --- | --- |
 | [`src/expose/expose-scala-effect-systems.typ`](src/expose/expose-scala-effect-systems.typ) | Exposé als Text (statt PDF lesen). Forschungsfragen, Methodik, Zeitplan, Risiken |
 | [`README.md`](README.md) | Überblick für Menschen |
-| [`todo.md`](todo.md) | Offene Aufgaben |
+| [`todo.md`](todo.md) | Offene Aufgaben und Wochenplan mit Daten |
+| [`thesis/`](thesis/) | Text der Arbeit: ein Ordner pro Kapitel für `.typ`-Dateien |
+| [`thesis/references.bib`](thesis/references.bib) | Quellen, die in der Arbeit zitiert werden |
+| [`thesis/candidates.bib`](thesis/candidates.bib) | Mögliche Quellen, noch nicht zitiert |
+| [`notes/plan-review.md`](notes/plan-review.md) | Review von Plan und Vorgehen, Lernquellen, Arbeitsweise |
 | [`log/woche1.md`](log/woche1.md) | Was an welchem Tag gemacht wurde |
-| [`notes/cats-effect-intro.md`](notes/cats-effect-intro.md) | Ausführliche Notizen: IO vs. Future, Fibers, Resource, Thread-Pools |
+| [`notes/cats-effect-intro.md`](notes/cats-effect-intro.md) | Ausführliche Notizen: IO vs. Future, Fibers, Resource, Thread-Pools (Vortrag ist CE2, CE3 markiert) |
 | [`notes/cats-effect-tutorial.md`](notes/cats-effect-tutorial.md) | Kurznotizen zum CE-Tutorial |
 | [`notes/effect-systems-overview.md`](notes/effect-systems-overview.md) | Erste Gegenüberstellung der drei Ansätze, FP-Videos |
 | [`notes/scala.md`](notes/scala.md) | Scala-Grundlagen |
@@ -54,7 +71,8 @@ Für die Arbeit selbst gilt Scala 3, weil Kyo nur Scala 3 unterstützt.
 - **Optional:** Resource-Safety-Test mit Toxiproxy (harter DB-Abbruch), nur CE vs. Kyo
 - **Abgrenzung:** VirtusLab-Serie „Comparing effect systems in Scala" (Web-Crawler, 6 Ansätze, nur Prosa).
   Eigene `cloc`-Analyse dort: Kyo-Variante nicht die kürzeste.
-- **Zeitplan (10 Wochen):** W1–2 Grundlagen + Wertesystem + Setup + Review-Person · W3–6 Implementierung · W7 Review · W8 Messung · W9–10 Schreiben
+- **Zeitplan (10 Wochen):** W1–2 Grundlagen + Wertesystem + Setup + Review-Person · W3–6 Implementierung · W7 Review · W8 Messung · W9–10 Schreiben.
+  Mit Kalenderdaten in `todo.md`, vollständiger Entwurf bis 2027-02-14
 
 ## Versionen (Stand 2026-12-17, per GitHub-Releases geprüft)
 

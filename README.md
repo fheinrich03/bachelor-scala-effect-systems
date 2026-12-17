@@ -4,6 +4,7 @@
 
 HTW Berlin, FB 4, Angewandte Informatik (B.Sc.) · Felix Heinrich
 Erstgutachter: Prof. Dr.-Ing. Hendrik Gärtner · Zweitgutachter: Prof. Dr. Christian Herta
+Bearbeitungsbeginn: 14.12.2026 · **Abgabe: 22.02.2027**  
 Exposé: [`src/expose/expose-scala-effect-systems.pdf`](src/expose/expose-scala-effect-systems.pdf)
 
 ## Worum geht es
@@ -64,6 +65,8 @@ Optional: Resource-Safety-Testfall (harter DB-Verbindungsabbruch über Toxiproxy
 | 8 | Finale Metrik-Erhebung |
 | 9–10 | Auswertung, Diskussion, Fazit, Gesamtredaktion |
 
+Genaue Wochenziele mit Datum: [`todo.md`](todo.md).
+
 ## Stand
 
 Woche 1 (ab 14.12.2026): Einarbeitung in Scala, Cats Effect und Kyo. Tagesprotokoll in [`log/`](log/),
@@ -74,7 +77,8 @@ offene Aufgaben in [`todo.md`](todo.md).
 | Ordner | Inhalt |
 | --- | --- |
 | `log/` | Wöchentliches Arbeitsprotokoll, eine Datei pro Woche, darin pro Tag was gemacht wurde |
-| `notes/` | Recherche, Erkenntnisse, Erfahrungen |
+| `thesis/` | Text der Arbeit (Typst), ein Ordner pro Kapitel, dazu `references.bib` (zitiert) und `candidates.bib` (mögliche Quellen) |
+| `notes/` | Recherche, Erkenntnisse, Erfahrungen (nur `.md`) |
 | `test/` | Prototyp-Setups zum Ausprobieren |
 | `src/` | Quellen: eigene Dokumente (z. B. Exposé) und Literatur. Nur lesen |
 

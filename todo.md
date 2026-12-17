@@ -1,41 +1,77 @@
 # Todo
 
-Stand: 2026-12-17 (Woche 1). Zeitplan laut Exposé: Wochen 1–2 = Grundlagen, Wertesystem fixieren, Setup, Review-Person.
+Stand: 2026-12-17 (Woche 1). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`notes/plan-review.md`](notes/plan-review.md).
 
-## 1. Kennenlernen (Rest Woche 1, je ca. ½ Tag)
+Jeden Tag: 30 bis 60 Minuten Rohtext in `thesis/`, neue Quellen in `thesis/candidates.bib`, Log-Eintrag.
 
-Ziel: Grundbegriffe so weit verstehen, dass die fünf Ausbaustufen pro Bibliothek grob vorstellbar sind.
-Alle Prototypen in **Scala 3** (Kyo gibt es nur für Scala 3), Versionen fest pinnen.
+## 1. Sofort raus (bis Fr 18.12., vor den Feiertagen)
 
-- [ ] **Cats Effect:** Tutorial fertig durcharbeiten (https://typelevel.org/cats-effect/docs/tutorial, Code in `test/cats-effect-tutorial-series-3.x/`)
-- [ ] **Cats Effect:** Mini-Programm in Scala 3 (`test/cats-effect-hello/`), aktuelle Version 3.7.1 statt 3.5.x
-- [ ] **Kyo:** Getting Started lesen: [Kyo README](https://github.com/getkyo/kyo), danach [`kyo-core/README.md`](https://github.com/getkyo/kyo/blob/main/kyo-core/README.md) (`A < S`, `Sync`, `Async`, `Abort`, `Scope`, `KyoApp`)
-- [ ] **Kyo:** Mini-Programm (`test/kyo-hello/`), Version `1.0.0-RC7` pinnen (neueste Release, 2026-09-28)
-- [ ] **Mini-Vergleich:** für jede der drei Varianten ein paar Zeilen pro Ausbaustufe ausprobieren. Kein fertiger Code, nur ein Gefühl dafür, wo es hakt:
-  1. Sequenz (`for`-Comprehension)
-  2. Fehler (`Either` + Effekt: `EitherT` in CE vs. `Abort[E]` in Kyo)
-  3. Parallel (`parTupled` vs. `Async.zip`)
-  4. Timeout
-  5. Ressource (`Resource` vs. `Scope`)
-- [ ] Notizen je Bibliothek: `notes/kyo-intro.md`, Auffälligkeiten mit `#relevant` markieren (wie in `cats-effect-intro.md`)
+- [ ] **Mail an Prof. Gärtner:**
+  - Stand: Einarbeitung Scala / Cats Effect / Kyo, Wertesystem als Entwurf in Arbeit
+  - Frage 1: Sollen Fehler in allen Varianten getypt sein? Cats Effect braucht nur dann `EitherT`, das entscheidet Sub-Frage 3.
+    Eigenen Vorschlag mitschicken
+  - Frage 2: Passen die Metrik-Definitionen (Codezeilen, Diff-Kennzahl)?
+  - Frage 3: Wie oft und in welcher Form möchte er Updates? Vorschlag: alle zwei Wochen kurz per Mail, Termin Anfang Januar zum Wertesystem
+- [ ] **Externe Review-Person** (Scala-erfahren) anfragen, Zeitraum 25.01. bis 31.01.2027 nennen
 
-## 2. Wertesystem entwerfen (Anfang Woche 2)
+## 2. Kyo und Kernkonzept (bis So 20.12.)
 
-Datei: `notes/evaluation-framework.md`. Muss laut Exposé **vor** Implementierungsbeginn fixiert sein (Pre-Registration-light).
+Alle Prototypen in **Scala 3**, Versionen fest pinnen.
 
-- [ ] **Code-Umfang:** Was wird gezählt (nur Fachlogik? Imports? Tests?), Tool (`cloc` nach `scalafmt`), `.scalafmt.conf` festschreiben
-- [ ] **Typsicherheit:** Fehlerklassen-Taxonomie (compile-time / runtime mit Typ-Hinweis / runtime ohne Hinweis) mit konkreten Beispielen aus dem Mini-Vergleich, Liste erwarteter Fehler (Verbindungsabbruch, Serialisierung, nicht gefunden, Nebenläufigkeitskonflikt, Timeout)
+- [ ] **Kyo lesen**, am Tag `v1.0.0-RC7`: [README](https://github.com/getkyo/kyo/blob/v1.0.0-RC7/README.md) (`A < S`),
+  [`kyo-prelude`](https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-prelude/README.md) (`Abort`),
+  [`kyo-core`](https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/README.md) (`Sync`, `Async`, `Scope`, `KyoApp`)
+- [ ] **Kyo-Vortrag:** [Flavio Brasil, Lambda Days 2025](https://www.youtube.com/watch?v=y3KiuFczOFE)
+- [ ] **Kyo-Mini-Programm** (`test/kyo-hello/`), Version `1.0.0-RC7`
+- [ ] **`for`/`flatMap`, `Either`, `EitherT`:** [Scala 3 Book, FP](https://docs.scala-lang.org/scala3/book/fp-intro.html),
+  [`EitherT`-Doku](https://typelevel.org/cats/datatypes/eithert.html)
+- [ ] **Cats-Effect-Mini-Programm** in Scala 3 (`test/cats-effect-hello/`), Version 3.7.1
+- [ ] Notizen in `notes/kyo-intro.md`, Auffälligkeiten mit `#relevant` markieren
+
+## 3. Wertesystem v0 (parallel zu 2, fertig bis Mi 23.12.)
+
+Datei: `notes/evaluation-framework.md`. Braucht noch kein Bibliothekswissen.
+
+- [ ] **Code-Umfang:** Was zählt (nur Fachlogik? Imports? Tests?), `cloc` nach `scalafmt`, `.scalafmt.conf` festschreiben
 - [ ] **Kombinierbarkeit:** Diff-Kennzahl genau definieren (z. B. hinzugefügte + geänderte Zeilen zwischen Stufe n und n+1, per `git diff --numstat`)
-- [ ] **Cognitive Dimensions:** Green & Petre 1996 und Clarke 2005 (S. 131f.) lesen, Dimensionen auswählen, Skala und Bewertungsfragen festlegen
-- [ ] Fachlogik der Beispielanwendung skizzieren: Endpunkte, `orders`-Schema, was genau jede Stufe hinzufügt
+- [ ] **Typsicherheit:** Fehlerklassen-Taxonomie (compile-time / runtime mit Typ-Hinweis / runtime ohne Hinweis), Liste erwarteter Fehler
+  (Verbindungsabbruch, Serialisierung, nicht gefunden, Nebenläufigkeitskonflikt, Timeout)
+- [ ] **Getypte Fehler:** festlegen, ob Pflicht. Alternative: CE einmal mit `Throwable` und einmal mit `EitherT` messen
+- [ ] **Cognitive Dimensions:** Green & Petre 1996 und Clarke 2005 (S. 131f.) lesen, Dimensionen auswählen, Skala und Fragen festlegen
 
-## 3. Mail an Prof. Gärtner
+## 4. Mini-Vergleich als Pilotversuch (Woche 2 bis 3, bis So 03.01.)
 
-- [ ] Stand kurz: Einarbeitung Scala / Cats Effect / Kyo, Entwurf Wertesystem (als Anhang oder Link)
-- [ ] Feedback-Fragen: passt die Metrik-Definition? Reicht die Cognitive-Dimensions-Auswahl? Formalitäten (Anmeldung, offizieller Bearbeitungsbeginn)?
+Eine winzige Funktion (zwei Aufrufe, einer kann scheitern), dreimal gebaut. Kein fertiger Code. Im Wertesystem als Pilot dokumentieren.
 
-## 4. Restliche Punkte Woche 1–2 (Exposé)
+- [ ] Stufe 1, Sequenz (`for`-Comprehension)
+- [ ] Stufe 2, Fehler (`Throwable` und `EitherT` in CE vs. `Abort[E]` in Kyo)
+- [ ] Stufe 3, Parallel (`parTupled` vs. `Async.zip`)
+- [ ] Stufe 4, Timeout (`timeout` vs. `Async.timeout`)
+- [ ] Stufe 5, Ressource (`Resource` vs. `Scope`)
+- [ ] Alle Stufen einmal mit den v0-Regeln messen, Regeln nachschärfen
+- [ ] **Related Work:** VirtusLab-Serie Teil 1 bis 3 lesen, [Repo](https://github.com/lbialy/comparing-effect-systems) ansehen
+  (`future`, `cats`, `kyo`, Achtung Kyo RC1), Notizen in `notes/`
 
-- [ ] Externe Review-Person (Scala-erfahren) anfragen und bestätigen
-- [ ] Related Work: VirtusLab-Serie „Comparing effect systems in Scala" Teil 1–3 lesen, Notizen in `notes/`
-- [ ] Setup: Docker Compose mit gepinntem PostgreSQL-Image, Migrationsskript für `orders`, sbt-Multiprojekt mit drei Varianten (`futures`, `cats-effect`, `kyo`)
+## 5. Vor der Implementierung (bis So 03.01.)
+
+- [ ] **Wertesystem v1 fixieren:** committen und taggen, damit der Zeitpunkt belegbar ist (Pre-Registration-light)
+- [ ] **Stack festlegen:** HTTP-, JSON- und DB-Bibliothek je Variante, mit Begründung (beeinflusst die Zeilenzahl)
+- [ ] **Fachlogik skizzieren:** Endpunkte, `orders`-Schema, was genau jede Stufe hinzufügt
+- [ ] **Setup:** Docker Compose mit gepinntem PostgreSQL-Image, Migrationsskript, sbt-Multiprojekt mit `futures`, `cats-effect`, `kyo`
+
+## 6. Danach
+
+| Woche | Zeitraum | Ziel |
+| --- | --- | --- |
+| 4 | 04.01. – 10.01. | Stufe 1 und 2 in allen drei Varianten, erste rohe Messtabelle, Wertesystem mit Prof besprechen |
+| 5 | 11.01. – 17.01. | Stufe 3 und 4, Entscheidung optionaler Toxiproxy-Test |
+| 6 | 18.01. – 24.01. | Stufe 5 (beide DB-Varianten), Rohtext Grundlagen, Related Work, Methodik fertig |
+| 7 | 25.01. – 31.01. | Externer Review, Korrekturen |
+| 8 | 01.02. – 07.02. | Finale Messung, Auswertung schreiben, Ergebnisse mit Prof besprechen |
+| 9 | 08.02. – 14.02. | Diskussion, Fazit, Einleitung. **Vollständiger Entwurf steht am 14.02.** |
+| 10 | 15.02. – 21.02. | Nur Korrektur, Formalia (Deckblatt, Eigenständigkeitserklärung), Puffer |
+| | **Mo 22.02.** | **Abgabe** (Ziel: schon am 21.02. einreichen) |
+
+## Optional, nur bei Zeit
+
+- [ ] Rest des [Cats-Effect-Tutorials](https://typelevel.org/cats-effect/docs/tutorial) (Producer/Consumer), fließt in keine Metrik ein
