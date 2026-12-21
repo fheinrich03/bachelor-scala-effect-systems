@@ -24,7 +24,8 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 - **Phase:** Woche 1 (ab 2026-12-14): Einarbeitung Scala, Cats Effect, Kyo. Noch kein Code für die Beispielanwendung.
 - **Erledigt:** Scala-Basics, sbt, Cats Effect Getting Started + Vortrag (Notizen in `notes/cats-effect-intro.md`), CE-Tutorial begonnen.
   Plan-Review und Notizen-Korrektur (2026-12-17), Ordner `thesis/` angelegt.
-- **Als Nächstes:** siehe [`todo.md`](todo.md): Mail an Prof und Review-Person, dann Kyo und `EitherT`, parallel Wertesystem v0.
+- **Mail an Prof** am 2026-12-21 verschickt (Umfang, Sprache, KI, Format, Code, Updates), Antwort offen.
+- **Als Nächstes:** siehe Kalender in [`todo.md`](todo.md): Review-Person anfragen, Wertesystem v0 bis 23.12., dann Pilot.
 - **Offene Kernfrage:** Müssen Fehler getypt sein? Nur dann braucht Cats Effect `EitherT` (entscheidet Sub-Frage 3).
 - Tagesprotokoll: [`log/`](log/) (`wocheN.md`)
 
