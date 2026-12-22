@@ -77,7 +77,7 @@ offene Aufgaben in [`todo.md`](todo.md).
 | Ordner | Inhalt |
 | --- | --- |
 | `log/` | Wöchentliches Arbeitsprotokoll, eine Datei pro Woche, darin pro Tag was gemacht wurde |
-| `thesis/` | Text der Arbeit (Typst), ein Ordner pro Kapitel, dazu `references.bib` (zitiert) und `candidates.bib` (mögliche Quellen) |
+| `thesis/` | Text der Arbeit (Typst), eine Datei pro Kapitel (`01-introduction.typ` …), dazu `references.bib` (zitiert) und `candidates.bib` (mögliche Quellen) |
 | `notes/` | Lernnotizen zu Scala, Cats Effect und Kyo (nur `.md`), Bilder in `notes/images/` |
 | `method/` | Wertesystem und Messmethodik, vor der Implementierung fixiert |
 | `orga/` | Organisation: KI-Protokoll, Plan-Review, Tagesplan, Mails an Betreuer |

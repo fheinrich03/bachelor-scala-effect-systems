@@ -39,7 +39,7 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 | [`src/expose/expose-scala-effect-systems.typ`](src/expose/expose-scala-effect-systems.typ) | Exposé als Text (statt PDF lesen). Forschungsfragen, Methodik, Zeitplan, Risiken |
 | [`README.md`](README.md) | Überblick für Menschen |
 | [`todo.md`](todo.md) | Offene Aufgaben und Wochenplan mit Daten |
-| [`thesis/`](thesis/) | Text der Arbeit: ein Ordner pro Kapitel für `.typ`-Dateien |
+| [`thesis/`](thesis/) | Text der Arbeit: eine `.typ`-Datei pro Kapitel, nummeriert (`01-introduction.typ` bis `08-conclusion.typ`) |
 | [`thesis/references.bib`](thesis/references.bib) | Quellen, die in der Arbeit zitiert werden |
 | [`thesis/candidates.bib`](thesis/candidates.bib) | Mögliche Quellen, noch nicht zitiert |
 | [`method/evaluation-framework.md`](method/evaluation-framework.md) | Wertesystem: Code-Umfang, Diff-Kennzahl (weitere Metriken folgen) |

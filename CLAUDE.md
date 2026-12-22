@@ -21,7 +21,7 @@ Index mit Stand und wichtigsten Dateien: @ai-context.md (bei Änderungen am Stan
 - `method/`: Wertesystem und Messmethodik (`evaluation-framework.md`, später Taxonomie, Rubrik, Pilot), Abweichungen vom Exposé (`expose-deviations.md`). Wird vor der Implementierung fixiert und getaggt.
 - `orga/`: Organisation: KI-Protokoll, Fragen an den Betreuer, Plan-Review, Tagesplan (`today.md`), Mails an Betreuer (`mail/YYYY-MM-DD_<name>.md`).
 - `test/`: Prototyp-Setups (z. B. kleine sbt-Projekte pro Bibliothek). Hier darf frei experimentiert werden.
-- `thesis/`: Text der Arbeit in Typst, ein Ordner pro Kapitel. Den Text schreibt Felix, nur auf Bitte ergänzen.
+- `thesis/`: Text der Arbeit in Typst, eine Datei pro Kapitel mit Nummer (`02-fundamentals.typ`). Wird ein Kapitel zu lang, mit demselben Präfix aufteilen (`02-fundamentals-scala.typ`). Den Text schreibt Felix, nur auf Bitte ergänzen.
   `references.bib` = in der Arbeit zitiert, `candidates.bib` = mögliche Quellen. Beim ersten Zitat den Eintrag verschieben. Neue Quellen vorher prüfen.
 - `src/`: Quellen (eigene Dokumente, Literatur). **Nicht bearbeiten, umbenennen oder löschen.** Nur lesen.
 
