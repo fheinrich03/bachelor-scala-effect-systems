@@ -1,6 +1,6 @@
 # Todo
 
-Stand: 2026-12-21 (Woche 2). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`notes/plan-review.md`](notes/plan-review.md).
+Stand: 2026-12-21 (Woche 2). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`orga/plan-review.md`](orga/plan-review.md).
 
 Jeden Tag: 30 bis 60 Minuten Rohtext in `thesis/`, neue Quellen in `thesis/candidates.bib`, Log-Eintrag.
 
@@ -11,7 +11,7 @@ Ordnet die Aufgaben unten Tagen zu. Annahme: 24.–27.12. und 31.12.–01.01. fr
 | Tag | Aufgaben |
 | --- | --- |
 | Mo 21.12. | ✅ Mail an Prof. Gärtner · ✅ Wertesystem-Gerüst (Codezeilen, Diff-Kennzahl), lesen und entscheiden · Rohtext Monad-Transformer-Problem |
-| Di 22.12. | Mail an Review-Person · KI-Protokoll anlegen · Wertesystem: Fehlerklassen-Taxonomie · nachmittags Kyo-READMEs (`kyo-prelude`, `kyo-core`) fertig lesen |
+| Di 22.12. | ✅ Review-Person → Belegpflicht entschieden · ✅ KI-Protokoll anlegen · Wertesystem: Fehlerklassen-Taxonomie · Rohtext Monad-Transformer-Problem (von Mo verschoben) · nachmittags Kyo-READMEs (`kyo-prelude`, `kyo-core`) fertig lesen |
 | Mi 23.12. | Wertesystem: getypte Fehler, Cognitive Dimensions (Green & Petre, Clarke) → **v0 fertig** · nachmittags Kyo-Vortrag Lambda Days |
 | Do 24. – So 27.12. | frei |
 | Mo 28.12. | `for`/`flatMap`, `Either`, `EitherT` lesen · Cats-Effect-Mini-Programm in Scala 3 |
@@ -26,15 +26,16 @@ Ordnet die Aufgaben unten Tagen zu. Annahme: 24.–27.12. und 31.12.–01.01. fr
 
 - [x] **Mail an Prof. Gärtner** (2026-12-21): Stand und Absichten zu Umfang (~50 Seiten), Sprache (Deutsch, Englisch okay?),
   KI-Nutzung, Format (Typst, Vorlage?), Code (öffentliches GitHub-Repo, sonst HTW-GitLab), Updates alle zwei Wochen + Termin Anfang Januar.
-  Antwort abwarten und Entscheidungen hier eintragen. Fachfragen (getypte Fehler, Metrik-Definitionen) erst beim Termin im Januar.
-- [ ] **Externe Review-Person** (Scala-erfahren) anfragen, Zeitraum 25.01. bis 31.01.2027 nennen
+  Antwort abwarten und Entscheidungen hier eintragen. Fachfragen (getypte Fehler, Metrik-Definitionen) erst beim Termin im Januar, gesammelt in [`orga/supervisor-questions.md`](orga/supervisor-questions.md).
+- [x] ~~Externe Review-Person anfragen~~: vorerst ersetzt durch Belegpflicht (Entscheidung 2026-12-22, `method/evaluation-framework.md` Abschnitt 3).
+  Mit Prof klären, steht in [`orga/supervisor-questions.md`](orga/supervisor-questions.md)
 
 ## Formalia (laut [Richtlinie WiSe 26/27](https://ai.htw-berlin.de/files/Stg/AI/Richtlinie_Abschlussarbeit_AI.pdf))
 
 - [ ] **Format:** Vorlage, Seitenränder, Schrift, Zeilenabstand festlegen (Abschnitt 2.4.2: mit Gutachter abstimmen). Hängt an der Antwort des Profs.
   Danach Typst-Grundgerüst in `thesis/` (Deckblatt laut Anhang A der Richtlinie, Seitennummerierung römisch/arabisch, Verzeichnisse)
 - [ ] **KI-Abschnitt** (Pflichtbestandteil „Eigenständigkeitserklärung und KI-Verzeichnis“, Abschnitt 2.3):
-  - [ ] Ab sofort KI-Nutzung laufend protokollieren (Werkzeug, wofür, welcher Teil der Arbeit), damit das Verzeichnis am Ende nicht rekonstruiert werden muss
+  - [x] KI-Protokoll angelegt (`orga/ai-usage.md`, 2026-12-22), wird ab jetzt laufend geführt
   - [ ] HTW-Vorlage holen: [Eigenständigkeit erklären, KI-Verzeichnis](https://www.htw-berlin.de/lehre/lehre-gestalten/ki-in-lehre-und-pruefungen/eigenstaendigkeit-erklaeren-ki-verzeichnis)
   - [ ] Regeln aus der Antwort des Profs übernehmen, Abschnitt in der Arbeit schreiben (Woche 10)
 - [ ] Bib-Eintrag `htw_richtlinie_ai_2024` auf Stand WiSe 26/27 aktualisieren, 10-Wochen-Aussage dort prüfen
@@ -55,7 +56,7 @@ Alle Prototypen in **Scala 3**, Versionen fest pinnen.
 
 ## 3. Wertesystem v0 (parallel zu 2, fertig bis Mi 23.12.)
 
-Datei: `notes/evaluation-framework.md`. Braucht noch kein Bibliothekswissen.
+Datei: `method/evaluation-framework.md`. Braucht noch kein Bibliothekswissen.
 
 - [ ] **Code-Umfang:** Was zählt (nur Fachlogik? Imports? Tests?), `cloc` nach `scalafmt`, `.scalafmt.conf` festschreiben
 - [ ] **Kombinierbarkeit:** Diff-Kennzahl genau definieren (z. B. hinzugefügte + geänderte Zeilen zwischen Stufe n und n+1, per `git diff --numstat`)
@@ -91,7 +92,7 @@ Eine winzige Funktion (zwei Aufrufe, einer kann scheitern), dreimal gebaut. Kein
 | 4 | 04.01. – 10.01. | Stufe 1 und 2 in allen drei Varianten, erste rohe Messtabelle, Wertesystem mit Prof besprechen |
 | 5 | 11.01. – 17.01. | Stufe 3 und 4, Entscheidung optionaler Toxiproxy-Test |
 | 6 | 18.01. – 24.01. | Stufe 5 (beide DB-Varianten), Rohtext Grundlagen, Related Work, Methodik fertig |
-| 7 | 25.01. – 31.01. | Externer Review, Korrekturen |
+| 7 | 25.01. – 31.01. | Belegtabelle prüfen (oder externer Review, je nach Antwort vom Prof), Korrekturen |
 | 8 | 01.02. – 07.02. | Finale Messung, Auswertung schreiben, Ergebnisse mit Prof besprechen |
 | 9 | 08.02. – 14.02. | Diskussion, Fazit, Einleitung. **Vollständiger Entwurf steht am 14.02.** |
 | 10 | 15.02. – 21.02. | Nur Korrektur, Formalia (Deckblatt, Eigenständigkeitserklärung), Puffer |

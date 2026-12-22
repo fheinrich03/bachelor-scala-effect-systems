@@ -92,7 +92,7 @@ und bei 80 Zeichen eher umbrechen.
 - **Explizite Rückgabetypen** an allen öffentlichen Methoden. Sonst versteckt Typinferenz die unterschiedlich langen Effekt-Typen,
   und die Typen sind zugleich Teil der Typsicherheit.
 - Gleiche Namen, gleiche Dateistruktur, gleiche Fachlogik (siehe `CLAUDE.md`).
-- „Idiomatisch“ heißt: so, wie es die offizielle Doku und die Beispiele der jeweiligen Bibliothek zeigen. Das prüft die externe Review-Person.
+- „Idiomatisch“ heißt: so, wie es die offizielle Doku und die Beispiele der jeweiligen Bibliothek zeigen. Nachweis per Belegpflicht, siehe Abschnitt 3.
 
 ### 1.5 Werkzeuge und Ablauf
 
@@ -140,10 +140,29 @@ Für den Übergang 2 → 3 zusätzlich zählen, wie oft Code nur zum Umwandeln z
 z. B. `EitherT.liftF`, `EitherT.rightT`, `.value`, `IO.pure` in CE. Das macht die Transformer-Schichten aus Sub-Frage 3 direkt sichtbar.
 Die Liste der Ausdrücke muss vor der Implementierung feststehen.
 
-## 3. Was noch zu bedenken ist
+## 3. Idiomatischer Code: Belegpflicht
+
+**Entschieden 2026-12-22: Belegpflicht statt externem Review** (vorerst, mit Prof. Gärtner zu klären, siehe `orga/supervisor-questions.md`).
+
+Abweichung vom Exposé (eingetragen in `method/expose-deviations.md`): Dort ist ein externer Review durch eine unabhängige, Scala-erfahrene Person vorgesehen.
+Persönlich ist keine solche Person bekannt. Stattdessen wird jedes Muster belegt.
+
+- **Regel:** Jedes bibliotheksspezifische Konstrukt (z. B. `parTupled`, `EitherT`, `Resource` in CE, `Async.zip`, `Abort`, `Scope` in Kyo,
+  `Future.sequence`, `recoverWith` bei Futures) bekommt einen Beleg: offizielle Doku oder offizielle Beispiele der Bibliothek,
+  in der gepinnten Version (Kyo auf Tag `v1.0.0-RC7`, CE 3.7.1).
+- **Wann:** beim Implementieren, nicht nachträglich. Gesammelt in einer Belegtabelle (Konstrukt · Variante · Stufe · Beleg-Link),
+  Datei wird im Pilot angelegt `[Pilot]`. Nicht als Kommentar im Code, damit die Zählung unberührt bleibt.
+- **Ohne Beleg:** Findet sich für ein Konstrukt kein Beleg, wird es in der Tabelle markiert und im Abschnitt
+  „Bedrohungen der Validität“ genannt.
+- **Begründung:** „Idiomatisch“ wird so nachprüfbar. Jeder Leser kann jedes Muster gegen die Quelle prüfen,
+  statt einem einzelnen Gutachter vertrauen zu müssen.
+- **Grenze:** Belegt ist nur, dass ein Muster offiziell vorgesehen ist, nicht, dass es das beste ist.
+  Die Doku zeigt nicht immer den kürzesten Weg. Im Validitätsabschnitt nennen.
+
+## 4. Was noch zu bedenken ist
 
 1. **Getypte Fehler (wichtigste offene Entscheidung):** Mit `Throwable` braucht CE kein `EitherT`, mit getypten Fehlern schon.
-   Das verändert beide Kennzahlen stark. Vorschlag: CE in Stufe 2 und 3 zweimal messen. Beim Termin im Januar mit dem Prof klären.
+   Das verändert beide Kennzahlen stark. Vorschlag: CE in Stufe 2 und 3 zweimal messen. Mit dem Prof klären (`orga/supervisor-questions.md`).
 2. **Bibliotheken für HTTP, JSON und DB** beeinflussen die Zeilenzahl womöglich stärker als das Effect-System. Wo möglich, dieselbe
    Bibliothek für alle drei Varianten, sonst Unterschiede getrennt ausweisen (vgl. die zwei DB-Messungen in Stufe 5 im Exposé).
 3. **Reihenfolge-Effekt:** Die zuerst gebaute Variante ist meist umständlicher, weil man die Fachlogik dabei erst versteht.

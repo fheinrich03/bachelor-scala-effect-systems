@@ -25,8 +25,11 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 - **Erledigt:** Scala-Basics, sbt, Cats Effect Getting Started + Vortrag (Notizen in `notes/cats-effect-intro.md`), CE-Tutorial begonnen.
   Plan-Review und Notizen-Korrektur (2026-12-17), Ordner `thesis/` angelegt.
 - **Mail an Prof** am 2026-12-21 verschickt (Umfang, Sprache, KI, Format, Code, Updates), Antwort offen.
-- **Als Nächstes:** siehe Kalender in [`todo.md`](todo.md): Review-Person anfragen, Wertesystem v0 bis 23.12., dann Pilot.
+- **Wertesystem v0** (`method/evaluation-framework.md`): Code-Umfang und Diff-Kennzahl am 2026-12-21 entschieden. Taxonomie und Cognitive Dimensions fehlen.
+- **Als Nächstes:** siehe Kalender in [`todo.md`](todo.md): Wertesystem v0 bis 23.12., dann Pilot.
 - **Offene Kernfrage:** Müssen Fehler getypt sein? Nur dann braucht Cats Effect `EitherT` (entscheidet Sub-Frage 3).
+- **Externer Review → Belegpflicht** (2026-12-22): jedes Muster mit offizieller Doku belegen, Abweichung vom Exposé, mit Prof zu klären.
+- **Fragen an den Prof:** gesammelt in [`orga/supervisor-questions.md`](orga/supervisor-questions.md).
 - Tagesprotokoll: [`log/`](log/) (`wocheN.md`)
 
 ## Wichtige Dateien
@@ -39,8 +42,14 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 | [`thesis/`](thesis/) | Text der Arbeit: ein Ordner pro Kapitel für `.typ`-Dateien |
 | [`thesis/references.bib`](thesis/references.bib) | Quellen, die in der Arbeit zitiert werden |
 | [`thesis/candidates.bib`](thesis/candidates.bib) | Mögliche Quellen, noch nicht zitiert |
-| [`notes/plan-review.md`](notes/plan-review.md) | Review von Plan und Vorgehen, Lernquellen, Arbeitsweise |
-| [`log/woche1.md`](log/woche1.md) | Was an welchem Tag gemacht wurde |
+| [`method/evaluation-framework.md`](method/evaluation-framework.md) | Wertesystem: Code-Umfang, Diff-Kennzahl (weitere Metriken folgen) |
+| [`method/expose-deviations.md`](method/expose-deviations.md) | Abweichungen vom Exposé, die in der Arbeit erwähnt werden müssen |
+| [`orga/ai-usage.md`](orga/ai-usage.md) | KI-Protokoll, laufend pflegen (Regel in `CLAUDE.md`) |
+| [`orga/supervisor-questions.md`](orga/supervisor-questions.md) | Offene Fragen für die nächste Fragerunde mit dem Prof |
+| [`orga/plan-review.md`](orga/plan-review.md) | Review von Plan und Vorgehen, Lernquellen, Arbeitsweise |
+| [`orga/today.md`](orga/today.md) | Tagesplan |
+| [`log/`](log/) | Was an welchem Tag gemacht wurde (`wocheN.md`) |
+| [`notes/kyo-intro.md`](notes/kyo-intro.md) | Kyo-Vortrag: `A < S`, Abort, Effect Widening, Unterschiede CE vs. Kyo |
 | [`notes/cats-effect-intro.md`](notes/cats-effect-intro.md) | Ausführliche Notizen: IO vs. Future, Fibers, Resource, Thread-Pools (Vortrag ist CE2, CE3 markiert) |
 | [`notes/cats-effect-tutorial.md`](notes/cats-effect-tutorial.md) | Kurznotizen zum CE-Tutorial |
 | [`notes/effect-systems-overview.md`](notes/effect-systems-overview.md) | Erste Gegenüberstellung der drei Ansätze, FP-Videos |
@@ -67,7 +76,7 @@ Für die Arbeit selbst gilt Scala 3, weil Kyo nur Scala 3 unterstützt.
   Stufe 5 zweimal gemessen: einfacher identischer DB-Zugriff + jeweils übliche Bibliothek (doobie/skunk vs. Kyo-SQL).
 - **Metriken:** LOC (`scalafmt` + `cloc`) · Fehlerklassen-Taxonomie (compile-time / runtime mit Typ-Hinweis / runtime ohne) ·
   Diff-/Boilerplate-Kennzahl zwischen Stufen (Fokus 2→3) · Cognitive-Dimensions-Rubrik (Green & Petre 1996, Clarke 2005)
-- **Bias-Gegenmaßnahmen:** Kriterien vor Implementierung fixieren · externer Scala-Review vor finaler Messung · Validitätsabschnitt nach Wohlin 2012
+- **Bias-Gegenmaßnahmen:** Kriterien vor Implementierung fixieren · externer Scala-Review vor finaler Messung (vorerst ersetzt durch Belegpflicht, s. o.) · Validitätsabschnitt nach Wohlin 2012
 - **Nicht verwendet:** McCabe-Komplexität (ungeeignet für funktionalen Code)
 - **Optional:** Resource-Safety-Test mit Toxiproxy (harter DB-Abbruch), nur CE vs. Kyo
 - **Abgrenzung:** VirtusLab-Serie „Comparing effect systems in Scala" (Web-Crawler, 6 Ansätze, nur Prosa).

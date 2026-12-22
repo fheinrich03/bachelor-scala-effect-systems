@@ -9,7 +9,7 @@
   - format, ki-regeln und code-abgabe mit gutachter abstimmen
 - mail an prof. gärtner geschickt: stand + absichten zu umfang, sprache, ki-nutzung, format (typst), code (github), updates alle 2 wochen + termin anfang januar
 - todo.md: kalender bis 04.01. erstellt, todos für formalia (format, ki-abschnitt) ergänzt
-- wertesystem v0 angefangen (notes/evaluation-framework.md): code-umfang und diff-kennzahl
+- wertesystem v0 angefangen (method/evaluation-framework.md): code-umfang und diff-kennzahl
   - entschieden: maxColumn 80 (scalafmt default), zwei messungen (realistisch + normalisiert mit `unfold`),
     imports zählen + getrennt ausweisen, tests nicht zählen, diff = hinzugefügt + geändert (+ relativ),
     ein ordner pro stufe, boilerplate-ausdrücke zusätzlich zählen
