@@ -9,6 +9,8 @@
 // Actual:   kompiliert. Runtime: kein Fehler, Ausgabe "bestellt". Der Left-Wert wurde verschluckt. Wie erwartet.
 //           (scala-cli, Scala 3.10.1, ohne zusätzliche Compiler-Flags, 2026-12-23)
 
+package pilot.catseffect.ex3
+
 import cats.effect.{IO, IOApp}
 
 case class Order(id: Long, name: String)

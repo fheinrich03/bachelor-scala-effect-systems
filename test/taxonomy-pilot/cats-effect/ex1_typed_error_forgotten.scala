@@ -6,8 +6,10 @@
 //
 // Erwartet: Compile-Fehler. Im IO steckt ein Either, `.name` gibt es auf Either nicht.
 //           Klasse: Compile-Time.
-// Actual:   Compile-Fehler [E008] in Zeile 21: `value name is not a member of Either[NotFound, Order]`. Wie erwartet.
+// Actual:   Compile-Fehler [E008] in Zeile 23: `value name is not a member of Either[NotFound, Order]`. Wie erwartet.
 //           (scala-cli, Scala 3.10.1, ohne zusätzliche Compiler-Flags, 2026-12-23)
+
+package pilot.catseffect.ex1
 
 import cats.effect.{IO, IOApp}
 

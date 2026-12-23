@@ -9,6 +9,8 @@
 // Actual:   kompiliert. Runtime: `KyoApp$FailureException: Uncaught error NotFound(42)`, "bestellt" wird nicht ausgegeben. Wie erwartet.
 //           (scala-cli, Scala 3.10.1, ohne zusätzliche Compiler-Flags, 2026-12-23)
 
+package pilot.kyo.ex3
+
 import kyo.*
 
 case class Order(id: Long, name: String)

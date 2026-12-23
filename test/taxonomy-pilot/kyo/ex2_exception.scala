@@ -8,6 +8,8 @@
 // Actual:   kompiliert. Runtime: `Panic(java.util.NoSuchElementException: Order 42)`, Programmabbruch. Wie erwartet.
 //           (scala-cli, Scala 3.10.1, ohne zusätzliche Compiler-Flags, 2026-12-23)
 
+package pilot.kyo.ex2
+
 import kyo.*
 
 case class Order(id: Long, name: String)

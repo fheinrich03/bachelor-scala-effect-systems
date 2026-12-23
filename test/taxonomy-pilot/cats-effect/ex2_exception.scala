@@ -9,6 +9,8 @@
 // Actual:   kompiliert. Runtime: `java.util.NoSuchElementException: Order 42`, Programmabbruch. Wie erwartet.
 //           (scala-cli, Scala 3.10.1, ohne zusätzliche Compiler-Flags, 2026-12-23)
 
+package pilot.catseffect.ex2
+
 import cats.effect.{IO, IOApp}
 
 case class Order(id: Long, name: String)

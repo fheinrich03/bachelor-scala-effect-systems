@@ -6,8 +6,10 @@
 //
 // Erwartet: Compile-Fehler. `findOrder` liefert `Order < Abort[NotFound]`, `describe` darf aber nur Sync enthalten.
 //           Klasse: Compile-Time.
-// Actual:   Compile-Fehler [E007] Type Mismatch in Zeile 21: Found `String < Abort[NotFound]`, Required `String < Sync`. Wie erwartet.
+// Actual:   Compile-Fehler [E007] Type Mismatch in Zeile 23: Found `String < Abort[NotFound]`, Required `String < Sync`. Wie erwartet.
 //           (scala-cli, Scala 3.10.1, ohne zusätzliche Compiler-Flags, 2026-12-23)
+
+package pilot.kyo.ex1
 
 import kyo.*
 
