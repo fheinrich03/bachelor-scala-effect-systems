@@ -170,8 +170,10 @@ Jede Variante kodiert Fehler so, wie es die Dokumentation der Bibliothek zeigt:
   Bibliotheken für Nebenläufigkeit wie fs2 zu kombinieren, weil „the practical outcomes can be very
   unintuitive“ @spiewak_2025_mtl. Die Variante mit `EitherT` wird trotzdem in allen Stufen gemessen,
   denn genau diesen Monad-Transformer-Aufwand untersucht die Arbeit. Ab Stufe 3 (parallele Ausführung)
-  ist ihr Ergebnis vor diesem Hintergrund zu lesen.
-  // Der Blog empfiehlt als Alternative Cats MTL 1.6.0 („without requiring complex monad transformers“). Entscheidung Felix offen.
+  ist ihr Ergebnis vor diesem Hintergrund zu lesen. Als Alternative empfiehlt Typelevel Cats MTL, das
+  eigene Fehlertypen „without requiring complex monad transformers“ erlaubt @spiewak_2025_mtl. Diese
+  Variante wird nicht gemessen.
+  // Entscheidung Felix 2026-12-24: EitherT behalten, MTL nur erwähnen. Ggf. auch in Kap. 2 (Monad Transformer) und Kap. 7.
 - *Kyo:* Der Fehlertyp steht als `Abort[NotFound]` im Effekttyp.
 
 Auch bei Futures lässt sich der Fehlertyp mit `EitherT` nachrüsten. Die Cats-Dokumentation zeigt

@@ -1,6 +1,6 @@
 # Todo
 
-Stand: 2026-12-24 (Woche 2). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`orga/plan-review.md`](orga/plan-review.md).
+Stand: 2026-12-24 abends (Woche 2). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`orga/plan-review.md`](orga/plan-review.md).
 
 Jeden Tag: 30 bis 60 Minuten Rohtext in `thesis/`, neue Quellen in `thesis/candidates.bib`, Log-Eintrag.
 
@@ -13,9 +13,9 @@ Ordnet die Aufgaben unten Tagen zu. Annahme: 24.–27.12. und 31.12.–01.01. fr
 | Mo 21.12. | ✅ Mail an Prof. Gärtner · ✅ Wertesystem-Gerüst (Codezeilen, Diff-Kennzahl), lesen und entscheiden · Rohtext Monad-Transformer-Problem |
 | Di 22.12. | ✅ Review-Person → Belegpflicht entschieden · ✅ KI-Protokoll anlegen · ✅ Wertesystem: Fehlerklassen-Taxonomie (Gerüst E1–E6) · ✅ Cardelli, Glossar, Rohtext Kap. 2 · Rohtext Monad-Transformer-Problem (von Mo verschoben) · nachmittags Kyo-READMEs (`kyo-prelude`, `kyo-core`) fertig lesen |
 | Mi 23.12. | ✅ Gao et al. Methodik · ✅ Taxonomie-Pilot ex1–ex3 (Kyo, CE) · ~~getypte Fehler~~ (24.12. entschieden: beide CE-Varianten) · Cognitive Dimensions → nach 28.12. verschoben · Kyo-Vortrag Lambda Days |
-| Do 24.12. | eigentlich frei. ✅ Pilot: ex3b (`EitherT`), ex4, Future-Variante, Flag-Test (E3) · ✅ E2.1 und E6 entschieden · ✅ Rohtext Kap. 4 · ✅ E2 komplett entschieden · offen: E1, E3 |
+| Do 24.12. | eigentlich frei. ✅ Pilot fertig · ✅ Taxonomie E1–E6 entschieden · ✅ Entwicklerfehler recherchiert und geprüft · ✅ Rohtext Kap. 4, 6, 7 |
 | Fr 25. – So 27.12. | frei |
-| Mo 28.12. | ~~Taxonomie-Entscheidungen~~ (am 24.12. erledigt, Rest nach der Fachlogik) · **Cognitive Dimensions** anfangen (Green & Petre 1996, Clarke 2005 S. 131f.) · `for`/`flatMap`, `Either`, `EitherT` lesen |
+| Mo 28.12. | Review-Datei lesen · **Cognitive Dimensions** anfangen (Green & Petre 1996, Clarke 2005 S. 131f.) · `for`/`flatMap`, `Either`, `EitherT` lesen |
 | Di 29.12. | Pilot Stufe 1 und 2 in allen drei Varianten |
 | Mi 30.12. | Pilot Stufe 3 und 4 |
 | Do 31.12. – Fr 01.01. | frei |
@@ -65,21 +65,10 @@ Alle Prototypen in **Scala 3**, Versionen fest pinnen.
 
 Datei: `method/evaluation-framework.md`. Braucht noch kein Bibliothekswissen.
 
-- [ ] **Code-Umfang:** Was zählt (nur Fachlogik? Imports? Tests?), `cloc` nach `scalafmt`, `.scalafmt.conf` festschreiben
-- [ ] **Kombinierbarkeit:** Diff-Kennzahl genau definieren (z. B. hinzugefügte + geänderte Zeilen zwischen Stufe n und n+1, per `git diff --numstat`)
-- [ ] **Typsicherheit:** Fehlerklassen-Taxonomie (compile-time / runtime mit Typ-Hinweis / runtime ohne Hinweis / still falsch, vorläufig), Liste erwarteter Fehler
-  (Verbindungsabbruch, Serialisierung, nicht gefunden, Nebenläufigkeitskonflikt, Timeout)
-  - [x] Pilot `test/taxonomy-pilot/` (ex1–ex4, Future, CE, Kyo, Flag-Test), 2026-12-23/24
-  - [x] E2.1 (`Throwable` ist kein Typ-Hinweis), E2.2 (Warnung zählt nur mit `-Werror` als Compile-Time), E2.3 (`.value.void` ist kein neuer Fall), E6 (CE mit `Throwable` und `EitherT`), 2026-12-24
-  - [x] Liste der Entwicklerfehler festgelegt (2026-12-24): F1, F2, F3, F4, F6, F7, F10, F11, F5 unter Vorbehalt (`notes/typical-error-kinds.md`)
-  - [ ] Ergebnis der Aktualitätsprüfung ansehen (`test/error-kinds-check/`, Abschnitt „Aktualität“ in `notes/typical-error-kinds.md`)
-  - [ ] Einbauregel je Entwicklerfehler festlegen (gleich in allen Varianten), siehe „Aktualität“ in `notes/typical-error-kinds.md`
-  - [x] E3 Flags (2026-12-24): Set aus der Kyo-README für alle Varianten, inkl. `-language:strictEquality`, in Kap. 4 begründet. `CanEqual`-Zeilen getrennt zählen (Abschnitt 1.3, entschieden). Flag-Matrix: nur F1/ex4 (und Future F2) ändern sich
-  - [ ] **Review lesen:** `orga/review-2026-12-24-taxonomy.md` (Entscheidungen prüfen, Recherche Umgebungsfehler, offene Fragen A–H)
-  - [x] E1 Variante C: Umgebungsfehler × Entwicklerfehler (2026-12-24)
-  - [x] E4 Liste der Umgebungsfehler, E5 Protokoll (2026-12-24)
+- [x] **Code-Umfang** und **Diff-Kennzahl** (2026-12-21, Abschnitte 1 und 2). `.scalafmt.conf` beim Setup festschreiben.
+- [x] **Typsicherheit:** Taxonomie E1–E6 entschieden (2026-12-24), steht in Kap. 4 und im Wertesystem Abschnitt 4. Pilot, Entwicklerfehler F1–F12, Flag-Matrix fertig.
+  - [ ] **Review lesen:** `orga/review-2026-12-24-taxonomy.md` (16 Entscheidungen prüfen), dazu `notes/typical-error-kinds.md` (Belege ohne ✓ vor dem Zitieren prüfen)
   - [ ] Einbauregel fertig (Formen je Entwicklerfehler und Bibliothek) und E4-Stufen, nach der Fachlogik (03.01.)
-- [x] **Getypte Fehler:** nicht auf den Prof warten, CE einmal mit `Throwable` und einmal mit `EitherT` messen (2026-12-24, E6). Zeitgrenze Ende Woche 5
 - [ ] **Cognitive Dimensions (so bald wie möglich, ab 28.12.):** Green & Petre 1996 und Clarke 2005 (S. 131f.) lesen, Dimensionen auswählen, Skala und Fragen festlegen.
   Quellen in `src/expose/expose.bib` (`green_petre_1996`, `clarke2005`, PDF-Link dort)
 
@@ -93,7 +82,10 @@ Eine winzige Funktion (zwei Aufrufe, einer kann scheitern), dreimal gebaut. Kein
 - [ ] Stufe 4, Timeout (`timeout` vs. `Async.timeout`)
 - [ ] Stufe 5, Ressource (`Resource` vs. `Scope`)
 - [ ] Alle Stufen einmal mit den v0-Regeln messen, Regeln nachschärfen
-- [ ] Auswertung (Kap. 6/7) nach „erzwungen / nachrüstbar / nimmt die Bibliothek es ab / nicht erreichbar“ gliedern (Wertesystem Abschnitt 4)
+- [ ] **Selbst lesen:** Typelevel-Blog, Spiewak 2025, [Custom Error Types Using Cats Effect and MTL](https://typelevel.org/blog/custom-error-types.html).
+  Der Blog rät nicht nur von `EitherT` mit Nebenläufigkeit ab, er empfiehlt auch eine Alternative: Mit Cats MTL 1.6.0 lassen sich eigene Fehlertypen
+  „without requiring complex monad transformers“ ausdrücken, Transformer nennt er „often too clunky and even unnecessary“. Das ist Typelevels eigene
+  Antwort auf genau das Transformer-Problem der Forschungsfrage. Entschieden: `EitherT` behalten, MTL nur erwähnen (Kap. 4, ggf. Kap. 2 und 7).
 - [ ] **Related Work:** VirtusLab-Serie Teil 1 bis 3 lesen, [Repo](https://github.com/lbialy/comparing-effect-systems) ansehen
   (`future`, `cats`, `kyo`, Achtung Kyo RC1), Notizen in `notes/`
 

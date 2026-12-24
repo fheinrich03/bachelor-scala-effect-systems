@@ -105,7 +105,7 @@ Weitere Quellen (RFC 9110, PostgreSQL-Fehlercodes, HikariCP) im Bericht des Sub-
 | F | ~~Mutation Testing~~ **erledigt:** Jia & Harman 2011 geprüft, in Kap. 4 zitiert | – |
 | G | ~~mistake/fault/failure~~ **erledigt:** IEEE Std 610.12-1990 geprüft, in `candidates.bib` | – |
 | H | ~~Zeitgrenze E6~~ **bestätigt 2026-12-24** | – |
-| I | **Cats MTL statt `EitherT`?** Typelevel-Blog (Spiewak 2025) empfiehlt für eigene Fehlertypen Cats MTL 1.6.0 „without requiring complex monad transformers“ | `EitherT` behalten (Kern der Forschungsfrage), MTL in Kap. 2/7 als neueren Weg erwähnen, nicht messen |
+| I | ~~Cats MTL statt `EitherT`?~~ **entschieden 2026-12-24:** `EitherT` behalten, MTL erwähnen (Kap. 4). Blog selbst lesen: `todo.md` | – |
 
 ## 5. Was sonst noch auffiel (bisher nirgends als Aufgabe notiert)
 

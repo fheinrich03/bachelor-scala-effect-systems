@@ -17,6 +17,8 @@ Geklärte Fragen mit Datum und Antwort nach unten unter „Geklärt“ verschieb
   Abweichung vom Exposé (`method/expose-deviations.md` Abschnitt 2). Ist das so in Ordnung?
   Außerdem: Das Ergebnis der Taxonomie hängt vom gewählten Muster ab (`Either` im `IO` vs. `EitherT`), Typsicherheit und Code-Umfang sind
   nicht unabhängig. Ausgangshypothese: Kyo bietet mehr Typsicherheit und weniger Raum für Fehler des Entwicklers bei weniger Code.
+  Neu (2026-12-24): Liste der Umgebungsfehler aus dem Exposé präzisiert und um Constraint-Verletzung und erschöpften Pool erweitert
+  (`method/expose-deviations.md` Abschnitt 3). Passt das?
 - [ ] **Englische Fachbegriffe und Glossar:** Text auf Deutsch, Fachbegriffe auf Englisch ohne Übersetzung
   (z. B. _trapped error_, _forbidden error_), erklärt im Glossar (`thesis/glossary.typ`). Laut Richtlinie 2.3 ist ein Glossar
   optional und mit den Gutachtern abzustimmen. Ist das so in Ordnung? Glossar gemeinsam durchgehen (Auswahl der Begriffe, Umfang).

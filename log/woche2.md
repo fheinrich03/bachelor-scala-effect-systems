@@ -63,3 +63,14 @@
 - e3 ergänzt: `-language:strictEquality` auch für alle, `CanEqual`-zeilen getrennt zählen
 - flag-matrix (40 dateien × 6 einstellungen): nur f1/ex4 (`-Wnonunit-statement`) und future f2 (`-Wvalue-discard`) ändern sich, strictEquality ändert nichts
 - e1 entschieden: variante c. begriffe festgelegt: umgebungsfehler (ursache außerhalb des programms) × entwicklerfehler (fehler im code), überall umbenannt, in kap. 4 definiert
+- review-datei orga/review-2026-12-24-taxonomy.md: session-zusammenfassung, 16 entscheidungen, offene fragen (alle beantwortet)
+- umgebungsfehler recherchiert (yuan 2014, liu 2019, dai 2018 u. a.): keine studie belegt "die häufigsten", aber falsche fehlerbehandlung im code ist die hauptursache von ausfällen → stützt umgebungsfehler × entwicklerfehler
+- e4 entschieden: "serialisierungsfehler" → "ungültiger request-body", konflikt per versionsspalte (bei read committed sonst kein fehler), neu: constraint-verletzung, erschöpfter connection-pool (abweichung 3)
+- future-kodierung: fehlgeschlagener future mit exception (beleg scala-doku), `EitherT` als nachrüstung nur erwähnt, nicht gemessen
+- auswertung gliedern nach: erzwungen / nachrüstbar (mit codeaufwand) / nimmt die bibliothek es ab / nicht erreichbar → kap. 6
+- e5 entschieden: entwicklerfehler als kleine dateien, test-suite für runtime, skript für compile-time; munit `compileErrors` getestet und verworfen (sieht flag-fehler nicht)
+- programmrand getestet: kyo kompiliert mit unbehandeltem `Abort` in `KyoApp` (widerspricht readme), ce `IOApp` nicht → in kap. 4
+- typelevel-blog (spiewak 2025): rät von `EitherT` mit nebenläufigkeit ab, empfiehlt cats mtl. entschieden: `EitherT` behalten, mtl erwähnen
+- rohtext kap. 4 (testfälle mit gao und mutation testing als vorbild, umgebungsfehler, zuordnungsregeln, ablauf), kap. 6 (gliederung), kap. 7 (validität)
+- quellen geprüft und aufgenommen: jia & harman 2011, yuan 2014, postgresql-doku, spiewak 2025, ieee 610.12 (kandidat)
+- taxonomie bis auf einbauregel-tabelle und e4-stufen entschieden (beides nach der fachlogik)

@@ -21,13 +21,15 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 
 ## Aktueller Stand
 
-- **Phase:** Woche 1 (ab 2026-12-14): Einarbeitung Scala, Cats Effect, Kyo. Noch kein Code für die Beispielanwendung.
-- **Erledigt:** Scala-Basics, sbt, Cats Effect Getting Started + Vortrag (Notizen in `notes/cats-effect-intro.md`), CE-Tutorial begonnen.
-  Plan-Review und Notizen-Korrektur (2026-12-17), Ordner `thesis/` angelegt.
-- **Mail an Prof** am 2026-12-21 verschickt (Umfang, Sprache, KI, Format, Code, Updates), Antwort offen.
-- **Wertesystem v0** (`method/evaluation-framework.md`): Code-Umfang und Diff-Kennzahl am 2026-12-21 entschieden. Taxonomie: Pilot am 2026-12-23/24 mit Future, CE und Kyo (`test/taxonomy-pilot/`, vierte Klasse „still falsch“ vorläufig, in `thesis/04-methodology.typ` beschrieben). E2, E3 (Flag-Set der Kyo-README für alle) und E6 (beide CE-Varianten) entschieden, E1 (Variante C) entschieden, Einbauregel/E4/E5 offen. Cognitive Dimensions fehlen (ab 28.12.).
-- **Als Nächstes:** siehe Kalender in [`todo.md`](todo.md): Wertesystem v0 bis 23.12., dann Pilot.
-- **Offene Kernfrage:** Müssen Fehler getypt sein? Nur dann braucht Cats Effect `EitherT` (entscheidet Sub-Frage 3).
+- **Phase:** Woche 2 (Stand 2026-12-24 abends): Einarbeitung und Wertesystem. Noch kein Code für die Beispielanwendung.
+- **Erledigt:** Scala-Basics, Cats Effect und Kyo eingearbeitet (Notizen in `notes/`). Wertesystem v0: Code-Umfang und Diff-Kennzahl (21.12.),
+  Fehlerklassen-Taxonomie E1–E6 entschieden (24.12.): Testfall = Umgebungsfehler × Entwicklerfehler, vier Klassen („still falsch“ vorläufig),
+  Flag-Set der Kyo-README für alle, Future mit Exception, CE mit `Throwable` und `EitherT`. Pilot (`test/taxonomy-pilot/`), Entwicklerfehler F1–F12
+  (`notes/typical-error-kinds.md`, geprüft in `test/error-kinds-check/`). Rohtext Kap. 2, 4, 6 (Gliederung), 7 (Validität).
+  Zusammenfassung zum Prüfen: [`orga/review-2026-12-24-taxonomy.md`](orga/review-2026-12-24-taxonomy.md).
+- **Offen in der Taxonomie:** Einbauregel-Tabelle und Stufen der Umgebungsfehler, nach der Fachlogik (03.01.). Cognitive Dimensions fehlen ganz (ab 28.12.).
+- **Mail an Prof** am 2026-12-21 verschickt, Antwort offen.
+- **Als Nächstes:** siehe Kalender in [`todo.md`](todo.md) und [`orga/today.md`](orga/today.md).
 - **Externer Review → Belegpflicht** (2026-12-22): jedes Muster mit offizieller Doku belegen, Abweichung vom Exposé, mit Prof zu klären.
 - **Fragen an den Prof:** gesammelt in [`orga/supervisor-questions.md`](orga/supervisor-questions.md).
 - Tagesprotokoll: [`log/`](log/) (`wocheN.md`)
@@ -68,6 +70,10 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 | `quick-start/` | Cats Effect Getting Started | 2.13, CE 3.5.3 |
 | `cats-effect-tutorial-series-3.x/` | Offizielles CE-Tutorial (CopyFile, Producer/Consumer) | 2.13, CE 3.5.2 |
 | `taxonomy-pilot/` | Pilot Fehlerklassen-Taxonomie: Szenarien ex1–ex4 je Future, CE und Kyo, ex3b mit `EitherT`, Flag-Test (`-Wall`) in den Kommentaren, ein Package pro Datei | Scala 3.10.1, Kyo 1.0.0-RC7, CE 3.7.1 |
+| `error-kinds-check/` | je Entwicklerfehler (F1–F11) ein Programm pro Bibliothek, Aktualitätsprüfung | wie oben |
+| `flag-matrix.sh` | kompiliert Pilot und Prüfprogramme mit 6 Flag-Einstellungen (Sensitivitätsanalyse E3) | |
+| `munit-compile-errors-check/` | zeigt, dass munit `compileErrors` die Flag-Fehler nicht sieht (E5) | munit 1.3.7 |
+| `program-boundary-check/` | unbehandelter Fehler am Programmrand: `KyoApp` vs. `.eval` vs. `IOApp` | wie oben |
 
 Für die Arbeit selbst gilt Scala 3, weil Kyo nur Scala 3 unterstützt.
 
