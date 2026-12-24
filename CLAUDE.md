@@ -45,4 +45,6 @@ was das Exposé sagt, was stattdessen gilt, Grund, Status (gilt / vorläufig / e
 ## Konventionen
 
 - Prosa Deutsch, Code und Dateinamen Englisch.
+- Text der Arbeit: auf Deutsch, Fachbegriffe auf Englisch ohne Übersetzung, einmal mit Quelle definieren und ins Glossar (`thesis/glossary.typ`) aufnehmen, kursiv nur bei der Definition.
+  Allgemein bekannte Begriffe (Compiler, Runtime, Compile-Time, Exception) brauchen weder Definition noch Glossar.
 - Aussagen über Bibliotheken (API, Verhalten, Versionen) gegen offizielle Doku oder Quellcode prüfen, nicht aus dem Gedächtnis.

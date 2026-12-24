@@ -68,5 +68,7 @@
 
 #bibliography("references.bib", title: "Literaturverzeichnis")
 
+#include "glossary.typ"
+
 // Pflichtteil laut Richtlinie Abschnitt 2.3: Eigenständigkeitserklärung und KI-Verzeichnis
 // (Vorlage der HTW, Grundlage: orga/ai-usage.md). Folgt in Woche 10.

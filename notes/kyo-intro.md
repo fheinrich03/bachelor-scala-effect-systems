@@ -111,6 +111,34 @@ Folie:
 - `Abort.run` macht aus dem Fehler einen Wert: `Result[UserError, User]` (`Success`, `Failure`, `Panic`)
 - you can trivially switch between effects (2nd example)
 
+### Abort behandeln: `run` und `recover`
+Quellen: [kyo-prelude-README](https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-prelude/README.md), [Abort.scala](https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-prelude/shared/src/main/scala/kyo/Abort.scala), [Sync.scala](https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/shared/src/main/scala/kyo/Sync.scala) (Tag v1.0.0-RC7). Beispiel: `test/taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala`
+
+**`run`: Effekt ausführen**
+- In Kyo ist ein Programm zunächst nur eine Beschreibung: `Order < Abort[NotFound]` sagt, was passieren _kann_, ohne dass schon etwas passiert ist.
+- README: „the program stays a value until you run it. To execute, you hand each effect off to a matching handler (`Abort.run`, `Env.run`, `Var.run`, ...)“
+- `run` heißt: diesen einen Effekt jetzt ausführen und auflösen. Bei `Abort` wird festgestellt, ob abgebrochen wurde. Ergebnis ist ein Wert vom Typ `Result`: `Success`, `Failure` oder `Panic`.
+- Danach steht `Abort` nicht mehr im Typ, weil der Effekt ausgeführt wurde.
+
+**`recover`: Ersatzwert im Fehlerfall**
+```scala
+Abort.recover[NotFound](_ => "unbekannt")(findOrder(id).map(_.name))
+//            ^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+//            1         2                 3
+```
+In Worten: „Führe `findOrder(id).map(_.name)` aus. Bricht es mit `NotFound` ab, nimm stattdessen `"unbekannt"` und rechne damit weiter.“
+1. `[NotFound]`: Typparameter, welcher Fehler behandelt wird. Andere `Abort`-Fehler bleiben im Typ.
+2. `(_ => "unbekannt")`: erste Parameterliste, der Handler `NotFound => String`. `_` = Fehlerwert wird nicht gebraucht, ausgeschrieben `(e: NotFound) => "unbekannt"`. Mit Fehlerwert: `e => s"unbekannt: ${e.id}"`
+3. `(findOrder(id).map(_.name))`: zweite Parameterliste, die abgesicherte Berechnung.
+
+- Scala erlaubt mehrere Parameterlisten hintereinander, das heißt Currying. Signatur (vereinfacht):
+  `def recover[E](onFail: E => B < S)(v: => A < (Abort[E] & S)): (A | B) < (S & Abort[Nothing])`
+- `v: => …` ist ein By-Name-Parameter: die Berechnung wird erst in `recover` ausgewertet.
+- Erst Handler, dann Berechnung: `E` ist schon bekannt, wenn Scala die Berechnung prüft, und die Berechnung kann als eingerückter Block folgen.
+- Typ vorher `String < Abort[NotFound]`, nachher `String < Abort[Nothing]`. `Abort[Nothing]` bleibt, weil `recover` mit einem Handler Panics (unerwartete Exceptions) nicht behandelt.
+- Passt trotzdem zu `String < Sync`, weil `opaque type Sync <: Abort[Nothing]` (Sync.scala). Panics auch abfangen: `recover(onFail, onPanic)`.
+- README: „use recover when you want recovery only for declared domain errors and want unexpected panics to escape“
+
 ### Kyo: Effect Widening
 ```scala
 val a: String < IO = "Hello"

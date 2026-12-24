@@ -7,92 +7,92 @@
 
 == Typsysteme
 
-// Begriffe nach Cardelli, deutsche Übersetzungen eigene Wahl. Englischen Begriff beim ersten Auftreten in Klammern nennen.
+// Begriffe nach Cardelli, auf Englisch ohne Übersetzung (Regel in CLAUDE.md). Kursiv nur bei der Definition, alle Begriffe im Glossar.
 
-Diese Arbeit vergleicht Effect-Systems unter anderem nach ihrer Typsicherheit. Damit dieser Vergleich
-nicht von einem unscharfen Alltagsbegriff abhängt, legt dieser Abschnitt die Begriffe nach
-#cite(<cardelli2004>, form: "prose") fest. Cardelli verwendet bewusst eine eigene, in sich konsistente
-Terminologie: Die Wörter _Typ_ und _Typisierung_ bezeichnen nur Konzepte zur Übersetzungszeit,
-Prüfungen zur Laufzeit heißen _dynamische Prüfung_ (_dynamic checking_) statt _dynamische Typisierung_
+Diese Arbeit vergleicht Effect-Systems unter anderem nach ihrer Typsicherheit. Um Inkonsistenz bei den Begrifflichkeiten zu vermeiden, werden Begriffsdefinitionen einheitlich von
+#cite(<cardelli2004>, form: "prose") übernommen. Es werden die Wörter _Type_ und _Typing_ nur für Konzepte zur Compile-Time verwendet,
+Prüfungen zur Runtime heißen _dynamic checking_ statt _dynamische Typisierung_
 @cardelli2004[S. 1].
 
-=== Ausführungsfehler
+=== Execution Errors
 
-Der grundlegende Zweck eines Typsystems ist nach Cardelli, das Auftreten von Ausführungsfehlern
-(_execution errors_) während der Laufzeit eines Programms zu verhindern @cardelli2004[S. 1].
+Der grundlegende Zweck eines Type Systems ist nach Cardelli, das Auftreten von _Execution Errors_
+während der Runtime eines Programms zu verhindern @cardelli2004[S. 1].
 Gilt das für alle Programme, die sich in einer Sprache ausdrücken lassen, heißt die Sprache
-_typsicher_ (_type sound_).
+_type sound_.
+// Achtung: Cardellis Glossar (S. 37f.) trennt type soundness (keine Forbidden Errors) von type safety
+// (keine Untrapped Errors). "Typsicher" als Übersetzung von type sound war falsch. Siehe Glossar.
 
-Was als Ausführungsfehler zählt, ist dabei nicht selbstverständlich. Neben offensichtlichen
+Was als Execution Error zählt, ist dabei nicht selbstverständlich. Neben offensichtlichen
 Abstürzen gibt es Fehler, die Daten unbemerkt beschädigen. Zugleich gibt es Fehler wie die Division
-durch null oder das Dereferenzieren von `nil`, die Typsysteme normalerweise _nicht_ verhindern
-@cardelli2004[S. 2]. Auch in einer statisch typisierten Sprache bleibt also eine Klasse von Fehlern,
+durch null oder das Dereferenzieren von `nil`, die Type Systems normalerweise _nicht_ verhindern
+@cardelli2004[S. 2]. Auch in einer Statically Checked Language bleibt also eine Klasse von Fehlern,
 über die der Typ eines Ausdrucks nichts aussagt.
 
-=== Typisierte und untypisierte Sprachen
+=== Typed und Untyped Languages
 
-Ein _Typ_ ist bei Cardelli eine obere Grenze für die Werte, die eine Variable während der Ausführung
+Ein _Type_ ist bei Cardelli eine obere Grenze für die Werte, die eine Variable während der Ausführung
 annehmen kann. Hat `x` den Typ `Boolean`, ist `not(x)` in jedem Programmlauf sinnvoll
-@cardelli2004[S. 2]. Sprachen, in denen Variablen solche Typen erhalten können, heißen _typisiert_.
-Untypisierte Sprachen schränken die Werte nicht ein; Operationen können dort auf unpassende Argumente
+@cardelli2004[S. 2]. Sprachen, in denen Variablen solche Typen erhalten können, heißen _Typed Languages_.
+Untyped Languages schränken die Werte nicht ein; Operationen können dort auf unpassende Argumente
 treffen und liefern dann einen beliebigen Wert, einen Fehler, eine Exception oder ein unbestimmtes
 Verhalten.
 
-Das _Typsystem_ ist der Teil einer typisierten Sprache, der die Typen aller Ausdrücke verfolgt und
-darüber entscheidet, ob ein Programm sich korrekt verhält. Eine Sprache ist typisiert, weil es ein
-Typsystem für sie gibt, unabhängig davon, ob Typen im Quelltext stehen: _Explizit typisierte_
-Sprachen schreiben die Typen aus, _implizit typisierte_ leiten sie ab @cardelli2004[S. 2].
+Das _Type System_ ist der Teil einer Typed Language, der die Typen aller Ausdrücke verfolgt und
+darüber entscheidet, ob ein Programm sich korrekt verhält. Eine Sprache ist typed, weil es ein
+Type System für sie gibt, unabhängig davon, ob Typen im Quelltext stehen: _Explicitly Typed Languages_
+schreiben die Typen aus, _Implicitly Typed Languages_ leiten sie ab @cardelli2004[S. 2].
 
 // Bezug zur Methodik: Deshalb gilt im Wertesystem die Regel "explizite Rückgabetypen an öffentlichen Methoden"
 // (method/evaluation-framework.md, 1.4). Ein Fehler im abgeleiteten Typ ist sonst nicht im Quelltext sichtbar.
 
-=== Abgefangene Fehler und Sicherheit
+=== Trapped Errors und Safe Languages
 
-Cardelli unterscheidet zwei Arten von Ausführungsfehlern @cardelli2004[S. 3]:
+Cardelli unterscheidet zwei Arten von Execution Errors @cardelli2004[S. 3]:
 
-- _Abgefangene Fehler_ (_trapped errors_) beenden die Berechnung sofort, etwa eine Division durch null.
-- _Nicht abgefangene Fehler_ (_untrapped errors_) bleiben eine Zeit lang unbemerkt und führen später zu
+- _Trapped Errors_ beenden die Berechnung sofort, etwa eine Division durch null.
+- _Untrapped Errors_ bleiben eine Zeit lang unbemerkt und führen später zu
   beliebigem Verhalten, etwa ein Lesezugriff über das Ende eines Arrays hinaus ohne Grenzprüfung.
 
-Ein Programmteil ist _sicher_ (_safe_), wenn er keine nicht abgefangenen Fehler verursachen kann; eine
-Sprache, in der alle Programmteile sicher sind, ist eine _sichere Sprache_. Untypisierte Sprachen
-erreichen Sicherheit durch Prüfungen zur Laufzeit, typisierte Sprachen durch das Zurückweisen
-potenziell unsicherer Programme zur Übersetzungszeit; viele kombinieren beides @cardelli2004[S. 3].
+Ein Programmteil ist _safe_, wenn er keine Untrapped Errors verursachen kann; eine
+Sprache, in der alle Programmteile safe sind, ist eine _Safe Language_. Untyped Languages
+erreichen Safety durch Prüfungen zur Runtime, Typed Languages durch das Zurückweisen
+von Programmen zur Compile-Time, die potenziell nicht safe sind; viele kombinieren beides @cardelli2004[S. 3].
 
-=== Verbotene Fehler und wohlverhaltene Programme
+=== Forbidden Errors und well behaved Programme
 
-Typisierte Sprachen wollen meist mehr als Sicherheit. Dazu legt eine Sprache eine Teilmenge der
-Ausführungsfehler als _verbotene Fehler_ (_forbidden errors_) fest. Sie umfasst alle nicht abgefangenen
-und einen Teil der abgefangenen Fehler. Ein Programm, in dem kein verbotener Fehler auftritt, ist
-_wohlverhalten_ (_well behaved_). Für eine Sprache, in der alle zulässigen Programme wohlverhalten sind
-(_strongly checked_), gilt @cardelli2004[S. 3]:
+Typed Languages wollen meist mehr als Safety. Dazu legt eine Sprache eine Teilmenge der
+Execution Errors als _Forbidden Errors_ fest. Sie umfasst alle Untrapped Errors
+und einen Teil der Trapped Errors. Ein Programm, in dem kein Forbidden Error auftritt, ist
+_well behaved_. Für eine Sprache, in der alle zulässigen Programme well behaved sind
+(_Strongly Checked Language_), gilt @cardelli2004[S. 3]:
 
-+ Es treten keine nicht abgefangenen Fehler auf (Sicherheit).
-+ Es tritt keiner der als verboten festgelegten abgefangenen Fehler auf.
-+ Andere abgefangene Fehler können auftreten. Sie zu vermeiden, liegt in der Verantwortung der
++ Es treten keine Untrapped Errors auf (Safety).
++ Es tritt keiner der als forbidden festgelegten Trapped Errors auf.
++ Andere Trapped Errors können auftreten. Sie zu vermeiden, liegt in der Verantwortung der
   Programmierenden.
 
-Statisch geprüfte Sprachen setzen dieses Verhalten durch eine Prüfung zur Übersetzungszeit durch, das
-_Typechecking_. Ein Programm, das sie besteht, ist _wohltypisiert_ (_well typed_), sonst _schlecht
-typisiert_ (_ill typed_). Schlecht typisiert heißt nicht zwingend fehlerhaft: Es kann auch bedeuten,
-dass der Typechecker das gute Verhalten lediglich nicht garantieren konnte @cardelli2004[S. 3f.].
+_Statically Checked Languages_ setzen dieses Verhalten durch eine Prüfung zur Compile-Time durch, das
+_Typechecking_. Ein Programm, das sie besteht, ist _well typed_, sonst _ill typed_. Ill typed heißt
+nicht zwingend fehlerhaft: Es kann auch bedeuten, dass der Typechecker das gute Verhalten lediglich
+nicht garantieren konnte @cardelli2004[S. 3f.].
 
 === Folgerung für diese Arbeit
 
 // Eigene Übertragung auf Effect-Systems, nicht bei Cardelli. Vor dem Schreiben als eigene Einordnung kennzeichnen.
 
-Auf der Java Virtual Machine enden Laufzeitfehler als Exceptions; im Sinne Cardellis sind sie
-abgefangen. Die drei untersuchten Ansätze unterscheiden sich daher nicht in der Sicherheit, sondern
-darin, welche der abgefangenen Fehler ihr Typ ankündigt und welche er zu verbotenen Fehlern macht,
-also zur Übersetzungszeit erzwingt, dass sie behandelt werden. Daraus ergeben sich die drei
+Auf der Java Virtual Machine enden Runtime-Fehler als Exceptions; im Sinne Cardellis sind sie
+Trapped Errors. Die drei untersuchten Ansätze unterscheiden sich daher nicht in der Safety, sondern
+darin, welche Trapped Errors ihr Typ ankündigt und welche er zu Forbidden Errors macht,
+also zur Compile-Time erzwingt, dass sie behandelt werden. Daraus ergeben sich die drei
 Fehlerklassen dieser Arbeit:
 
 #table(
   columns: 2,
   [*Fehlerklasse*], [*Einordnung nach Cardelli*],
-  [Übersetzungszeit], [Der nicht behandelte Fehlerfall macht das Programm schlecht typisiert; es wird nicht übersetzt.],
-  [Laufzeit mit Typ-Hinweis], [Abgefangener, nicht verbotener Fehler, den der Typ des Ausdrucks ankündigt.],
-  [Laufzeit ohne Hinweis], [Abgefangener, nicht verbotener Fehler, über den der Typ nichts aussagt (Punkt 3 oben).],
+  [Compile-Time], [Der nicht behandelte Fehlerfall macht das Programm ill typed; es wird nicht übersetzt.],
+  [Runtime mit Typ-Hinweis], [Trapped Error, kein Forbidden Error, den der Typ des Ausdrucks ankündigt.],
+  [Runtime ohne Hinweis], [Trapped Error, kein Forbidden Error, über den der Typ nichts aussagt (Punkt 3 oben).],
 )
 
 // Genaue Abgrenzung der Klassen: method/evaluation-framework.md (Fehlerklassen-Taxonomie, noch offen).
@@ -103,12 +103,12 @@ Futures, Cats Effect und Kyo sind Bibliotheken; was sie über Fehler im Typ ausd
 davon ab, was das Typsystem von Scala anbietet. Dieser Abschnitt fasst die dafür relevanten
 Sprachmittel von Scala 3 zusammen.
 
-=== Statische Typisierung und Typinferenz
+=== Statische Typisierung und Type Inference
 
 Scala ist statisch typisiert, fühlt sich nach der offiziellen Dokumentation aber oft flexibel und
 dynamisch an, weil Typen in vielen Fällen nicht ausgeschrieben werden müssen: Der Compiler leitet sie
-per Typinferenz ab @scala3_book_types_intro. Nach Cardelli ist Scala damit eine typisierte Sprache, die
-explizite und implizite Typisierung mischt.
+per _Type Inference_ ab @scala3_book_types_intro. Nach Cardelli ist Scala damit eine Typed Language, die
+explicit und implicit Typing mischt.
 
 ```scala
 val n = 1            // abgeleitet: Int
@@ -130,7 +130,7 @@ Alle Typen in Scala bilden eine Hierarchie @scala3_book_first_look_types:
 // Dass ein throw-Ausdruck den Typ Nothing hat, sagt die Doku nur indirekt. Vor dem Schreiben in der Spezifikation belegen.
 Für die Fehlerbetrachtung sind die beiden letzten Punkte entscheidend. Weil eine geworfene Exception den
 Typ `Nothing` hat und `Nothing` zu jedem Typ passt, kann jeder Ausdruck eine Exception werfen, ohne dass sein Typ es
-zeigt. Weil `Null` Untertyp aller Referenztypen ist, kann jeder Wert vom Typ `String` zur Laufzeit
+zeigt. Weil `Null` Untertyp aller Referenztypen ist, kann jeder Wert vom Typ `String` zur Runtime
 `null` sein. Das ist genau der Fall des Dereferenzierens von `nil`, den Cardelli als typischerweise nicht
 verhinderten Fehler nennt @cardelli2004[S. 2].
 
@@ -151,7 +151,7 @@ Exceptions in Scala als _unchecked_ und stellt fest, dass sie im Typsystem nicht
 `import language.experimental.saferExceptions` verfügbar. Javas geprüfte Exceptions gelten dort als
 im Prinzip richtig, in der Praxis aber weithin als Fehlgriff @scala3_ref_canthrow.
 
-Ohne diese Erweiterung fällt jede Exception in Scala in die Klasse _Laufzeit ohne Hinweis_: Die
+Ohne diese Erweiterung fällt jede Exception in Scala in die Klasse _Runtime ohne Hinweis_: Die
 Signatur `def find(id: Long): Order` sagt nicht, dass `find` fehlschlagen kann.
 
 === Fehler als Werte: `Option`, `Try` und `Either`
@@ -172,22 +172,22 @@ Die drei Typen kündigen den Fehler unterschiedlich genau an: `Option` sagt nur,
 fehlen kann, `Try` legt den Fehler auf `Throwable` fest, `Either` benennt den Fehlertyp. Für die
 Taxonomie dieser Arbeit sind das Typ-Hinweise unterschiedlicher Schärfe.
 
-=== Generische und höherkindige Typen
+=== Generische Typen und Higher-Kinded Types
 
 Klassen und Traits können Typen als Parameter in eckigen Klammern erhalten, etwa `Stack[A]`
 @scala3_book_generics. Geht man eine Stufe weiter, nimmt ein Typparameter selbst einen Typkonstruktor
-auf. Solche höherkindigen Typen (_higher-kinded types_) sind Typkonstruktoren wie `List` oder `Map`
+auf. Solche _Higher-Kinded Types_ sind Typkonstruktoren wie `List` oder `Map`
 @scala3_ref_kind_polymorphism. Sie erlauben Code, der über „irgendeinen Effekt `F`“ abstrahiert, und
 sind die Grundlage für Typen wie `F[A]` in Cats Effect.
 
 // Belegen, wie Cats Effect F[_] verwendet (Doku Cats Effect, Typeclasses), bevor es hier steht.
 
-=== Typklassen
+=== Type Classes
 
-Typklassen fügen einem bestehenden Datentyp neues Verhalten hinzu, ohne Vererbung zu verwenden. In
+_Type Classes_ fügen einem bestehenden Datentyp neues Verhalten hinzu, ohne Vererbung zu verwenden. In
 Scala 3 sind sie Traits mit einem oder mehreren Typparametern, deren Implementierungen als
 `given`-Instanzen bereitgestellt werden @scala3_book_type_classes. Cats und Cats Effect bauen ihre
-Abstraktionen auf Typklassen auf.
+Abstraktionen auf Type Classes auf.
 
 // Letzten Satz mit der Cats-Effect-Doku belegen (z. B. Typeclasses-Seite), dann zitieren.
 
@@ -210,24 +210,24 @@ yield b
 Ausbaustufe 1 (sequenzielle Komposition) beruht in allen drei Varianten auf diesem Mechanismus. Die
 Übersetzung setzt voraus, dass alle Generatoren einer Comprehension denselben äußeren Typ haben. Liefert
 ein Schritt `IO[A]` und ein anderer `IO[Either[E, A]]`, passen sie nicht ohne Weiteres zusammen. An
-dieser Stelle setzen Monad-Transformer wie `EitherT` an (Abschnitt TODO).
+dieser Stelle setzen Monad Transformers wie `EitherT` an (Abschnitt TODO).
 
 // Die Aussage "gleicher äußerer Typ" folgt aus den Übersetzungsregeln (flatMap von IO erwartet eine Funktion nach IO[B]).
 // Vor dem Schreiben mit @cats_eithert belegen.
 
-=== Vereinigungs- und Schnittmengentypen
+=== Union Types und Intersection Types
 
 Scala 3 kennt zwei Typoperatoren, die für die Kombination von Fehlern und Effekten wichtig sind
 @scala3_book_union_types @scala3_book_intersection_types:
 
-- Der Vereinigungstyp `A | B` beschreibt Werte, die _entweder_ vom Typ `A` _oder_ vom Typ `B` sind.
-- Der Schnittmengentyp `A & B` beschreibt Werte, die _zugleich_ vom Typ `A` und vom Typ `B` sind.
+- Der _Union Type_ `A | B` beschreibt Werte, die _entweder_ vom Typ `A` _oder_ vom Typ `B` sind.
+- Der _Intersection Type_ `A & B` beschreibt Werte, die _zugleich_ vom Typ `A` und vom Typ `B` sind.
 
 Beide Operatoren sind kommutativ: `A | B` ist derselbe Typ wie `B | A`, `A & B` derselbe wie `B & A`.
 Damit lassen sich mehrere mögliche Fehler (`NotFound | Timeout`) oder mehrere Anforderungen ohne
 festgelegte Reihenfolge ausdrücken.
 
-// Bezug zu Kyo: Effektmengen wie `A < (Sync & Abort[E])` nutzen Schnittmengentypen, die Reihenfolge der Effekte zählt daher nicht
+// Bezug zu Kyo: Effektmengen wie `A < (Sync & Abort[E])` nutzen Intersection Types, die Reihenfolge der Effekte zählt daher nicht
 // (notes/kyo-intro.md, gegen RC7 geprüft). Vor dem Zitieren im kyo-README (Tag v1.0.0-RC7) belegen, dann @kyo_readme_rc7.
 
 === Zwischenfazit
@@ -235,11 +235,27 @@ festgelegte Reihenfolge ausdrücken.
 Scala liefert die Bausteine, aber keine fertige Antwort auf die Frage, wie Fehler und Effekte im Typ
 erscheinen. Exceptions sind ungeprüft und unsichtbar; `Option`, `Try` und `Either` machen Fehler
 sichtbar, lassen sich mit anderen Effekten aber nur über einheitliche äußere Typen in einer
-`for`-Comprehension kombinieren. Höherkindige Typen und Typklassen sind die Grundlage für Cats Effect,
-Vereinigungs- und Schnittmengentypen die Grundlage für Kyo. Die folgenden Abschnitte zeigen, wie die
+`for`-Comprehension kombinieren. Higher-Kinded Types und Type Classes sind die Grundlage für Cats Effect,
+Union und Intersection Types die Grundlage für Kyo. Die folgenden Abschnitte zeigen, wie die
 beiden Bibliotheken diese Mittel einsetzen.
 
 == Kyo
 
 // Entwurf von Felix (vorher thesis/01-introduction/kyo.typ).
 Kyo is a Scala
+
+// Einleitung Kyo (Entwurf, 2026-12-24, nach Felix' Vorgabe formuliert; Felix ergänzt noch).
+// Belege: kyo-prelude-README, Tag v1.0.0-RC7, Einleitung und Abschnitt „Abort“.
+In Kyo steht im Typ, welche Effekte ein Programm noch ausführen muss. Ein Wert vom Typ `A < S` liefert
+ein Ergebnis vom Typ `A`, sobald die Effekte in `S` ausgeführt sind @kyo_prelude_readme. Eine Funktion,
+die eine Bestellung sucht und abbricht, wenn es sie nicht gibt, hat zum Beispiel den Rückgabetyp
+`Order < Abort[NotFound]`. Dieser Typ sagt, was passieren _kann_, ohne dass schon etwas passiert ist.
+Solange niemand die Effekte ausführt, ist das Programm nur eine Beschreibung. Die Dokumentation
+formuliert das so: „the program
+stays a value until you run it. To execute, you hand each effect off to a matching handler (`Abort.run`,
+`Env.run`, `Var.run`, ...)“ @kyo_prelude_readme.
+
+- `run` heißt also: Diesen einen Effekt jetzt ausführen und auflösen. Bei `Abort` wird dabei festgestellt,
+  ob abgebrochen wurde oder nicht. Das Ergebnis ist ein Wert vom Typ `Result`: `Success`, `Failure` oder
+  `Panic` @kyo_prelude_readme.
+- Danach steht `Abort` nicht mehr im Typ, weil der Effekt ausgeführt wurde.
