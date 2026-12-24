@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F3: Getypter Fehler nicht behandelt (notes/typical-error-kinds.md)
+// Entwicklerfehler F3: Getypter Fehler nicht behandelt (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/README.md (Z. 11, für Future kein eigener Beleg)
 //

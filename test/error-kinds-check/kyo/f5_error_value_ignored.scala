@@ -1,10 +1,10 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F5: Fehlerwert ignoriert (Fehler als normaler Wert statt `Abort`) (notes/typical-error-kinds.md)
+// Entwicklerfehler F5: Fehlerwert ignoriert (Fehler als normaler Wert statt `Abort`) (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://users.scala-lang.org/t/exploring-kyo-idiomatic-usage/12192 (Kyo 1.0 RC1: `Maybe` statt `Abort` wird als
-//         normaler Wert durchgereicht); Belegstärke laut Notiz schwach, Fehlerart „aus dem Pilot abgeleitet“.
+//         normaler Wert durchgereicht); Belegstärke laut Notiz schwach, Entwicklerfehler „aus dem Pilot abgeleitet“.
 //
 // Fehler: `deleteOrder` liefert `Either[NotFound, Unit]`, `findOrder` liefert `Maybe[Order]` statt `Abort[NotFound]`.
 //         Der Aufrufer verkettet mit `andThen` bzw. `_ <-` (nicht als Anweisung, das wäre F1) und ignoriert den Wert.

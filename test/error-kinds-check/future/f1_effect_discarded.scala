@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F1: Effekt verworfen, als Anweisung statt verkettet (notes/typical-error-kinds.md)
+// Entwicklerfehler F1: Effekt verworfen, als Anweisung statt verkettet (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: https://contributors.scala-lang.org/t/pre-sip-limiting-value-discards/3729
 //

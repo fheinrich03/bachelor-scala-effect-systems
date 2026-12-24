@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F10: Timeout greift nicht, Arbeit läuft weiter (notes/typical-error-kinds.md)
+// Entwicklerfehler F10: Timeout greift nicht, Arbeit läuft weiter (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: Stack Overflow 16009837, https://stackoverflow.com/questions/16009837
 //         (fehlende Cancellation wird bei Future laut CLAUDE.md nicht bewertet, nur dokumentiert)

@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F2: Verschachtelter Effekt, map statt flatMap (notes/typical-error-kinds.md)
+// Entwicklerfehler F2: Verschachtelter Effekt, map statt flatMap (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: https://underscore.io/blog/posts/2016/11/24/value-discard.html
 //

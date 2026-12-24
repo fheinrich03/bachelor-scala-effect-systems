@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F1: Effekt verworfen (als Anweisung, nicht verkettet) (notes/typical-error-kinds.md)
+// Entwicklerfehler F1: Effekt verworfen (als Anweisung, nicht verkettet) (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/README.md (Z. 50: Flags „required“, fangen „silently discarded effects“)
 //

@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F3: Getypter Fehler nicht behandelt (notes/typical-error-kinds.md)
+// Entwicklerfehler F3: Getypter Fehler nicht behandelt (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/README.md (Z. 11: „an error path left unhandled does not compile“),
 //         https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/README.md (Z. 99: „The `run` block accepts `A < (Async & Scope & Abort[Any])`“)

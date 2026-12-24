@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F10: Timeout greift nicht (notes/typical-error-kinds.md)
+// Entwicklerfehler F10: Timeout greift nicht (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/README.md (Z. 133: „`Async.race` completes only on a successful
 //         computation … it waits indefinitely for a success.“; Z. 61: „An infinite duration disables `Async.timeout`“)

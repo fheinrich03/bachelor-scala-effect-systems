@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F2: Verschachtelter Effekt (`map` statt `flatMap`, `yield` eines Effekts) (notes/typical-error-kinds.md)
+// Entwicklerfehler F2: Verschachtelter Effekt (`map` statt `flatMap`, `yield` eines Effekts) (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-kernel/README.md (Z. 60: „`map` and `flatMap` are the same operation“;
 //         Z. 77: „Lifting a computation into another computation is refused, and the fix is `.flatten`“;

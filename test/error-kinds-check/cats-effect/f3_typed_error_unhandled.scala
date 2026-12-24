@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep org.typelevel::cats-effect:3.7.1
 
-// Fehlerart F3: Getypter Fehler nicht behandelt (notes/typical-error-kinds.md)
+// Entwicklerfehler F3: Getypter Fehler nicht behandelt (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in CE 3.7.1 noch auftreten?
 // Quelle: https://typelevel.org/cats/datatypes/eithert.html (Aufwand der Behandlung; kein direkter CE-Beleg, siehe Notiz)
 //

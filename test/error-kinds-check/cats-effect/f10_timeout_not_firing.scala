@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep org.typelevel::cats-effect:3.7.1
 
-// Fehlerart F10: Timeout greift nicht (notes/typical-error-kinds.md)
+// Entwicklerfehler F10: Timeout greift nicht (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in CE 3.7.1 noch auftreten?
 // Quelle: https://typelevel.org/cats-effect/docs/faq
 //

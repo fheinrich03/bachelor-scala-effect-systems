@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep org.typelevel::cats-effect:3.7.1
 
-// Fehlerart F2: Verschachtelter Effekt, map statt flatMap (notes/typical-error-kinds.md)
+// Entwicklerfehler F2: Verschachtelter Effekt, map statt flatMap (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in CE 3.7.1 noch auftreten?
 // Quelle: https://afiore.github.io/website/blog/2020/02/15/discarding-io
 //

@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F4: Fehler als Exception statt im Typ (`throw` statt `Abort.fail`) (notes/typical-error-kinds.md)
+// Entwicklerfehler F4: Fehler als Exception statt im Typ (`throw` statt `Abort.fail`) (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-prelude/README.md (Z. 32: `recover` „leaves it unhandled in `Abort[Nothing]`“),
 //         https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/shared/src/main/scala/kyo/Sync.scala (Z. 22: Panics in `Abort[Nothing]`)

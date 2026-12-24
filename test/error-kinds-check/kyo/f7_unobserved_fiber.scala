@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
-// Fehlerart F7: Fehler in nebenläufiger Arbeit nicht beobachtet (Fiber, Fire-and-forget) (notes/typical-error-kinds.md)
+// Entwicklerfehler F7: Fehler in nebenläufiger Arbeit nicht beobachtet (Fiber, Fire-and-forget) (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in Kyo 1.0.0-RC7 noch auftreten?
 // Quelle: https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/README.md (Z. 231: „`Fiber.initUnscoped` skips scope management …
 //         A leaked unscoped fiber is a resource leak in practice.“)

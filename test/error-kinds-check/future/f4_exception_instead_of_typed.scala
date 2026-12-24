@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F4: Fehler als Exception statt im Typ (notes/typical-error-kinds.md)
+// Entwicklerfehler F4: Fehler als Exception statt im Typ (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: https://docs.scala-lang.org/overviews/core/futures.html
 //

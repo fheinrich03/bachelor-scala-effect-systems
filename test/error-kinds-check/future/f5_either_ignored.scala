@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F5: Fehlerwert ignoriert, Either im Future verworfen (notes/typical-error-kinds.md)
+// Entwicklerfehler F5: Fehlerwert ignoriert, Either im Future verworfen (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: kein direkter Beleg, aus dem Pilot abgeleitet (test/taxonomy-pilot/future/ex3_result_ignored.scala);
 //         indirekt https://underscore.io/blog/posts/2016/11/24/value-discard.html

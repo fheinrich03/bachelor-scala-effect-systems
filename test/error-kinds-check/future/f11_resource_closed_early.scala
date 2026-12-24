@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F11: Ressource zu früh freigegeben (notes/typical-error-kinds.md)
+// Entwicklerfehler F11: Ressource zu früh freigegeben (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: Stack Overflow 20720708, https://stackoverflow.com/questions/20720708
 //

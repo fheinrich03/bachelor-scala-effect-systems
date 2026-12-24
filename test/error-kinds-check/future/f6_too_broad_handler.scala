@@ -1,6 +1,6 @@
 //> using scala 3.10.1
 
-// Fehlerart F6: Falscher oder zu breiter Handler (notes/typical-error-kinds.md)
+// Entwicklerfehler F6: Falscher oder zu breiter Handler (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler mit Future (Scala 3.10.1) auftreten?
 // Quelle: https://gist.github.com/djspiewak/ac72649347dc2ce3c384f996d3ea7a58 (CE/EitherT; für Future kein eigener Beleg)
 //

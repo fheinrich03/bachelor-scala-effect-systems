@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep org.typelevel::cats-effect:3.7.1
 
-// Fehlerart F4: Fehler als Exception statt im Typ (notes/typical-error-kinds.md)
+// Entwicklerfehler F4: Fehler als Exception statt im Typ (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in CE 3.7.1 noch auftreten?
 // Quelle: https://stackoverflow.com/questions/54677385
 //

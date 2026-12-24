@@ -1,7 +1,7 @@
 //> using scala 3.10.1
 //> using dep org.typelevel::cats-effect:3.7.1
 
-// Fehlerart F6: Falscher Handler, EitherT-Handler fängt die IO-Exception nicht (notes/typical-error-kinds.md)
+// Entwicklerfehler F6: Falscher Handler, EitherT-Handler fängt die IO-Exception nicht (notes/typical-error-kinds.md)
 // Frage: Kann der Fehler in CE 3.7.1 noch auftreten?
 // Quelle: https://gist.github.com/djspiewak/ac72649347dc2ce3c384f996d3ea7a58
 //
