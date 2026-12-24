@@ -1,49 +1,24 @@
+Tagesplan Do 24.12.2026 (laut Kalender frei, Stand abends)
 
-1. Mail an die externe Review-Person (vormittags, kurz)
-- Kontext: Das ist eine der Maßnahmen gegen Bias aus deinem Exposé. Eine Scala-erfahrene Person prüft vor der finalen Messung, ob deine drei Varianten idiomatisch geschrieben sind.
-- Zeitraum nennen: 25. bis 31.01.2027.
-- Offen: Wen fragst du? Das musst du selbst entscheiden.
+Heute erledigt:
+- Pilot erweitert: ex3b (`EitherT`), ex4 (Effekt als Anweisung), Future-Variante für alle Szenarien, alles ausgeführt.
+- E3-Test: `-Wall` ändert ex3 nicht, macht aber ex4 in allen drei Bibliotheken zu einer Warnung.
+- Entschieden: E2.1 (`Throwable` ist kein Typ-Hinweis), E2.2 (Warnung nur mit `-Werror` = Compile-Time), E2.3 (`.value.void` kein neuer Fall, ex3b jetzt mit `foldF`), E6 (CE mit `Throwable` und mit `EitherT`).
+- Rohtext Kap. 4 (Hypothese, Taxonomie, Pilot, Ordnerstruktur), Kyo-Einleitung in Kap. 2.
 
-2. KI-Protokoll anlegen (15 Minuten)
-- Kontext: Das KI-Verzeichnis ist laut HTW-Richtlinie Pflicht. Führst du es laufend, musst du es im Februar nicht rekonstruieren.
-- Umsetzung: z. B. orga/ai-usage.md mit den Spalten Datum, Werkzeug, wofür, Teil der Arbeit.
-- Rückwirkend nachtragen: Claude hat dir bisher bei Plan-Review, Notizen-Korrektur, Mail-Entwurf, Recherche zur Richtlinie und dem Wertesystem-Entwurf geholfen.
+Falls heute noch Zeit ist (sonst Mo 28.12.):
 
-3. Wertesystem: Fehlerklassen-Taxonomie (vormittags, Hauptaufgabe)
-- Kontext: Sie beantwortet Sub-Frage 2 (Typsicherheit). Sie kommt als nächster Abschnitt in method/evaluation-framework.md.
-- Drei Klassen aus dem Exposé:
-  - compile-time
-  - runtime mit Typ-Hinweis
-  - runtime ohne Hinweis
-- Erwartete Fehler aus dem Exposé: Verbindungsabbruch, Serialisierungsfehler, nicht gefundene Ressource, Nebenläufigkeitskonflikt, Timeout.
-- Zu klären: eine genaue Definition jeder Klasse und wie du einen Fehler auslöst und zuordnest.
-- Wie gestern: eine Entscheidung nach der anderen.
-- Bleibt offen: Ob Fehler getypt sein müssen, klärst du beim Termin mit dem Prof im Januar.
+1. notes/typical-error-kinds.md ansehen, Liste der Fehlerarten festlegen, dann E1 entscheiden (Tendenz: Variante C)
+- Optionen und Vorschlag: method/evaluation-framework.md, Abschnitt 4, E1. Erklärung im Chat vom 24.12.
+- Blockiert E4 und E5.
 
-4. Rohtext: Monad-Transformer-Problem (30 bis 60 Minuten, gestern nicht geschafft)
-- Wohin: thesis/02-fundamentals.typ.
-- Geprüfte Quellen:
-  - kiselyov2013extensible und bogard_boilerplate in src/expose/expose.bib
-  - cats_eithert in thesis/candidates.bib
-- Rohmaterial: der Abschnitt „Unterschiede Cats Effect vs. Kyo“ in notes/kyo-intro.md, dazu die Idee in thesis/01-introduction.typ.
+2. E3 entschieden: komplettes Flag-Set aus der Kyo-README (inkl. `-language:strictEquality`) für alle Varianten.
 
-5. Kyo-READMEs fertig lesen (nachmittags)
-- kyo-prelude mit Abort und kyo-core mit Sync, Async und Scope, immer auf dem Tag v1.0.0-RC7. Die Links stehen in todo.md, Abschnitt 2.
-
-6. Log in log/woche2.md.
+Mo 28.12.:
+- Restliche Taxonomie-Entscheidungen, E4 und E5 grob.
+- Cognitive Dimensions anfangen: Green & Petre 1996 und Clarke 2005 (S. 131f.), Quellen in src/expose/expose.bib.
+- `for`/`flatMap`, `Either`, `EitherT` lesen.
 
 Nebenbei offen:
-- Antwort vom Prof: Schau in dein HTW-Postfach.
-- Drei neue Quellen: Park, Nagappan & Ball und Nugroho sind noch nicht in candidates.bib.
-- Git: Die 5 Commits von gestern sind noch nicht gepusht. Die heutigen Änderungen an todo.md und ai-context.md sind noch nicht committet.
-
----
-
-Vorschlag für heute
-
-1. Cardelli Abschnitt 1 lesen, etwa 30 Minuten.
-2. Methodik-Teil von Gao et al. lesen, etwa 30 Minuten.
-3. Abort im kyo-prelude-README lesen.
-4. Danach entscheiden wir E1 und E2 zusammen, wie gestern eine nach der anderen. Am besten mit einem kleinen Test: dieselbe Funktion mit dem Fall „nicht gefunden“ in allen drei Varianten.
-
-Soll ich in method/evaluation-framework.md einen Abschnitt für die Taxonomie anlegen, mit E1 bis E6 als offenen Punkten?
+- Antwort vom Prof (HTW-Postfach).
+- Git: viele Änderungen seit dem 22.12. nicht committet, 2 Commits nicht gepusht.

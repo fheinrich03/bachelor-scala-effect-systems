@@ -1,6 +1,6 @@
 # Todo
 
-Stand: 2026-12-21 (Woche 2). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`orga/plan-review.md`](orga/plan-review.md).
+Stand: 2026-12-24 (Woche 2). **Abgabe: Montag, 22.02.2027.** Begründung der Reihenfolge: [`orga/plan-review.md`](orga/plan-review.md).
 
 Jeden Tag: 30 bis 60 Minuten Rohtext in `thesis/`, neue Quellen in `thesis/candidates.bib`, Log-Eintrag.
 
@@ -11,10 +11,11 @@ Ordnet die Aufgaben unten Tagen zu. Annahme: 24.–27.12. und 31.12.–01.01. fr
 | Tag | Aufgaben |
 | --- | --- |
 | Mo 21.12. | ✅ Mail an Prof. Gärtner · ✅ Wertesystem-Gerüst (Codezeilen, Diff-Kennzahl), lesen und entscheiden · Rohtext Monad-Transformer-Problem |
-| Di 22.12. | ✅ Review-Person → Belegpflicht entschieden · ✅ KI-Protokoll anlegen · Wertesystem: Fehlerklassen-Taxonomie · Rohtext Monad-Transformer-Problem (von Mo verschoben) · nachmittags Kyo-READMEs (`kyo-prelude`, `kyo-core`) fertig lesen |
-| Mi 23.12. | Wertesystem: getypte Fehler, Cognitive Dimensions (Green & Petre, Clarke) → **v0 fertig** · nachmittags Kyo-Vortrag Lambda Days |
-| Do 24. – So 27.12. | frei |
-| Mo 28.12. | `for`/`flatMap`, `Either`, `EitherT` lesen · Cats-Effect-Mini-Programm in Scala 3 |
+| Di 22.12. | ✅ Review-Person → Belegpflicht entschieden · ✅ KI-Protokoll anlegen · ✅ Wertesystem: Fehlerklassen-Taxonomie (Gerüst E1–E6) · ✅ Cardelli, Glossar, Rohtext Kap. 2 · Rohtext Monad-Transformer-Problem (von Mo verschoben) · nachmittags Kyo-READMEs (`kyo-prelude`, `kyo-core`) fertig lesen |
+| Mi 23.12. | ✅ Gao et al. Methodik · ✅ Taxonomie-Pilot ex1–ex3 (Kyo, CE) · ~~getypte Fehler~~ (24.12. entschieden: beide CE-Varianten) · Cognitive Dimensions → nach 28.12. verschoben · Kyo-Vortrag Lambda Days |
+| Do 24.12. | eigentlich frei. ✅ Pilot: ex3b (`EitherT`), ex4, Future-Variante, Flag-Test (E3) · ✅ E2.1 und E6 entschieden · ✅ Rohtext Kap. 4 · ✅ E2 komplett entschieden · offen: E1, E3 |
+| Fr 25. – So 27.12. | frei |
+| Mo 28.12. | **Taxonomie-Entscheidungen fertig** (E1, E2, E3, dann E4/E5 grob) · **Cognitive Dimensions** anfangen (Green & Petre 1996, Clarke 2005 S. 131f.) · `for`/`flatMap`, `Either`, `EitherT` lesen |
 | Di 29.12. | Pilot Stufe 1 und 2 in allen drei Varianten |
 | Mi 30.12. | Pilot Stufe 3 und 4 |
 | Do 31.12. – Fr 01.01. | frei |
@@ -38,7 +39,13 @@ Ordnet die Aufgaben unten Tagen zu. Annahme: 24.–27.12. und 31.12.–01.01. fr
   - [x] KI-Protokoll angelegt (`orga/ai-usage.md`, 2026-12-22), wird ab jetzt laufend geführt
   - [ ] HTW-Vorlage holen: [Eigenständigkeit erklären, KI-Verzeichnis](https://www.htw-berlin.de/lehre/lehre-gestalten/ki-in-lehre-und-pruefungen/eigenstaendigkeit-erklaeren-ki-verzeichnis)
   - [ ] Regeln aus der Antwort des Profs übernehmen, Abschnitt in der Arbeit schreiben (Woche 10)
+- [ ] **Titel prüfen (Woche 8, ab 01.02., drei Wochen vor Abgabe):** Passt „Typsicherheit“ noch zu dem, was gemessen wurde?
+  Bei Cardelli ist _type safety_ nur „keine untrapped errors“, gemeint ist eher _type soundness_ (`thesis/glossary.typ`, Kap. 2).
+  Antwort von Gärtner dazu berücksichtigen (`orga/supervisor-questions.md`), ggf. Titeländerung beantragen.
 - [ ] Bib-Eintrag `htw_richtlinie_ai_2024` auf Stand WiSe 26/27 aktualisieren, 10-Wochen-Aussage dort prüfen
+- [ ] **Repo vor der Abgabe zugänglich machen:** Die Arbeit verlinkt `thesis_repo` und `test/taxonomy-pilot` (Kap. 4), das Repo ist privat.
+  Öffentlich oder HTW-GitLab je nach Antwort des Profs (Mail 2026-12-21). Vorher klären, ob `src/` (Literatur-PDFs) mit veröffentlicht werden darf.
+  Links auf einen Commit oder Tag pinnen.
 
 ## 2. Kyo und Kernkonzept (bis So 20.12.)
 
@@ -60,10 +67,18 @@ Datei: `method/evaluation-framework.md`. Braucht noch kein Bibliothekswissen.
 
 - [ ] **Code-Umfang:** Was zählt (nur Fachlogik? Imports? Tests?), `cloc` nach `scalafmt`, `.scalafmt.conf` festschreiben
 - [ ] **Kombinierbarkeit:** Diff-Kennzahl genau definieren (z. B. hinzugefügte + geänderte Zeilen zwischen Stufe n und n+1, per `git diff --numstat`)
-- [ ] **Typsicherheit:** Fehlerklassen-Taxonomie (compile-time / runtime mit Typ-Hinweis / runtime ohne Hinweis), Liste erwarteter Fehler
+- [ ] **Typsicherheit:** Fehlerklassen-Taxonomie (compile-time / runtime mit Typ-Hinweis / runtime ohne Hinweis / still falsch, vorläufig), Liste erwarteter Fehler
   (Verbindungsabbruch, Serialisierung, nicht gefunden, Nebenläufigkeitskonflikt, Timeout)
-- [ ] **Getypte Fehler:** festlegen, ob Pflicht. Alternative: CE einmal mit `Throwable` und einmal mit `EitherT` messen
-- [ ] **Cognitive Dimensions:** Green & Petre 1996 und Clarke 2005 (S. 131f.) lesen, Dimensionen auswählen, Skala und Fragen festlegen
+  - [x] Pilot `test/taxonomy-pilot/` (ex1–ex4, Future, CE, Kyo, Flag-Test), 2026-12-23/24
+  - [x] E2.1 (`Throwable` ist kein Typ-Hinweis), E2.2 (Warnung zählt nur mit `-Werror` als Compile-Time), E2.3 (`.value.void` ist kein neuer Fall), E6 (CE mit `Throwable` und `EitherT`), 2026-12-24
+  - [x] Liste der Fehlerarten festgelegt (2026-12-24): F1, F2, F3, F4, F6, F7, F10, F11, F5 unter Vorbehalt (`notes/typical-error-kinds.md`)
+  - [ ] Ergebnis der Aktualitätsprüfung ansehen (`test/error-kinds-check/`, Abschnitt „Aktualität“ in `notes/typical-error-kinds.md`)
+  - [ ] Einbauregel je Fehlerart festlegen (gleich in allen Varianten), siehe „Aktualität“ in `notes/typical-error-kinds.md`
+  - [x] E3 Flags (2026-12-24): Set aus der Kyo-README für alle Varianten, inkl. `-language:strictEquality`, in Kap. 4 begründet. `CanEqual`-Zeilen getrennt zählen (Abschnitt 1.3, entschieden). Flag-Matrix: nur F1/ex4 (und Future F2) ändern sich
+  - [ ] E1 Was wird klassifiziert? (Tendenz: Variante C, Fehlerfall × Fehlerart) · Einbauregel je Fehlerart (gleich in allen Varianten) · E4 Fehlerliste · E5 Protokoll
+- [x] **Getypte Fehler:** nicht auf den Prof warten, CE einmal mit `Throwable` und einmal mit `EitherT` messen (2026-12-24, E6). Zeitgrenze Ende Woche 5
+- [ ] **Cognitive Dimensions (so bald wie möglich, ab 28.12.):** Green & Petre 1996 und Clarke 2005 (S. 131f.) lesen, Dimensionen auswählen, Skala und Fragen festlegen.
+  Quellen in `src/expose/expose.bib` (`green_petre_1996`, `clarke2005`, PDF-Link dort)
 
 ## 4. Mini-Vergleich als Pilotversuch (Woche 2 bis 3, bis So 03.01.)
 
@@ -93,7 +108,7 @@ Eine winzige Funktion (zwei Aufrufe, einer kann scheitern), dreimal gebaut. Kein
 | 5 | 11.01. – 17.01. | Stufe 3 und 4, Entscheidung optionaler Toxiproxy-Test |
 | 6 | 18.01. – 24.01. | Stufe 5 (beide DB-Varianten), Rohtext Grundlagen, Related Work, Methodik fertig |
 | 7 | 25.01. – 31.01. | Belegtabelle prüfen (oder externer Review, je nach Antwort vom Prof), Korrekturen |
-| 8 | 01.02. – 07.02. | Finale Messung, Auswertung schreiben, Ergebnisse mit Prof besprechen |
+| 8 | 01.02. – 07.02. | Finale Messung, Auswertung schreiben, Ergebnisse mit Prof besprechen · **Titel prüfen:** Typsicherheit vs. type soundness (siehe Formalia) |
 | 9 | 08.02. – 14.02. | Diskussion, Fazit, Einleitung. **Vollständiger Entwurf steht am 14.02.** |
 | 10 | 15.02. – 21.02. | Nur Korrektur, Formalia (Deckblatt, Eigenständigkeitserklärung), Puffer |
 | | **Mo 22.02.** | **Abgabe** (Ziel: schon am 21.02. einreichen) |

@@ -15,3 +15,50 @@
     ein ordner pro stufe, boilerplate-ausdrücke zusätzlich zählen
   - test: gleiche funktion ergibt je nach tippstil 8 oder 12 zeilen, mit `unfold` immer 14
 - thesis/01-introduction/motivation.typ angelegt: idee monad-transformer-problem = umschreiben von bestehendem code
+
+26-12-22 - Dienstag
+
+- ordnerstruktur umgebaut: notes/ (lernnotizen), method/ (wertesystem), orga/ (ki-protokoll, fragen an den prof, mails)
+- ki-protokoll angelegt (orga/ai-usage.md), fragenliste für den prof und abweichungen vom exposé angelegt
+- externe review-person: vorerst ersetzt durch belegpflicht (jedes muster mit offizieller doku belegen), als abweichung notiert
+- quellen für metriken und taxonomie in candidates.bib: cardelli (type systems), gao et al. 2017 (to type or not to type)
+- cardelli gelesen, notiz notes/type-systems-cardelli.md
+  - trapped / untrapped / forbidden errors, safe, strongly / weakly checked, static vs. dynamic checking
+- thesis/ auf eine datei pro kapitel umgestellt, main.typ mit deckblatt und verzeichnissen
+- rohtext kap. 2: typsysteme (nach cardelli) und scala als grundlage, fachbegriffe englisch
+- glossar angelegt (thesis/glossary.typ), cardelli-begriffe im originalwortlaut (noch umschreiben)
+- taxonomie-entscheidungen e1–e6 als offene punkte in method/evaluation-framework.md
+
+26-12-23 - Mittwoch
+
+- methodik von gao et al. 2017 durchgearbeitet (wie sie bugs klassifizieren und zählen), als vorlage für die taxonomie
+- ablauf der fehlerklassen-taxonomie und offene entscheidungen überlegt
+- pilot-prototypen in test/taxonomy-pilot/: 3 szenarien je kyo und cats effect, ausgeführt und ergebnis notiert
+  - ex1 fehler im typ, behandlung vergessen → beide compile-time
+  - ex2 fehler nur als exception → beide runtime ohne hinweis
+  - ex3 ergebnis ignoriert → kyo bricht ab (runtime mit typ-hinweis), ce gibt "bestellt" aus (still falsch)
+
+26-12-24 - Donnerstag
+
+- kyo fehlerbehandlung verstanden: `map` auf `A < S`, `Abort.run` vs. `Abort.recover`, currying, by-name
+  (gegen readme und quellcode rc7 geprüft), in notes/kyo-intro.md notiert
+- einleitung kyo in kap. 2 (programm bleibt beschreibung bis `run`)
+- pilot erweitert: ex3b mit `EitherT` → kein absturz, "bestellt" erscheint nicht, fehler wird am ende mit `.value.void` verworfen
+- erkenntnisse aus dem pilot
+  - neue fehlerklasse "still falsch" (kein absturz, falsches ergebnis), vorläufig, als abweichung vom exposé notiert
+  - ergebnis hängt von der kodierung ab (`Abort` vs. `Either` im `IO` vs. `EitherT`), muster pro bibliothek muss vorher feststehen
+  - typsicherheit, code-umfang und fehler-spielraum sind nicht unabhängig → hypothese: kyo bietet mehr typsicherheit bei weniger code
+- rohtext kap. 4 methodik: hypothese, taxonomie, pilot mit beispiel szenario 3, repository und ordnerstruktur
+- github-repo als quelle in references.bib (repo noch privat, vor abgabe öffentlich machen)
+- pilot erweitert: future-variante (ex1–ex3 wie ce mit `Future[Either]`), neues szenario ex4 (effekt als anweisung, nicht verkettet)
+  - ex4: ce und kyo führen den effekt nie aus (still falsch), future lässt ihn unkontrolliert nebenher laufen
+- compiler-flags getestet (e3): `-Wall` ändert ex3 nicht, macht ex4 aber in allen drei bibliotheken zur warnung
+- entschieden: e2.1 `Throwable` ist kein typ-hinweis, e2.2 warnung zählt nur mit `-Werror` als compile-time, e2.3 `.value.void` ist kein neuer fall (ohne behandlung = compile-time wie ex1, ex3b jetzt mit `foldF`), e6 ce mit `Throwable` und mit `EitherT` messen (nicht auf prof warten)
+- e1: tendenz variante c (fehlerfall × fehlerart), fehler selbst einbauen, future als nullpunkt (wie untypisiertes js bei gao)
+- recherche typischer fehlerarten (doku, issues, stack overflow) als beleg für "typisch" → notes/typical-error-kinds.md (noch ansehen)
+  - kyo-readme nennt `-Wvalue-discard` und `-Wnonunit-statement` als fehler "required", ce empfiehlt sie → wichtig für e3
+- e3 entschieden: flag-set aus der kyo-readme (`-Wvalue-discard`, `-Wnonunit-statement`, `-Wconf:…:error`) für alle varianten, begründung: empfehlung der doku, keine eigene wahl → kap. 4 „compiler-einstellungen“
+- aktualitätsprüfung: je fehlerart ein programm pro bibliothek in test/error-kinds-check/ (läuft)
+- aktualitätsprüfung fertig: alle fehlerarten können in den gepinnten versionen auftreten (f3 nicht in ce, f2 in kyo nur teilweise), flags fangen fast nur f1
+- e3 ergänzt: `-language:strictEquality` auch für alle, `CanEqual`-zeilen getrennt zählen
+- flag-matrix (40 dateien × 6 einstellungen): nur f1/ex4 (`-Wnonunit-statement`) und future f2 (`-Wvalue-discard`) ändern sich, strictEquality ändert nichts
