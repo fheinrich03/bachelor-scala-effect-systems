@@ -4,7 +4,8 @@ Stand: 2026-12-21 · **v0, Entwurf.** Wird im Pilotversuch erprobt und vor der I
 Erstellt mit Claude, Belege unten. `[offen]` = noch zu entscheiden, `[Pilot]` = im Pilotversuch prüfen.
 
 Bisher enthalten: Code-Umfang (Sub-Frage 1) und Diff-Kennzahl (Sub-Frage 3).
-Fehlt noch: Fehlerklassen-Taxonomie (Sub-Frage 2), Cognitive Dimensions.
+Fehlerklassen-Taxonomie (Sub-Frage 2): Gerüst mit offenen Entscheidungen E1–E6 und Ergebnissen des Pilots in Abschnitt 4.
+Fehlt noch: Cognitive Dimensions.
 
 Grundsatz: Jede Regel hat eine Begründung, und jede Regel ist vor dem Messen festgelegt.
 Sonst kann man die Regeln nachträglich so wählen, dass ein gewünschtes Ergebnis herauskommt.
@@ -83,6 +84,7 @@ und bei 80 Zeichen eher umbrechen.
 | Code, der vom Effect-System abhängt: Services, DB-Zugriff, HTTP-Handler, Fehlertypen, `main`/Verdrahtung | ja | Genau dort unterscheiden sich die Varianten |
 | Imports | ja, Anteil zusätzlich getrennt ausweisen (**entschieden 2026-12-21**, Anteil per `grep -c '^import'`) | Gehören zum Aufwand (CE braucht oft `cats.syntax.all.*` usw.), durch `selectors = unfold` normalisiert |
 | Gemeinsames Modul ohne Effekte (Domänenmodell, SQL-Schema) | nein | In allen Varianten identisch, verwässert nur den Unterschied. Als sbt-Teilprojekt `shared` auslagern |
+| `CanEqual` (`derives CanEqual`, `given CanEqual`) wegen `-language:strictEquality` (E3) | ja, Anteil getrennt ausweisen (**entschieden 2026-12-24**) | Domänentypen im Modul `shared` zählen ohnehin nicht. Getrennt ausweisen zeigt, ob variantenspezifische Typen (z. B. eigene Fehlertypen für `EitherT`) zusätzlichen Aufwand erzeugen |
 | Tests | nein (**entschieden 2026-12-21**) | Messen nicht das Effect-System, sondern die Testbibliothek. Tests dienen als Nachweis, dass alle Varianten dieselbe Fachlogik haben |
 | `build.sbt` | nein, Abhängigkeiten als Liste getrennt berichten | Kein Anwendungscode, aber Teil des Aufwands |
 | Leerzeilen, Kommentare | nein | `cloc` trennt sie automatisch |
@@ -159,7 +161,188 @@ Persönlich ist keine solche Person bekannt. Stattdessen wird jedes Muster beleg
 - **Grenze:** Belegt ist nur, dass ein Muster offiziell vorgesehen ist, nicht, dass es das beste ist.
   Die Doku zeigt nicht immer den kürzesten Weg. Im Validitätsabschnitt nennen.
 
-## 4. Was noch zu bedenken ist
+## 4. Typsicherheit: Fehlerklassen-Taxonomie
+
+**Stand 2026-12-24: E2, E3 und E6 entschieden, E1 Tendenz C, E4/E5 `[offen]`. Pilot mit allen drei Bibliotheken (unten).** Beantwortet Sub-Frage 2. Entscheidungen der Reihe nach treffen, eine nach der anderen.
+Begriffe nach Cardelli (`thesis/02-fundamentals.typ`, `thesis/glossary.typ`).
+
+### Ziel der Taxonomie
+
+Für eine feste Liste typischer Fehler, in allen Varianten gleich umgesetzt, wird geprüft, **wann und wie** der Fehler auffällt.
+Ein gutes Ergebnis heißt: Möglichst viele Fehler landen in einer frühen bzw. sichtbaren Klasse.
+„Typsicherer“ bedeutet in der Arbeit konkret: Mehr Fehler fallen früher oder sichtbarer auf.
+In der Arbeit: `thesis/04-methodology.typ`, Abschnitt „Fehlerklassen-Taxonomie“.
+
+Drei Klassen aus dem Exposé:
+
+- **Compile-Time:** Der Fehler fällt beim Kompilieren auf.
+- **Runtime mit Typ-Hinweis:** Der Fehler tritt erst zur Runtime auf, der Typ kündigt ihn aber an.
+- **Runtime ohne Hinweis:** Der Fehler tritt zur Runtime auf, der Typ sagt nichts darüber.
+
+Vierte Klasse, **vorläufig** seit Pilot (2026-12-24), Abweichung vom Exposé (`method/expose-deviations.md` Abschnitt 2):
+
+- **Still falsch:** kein Absturz, falsches Ergebnis. Der Fehler wird verworfen, das Programm läuft weiter, als wäre nichts passiert.
+  Liegt außerhalb von Cardellis Schema: Das Programm verhält sich wie definiert, es ist kein Execution Error.
+
+Reihenfolge von gut nach schlecht: Compile-Time → Runtime mit Typ-Hinweis → Runtime ohne Hinweis → still falsch.
+
+Erwartete Fehler aus dem Exposé: Verbindungsabbruch, Serialisierungsfehler, nicht gefundene Ressource, Nebenläufigkeitskonflikt, Timeout.
+
+### Pilot (2026-12-23/24)
+
+Code: `test/taxonomy-pilot/` (Future, Cats Effect, Kyo; Future seit 2026-12-24, gleiche Kodierung wie CE: `Future[Either]`).
+Ziel: nicht messen, sondern prüfen, ob die Klassen und das Vorgehen tragen. Läufe ohne zusätzliche Compiler-Flags, Gegenprobe mit `-Wall` (E3).
+
+| Szenario | Frage | Future | Cats Effect | Kyo |
+| --- | --- | --- | --- | --- |
+| ex1: Fehler im Typ, Behandlung vergessen | Zwingt der Typ zur Behandlung? | Compile-Time (`Future[Either]`) | Compile-Time (`IO[Either]`) | Compile-Time (`Abort`) |
+| ex2: Fehler nur als Exception | Was passiert mit Fehlern, die der Typ nicht kennt? | Runtime ohne Hinweis | Runtime ohne Hinweis | Runtime ohne Hinweis |
+| ex3: Fehler im Typ, Ergebnis ignoriert | Kann der Fehler unbemerkt verloren gehen? | still falsch („bestellt“) | still falsch (`IO[Either]`, „bestellt“) | Runtime mit Typ-Hinweis (Absturz `NotFound(42)`) |
+| ex3b: wie ex3 mit `EitherT` | Kürzt `EitherT` ab wie `Abort`? | – | „bestellt“ erscheint nicht, Fehler am Programmrand mit `foldF` behandelt (Fehlermeldung). Ohne Behandlung: Compile-Time wie ex1 (E2.3) | – |
+| ex4: Effekt als Anweisung, nicht verkettet | Fällt auf, wenn ein Effekt nie Teil des Programms wird? | läuft unkontrolliert nebenher (Reihenfolge wechselt), Klasse offen | still falsch (`save()` läuft nie) | still falsch (`save()` läuft nie) |
+
+Mit `-Wall`: ex3 in keiner Bibliothek eine Warnung. ex4 in allen drei Bibliotheken Warnung `unused value of type …` (E3).
+
+Erkenntnisse:
+
+1. **Die drei Klassen reichen nicht:** neue Klasse „still falsch“ (siehe oben).
+2. **Das Ergebnis hängt von der Kodierung ab**, nicht nur von der Bibliothek: ex3 vergleicht eigentlich `Abort` mit `Either` im `IO`.
+   Bei Kyo ist der Fehler Teil des Ablaufs (Effekt), bei `Either` im `IO` nur ein Wert, und Werte kann man versehentlich wegwerfen.
+   Mit `EitherT` kürzt CE in ex3b ab wie Kyo. → betrifft E1 und E6.
+3. **Fehler, die nicht im Typ stehen (ex2), unterscheiden die Bibliotheken nicht.** Future verhält sich in ex1 bis ex3 wie CE mit `IO[Either]`.
+4. **Typsicherheit, Code-Umfang und Spielraum für Fehler des Entwicklers hängen zusammen:** Dieselbe Typsicherheit wie Kyo erreicht CE
+   (zumindest in ex3) mit `EitherT`, also mit mehr Code. Die Taxonomie allein entscheidet den Vergleich daher nicht; sie zeigt,
+   ob die Typsicherheit gleich ist, die Kosten dafür messen Code-Umfang und Diff-Kennzahl.
+   Hypothese (Felix): Kyo bietet mehr Typsicherheit und weniger Raum für Fehler des Entwicklers bei weniger Code.
+   Der Pilot zeigt nur, dass die Kriterien nicht unabhängig sind und eine Methode nötig ist, sie gemeinsam zu vergleichen.
+5. **Compiler-Flags verschieben die Klasse in manchen Szenarien** (ex4: still falsch ohne Flag, Warnung mit `-Wall`), in anderen nicht (ex3). → E3.
+
+Nicht im Pilot (Kandidaten für E1/E4, noch ungeprüft):
+
+- **Fehler falsch behandelt:** z. B. ein Handler fängt mehr als gemeint (Kyo `Abort.run` fängt auch Panics, `recover` nicht) oder ein Fallback-Wert versteckt den Fehler.
+- **Neuer Fehler kommt hinzu:** Eine Funktion kann später zusätzlich scheitern. Bricht der Aufrufer beim Kompilieren? Verbindet Typsicherheit mit Kombinierbarkeit (Diff-Kennzahl).
+- **Fehler in parallelen Zweigen (Stufe 3):** Ein Zweig scheitert. Wird der andere abgebrochen, geht ein Fehler verloren?
+- **Timeout (Stufe 4):** Steht der Timeout als Fehler im Typ oder nur als Exception? Hängt das Programm ohne Timeout?
+- **Ressource nicht freigegeben (Stufe 5):** Ergebnis richtig, aber Verbindung bleibt offen.
+
+Mögliche weitere Klassen, falls diese Szenarien aufgenommen werden: **hängt** (kein Absturz, kein Ergebnis) und **Leck**
+(Ergebnis richtig, Nebenwirkung falsch). Erst aufnehmen, wenn ein Szenario sie wirklich braucht.
+
+### E1. Was wird klassifiziert? `[offen]`
+
+Die wichtigste Entscheidung.
+
+- **A:** Jeder Fehlerfall der Domäne, also die 5 Kategorien. Frage: Wo wird er in jeder Variante sichtbar?
+- **B:** Fehler des Entwicklers wie bei Gao et al. (2017). Gezielt eine Lücke einbauen, z. B. „Behandlung von nicht gefunden vergessen“,
+  und schauen, wann sie auffällt.
+- **Vorschlag Claude:** Mischung. Für jeden Fehlerfall ein festes Szenario „Behandlung vergessen“, in allen Varianten gleich.
+  Das macht die Zuordnung reproduzierbar.
+- Lesen: Methodik-Teil von Gao et al. (`gao_bird_barr_2017` in `thesis/candidates.bib`).
+- **Stand 2026-12-24:** Tendenz Felix: Variante C. Die Fehler werden selbst eingebaut (Gao: echte Bugs aus GitHub). Damit „typisch“ belegt ist,
+  kommen die Fehlerarten aus einer Recherche in Doku, Issues und Stack Overflow: `notes/typical-error-kinds.md` (F1–F12, Belegstärke, Vorschlag).
+  Vergleich: Future als Nullpunkt (wie untypisiertes JavaScript bei Gao), Wert = wie viele typische Fehler CE und Kyo früher/sichtbarer machen
+  und was das an Code kostet. **Validität:** konstruierte statt echter Bugs nennen (Aussage „x von y typischen Fehlerarten“, nicht „x % der Bugs“).
+- **Aus dem Pilot:** Das Ergebnis hängt fast vollständig davon ab, welches Muster pro Bibliothek festgelegt wird
+  (idiomatisch, gleiche Kodierung oder gemischt). Mit `Either` im `IO` ist CE in ex3 still falsch, mit `EitherT` nicht.
+  Die Wahl des Musters muss deshalb vor dem Messen feststehen und belegt sein (Abschnitt 3).
+
+### E2. Genaue Grenzen der drei Klassen `[offen]`
+
+- Zählt das allgemeine `Throwable`, das in jedem `IO` und `Future` steckt, als Typ-Hinweis?
+  **Entschieden 2026-12-24 (Felix): nein.** Es steht überall und sagt deshalb nichts über den konkreten Fehlerfall.
+- Zählt eine Compiler-Warnung als Compile-Time oder nur ein Abbruch des Kompilierens?
+  **Entschieden 2026-12-24 (Felix, Vorschlag Claude):** Compile-Time zählt nur, wenn das Kompilieren mit den festgelegten Flags (E3) abbricht.
+  Eine Warnung ohne `-Werror` kann man übersehen oder ignorieren. Warnungen aber im Protokoll mitschreiben (E5),
+  weil sie zeigen, was ein strengeres Setup abfangen würde. Hängt eng an E3.
+- Wo genau muss der Hinweis stehen: in der Signatur der Funktion oder irgendwo im Aufrufpfad?
+- Lesen: Cardelli Abschnitt 1 (Execution errors, Typed and untyped languages, Execution errors and safety).
+- **Aus dem Pilot:** Vierte Klasse „still falsch“ vorläufig aufgenommen (CE ex3). Wie wird ein Fehler eingeordnet,
+  der am Programmrand **ausdrücklich** verworfen wird (`.value.void` in der ersten Fassung von ex3b)?
+  **Entschieden 2026-12-24 (Felix): kein neuer Fall.** `.value.void` ist eine Behandlung, nur eine schlechte: Sie verwirft den Fehler
+  ausdrücklich. Lässt man sie weg, bricht das Kompilieren ab (`Found: EitherT[IO, NotFound, Unit]`, `Required: IO[Unit]`, geprüft),
+  das ist Szenario 1 (Compile-Time). ex3b behandelt den Fehler jetzt mit `foldF` (Fehlermeldung), wie man es am Programmrand tun würde.
+  Regel für die Beispielanwendung: Ein Fehler gilt als behandelt, wenn er zu einer festgelegten Antwort führt (HTTP-Status), gehört zu E4/E5.
+  Unterschied zu Kyo: `KyoApp.run` nimmt unbehandeltes `Abort` an, `IOApp.Simple.run` verlangt `IO[Unit]`, CE erzwingt die Behandlung am Rand also beim Kompilieren.
+
+### E3. Compiler-Einstellungen **Entschieden 2026-12-24 (Felix): Flag-Set aus der Kyo-README für alle Varianten**
+
+`-Wvalue-discard`, `-Wnonunit-statement`, `-Wconf:msg=(unused.*value|discarded.*value|pure.*statement):error`.
+Begründung: das, was die Doku empfiehlt (Kyo verlangt es, CE empfiehlt die Non-Unit-Warnung), keine eigene Wahl. In der Arbeit:
+`thesis/04-methodology.typ`, Abschnitt „Compiler-Einstellungen“. Ergebnis ohne Flags zusätzlich protokollieren.
+**`-language:strictEquality` ebenfalls für alle Varianten (Felix, 2026-12-24)**, weil Kyo es verlangt und der Vergleich gleich sein soll.
+Kosten: `derives CanEqual` an verglichenen Typen. Weil die Domänentypen in allen Varianten gleich sind, meist gleicher Aufwand; Differenz bleibt,
+Verhältnis verschiebt sich leicht. Deshalb `CanEqual`-Zeilen beim Code-Umfang getrennt ausweisen (wie Imports, Abschnitt 1.3).
+Sensitivitätsanalyse: `test/flag-matrix.sh` kompiliert Pilot und Prüfprogramme mit jeder Einstellung einzeln.
+**Ergebnis 2026-12-24** (40 Dateien × 6 Einstellungen, `test/flag-matrix-result.tsv`): Nur 7 Dateien ändern sich, alle von „kompiliert“ zu Compile-Fehler.
+`-Wnonunit-statement` fängt F1/ex4 in allen drei Bibliotheken (6 Dateien), `-Wvalue-discard` nur Future F2 (wegen Rückgabetyp-Annotation).
+`-language:strictEquality` ändert in keiner Datei etwas. Kyo-Set und Kyo-Set + strictEquality sind identisch.
+
+
+- Ob ein ignoriertes `Either` beim Kompilieren auffällt, hängt von Flags ab, etwa Warnungen für verworfene Werte und `-Werror`.
+- Die Flags müssen vor dem Messen feststehen und in allen Varianten gleich sein, sonst lässt sich das Ergebnis über die Flags steuern.
+- Offen in diesem Zusammenhang auch `-Yexplicit-nulls` (Kommentar in `thesis/02-fundamentals.typ`).
+- **Test 2026-12-24** (Scala 3.10.1, `-Wall` = alle Warnungen, darunter `-Wvalue-discard`, `-Wnonunit-statement`, `-Wunused:all`):
+  - ex3 (`flatMap(_ => …)`): keine Warnung in Future, CE (auch ex3b) und Kyo. Das `_` verwirft den Wert ausdrücklich.
+    Mit benanntem Parameter (`o => …`) warnt `-Wunused` („unused explicit parameter“).
+  - ex4 (Effekt als Anweisung): ohne Flags keine Warnung, mit `-Wall` in allen drei Bibliotheken `unused value of type …`.
+  - Kyo gibt mit `-Wall` zusätzlich „@nowarn annotation does not suppress any warnings“ aus, kompiliert aber auch mit `-Werror`.
+  - Folge: Die Flags ändern nicht ex3, aber ex4. Sie bevorzugen keine Bibliothek, beeinflussen aber, wie viele Fehler früh auffallen.
+  - **Alle Pilot-Dateien mit `-Wall -Werror` (2026-12-24):** Nur ex4 ändert sich, in allen drei Bibliotheken von still falsch
+    (Future: unkontrolliert) zu Compile-Time. ex1 bleibt Compile-Time, ex2, ex3 und ex3b kompilieren unverändert.
+  - **Üblich?** Im Typelevel-Ökosystem ja: sbt-tpolecat (v0.5.7, `tpolecat_sbt` in `thesis/candidates.bib`) setzt standardmäßig den
+    „continuous integration mode“, der `-Werror` hinzufügt (README: „The default mode is the continuous integration mode“).
+    Die Standard-Optionen (`ScalacOptions.default` in typelevel/scalac-options) enthalten u. a. `-Wvalue-discard`,
+    `-Wnonunit-statement` und `-Wunused:*`. Wie verbreitet strenge Flags außerhalb von Typelevel sind, ist nicht belegt.
+  - **Kyo verlangt die Flags:** README RC7 (Z. 50–55) nennt `-Wvalue-discard`, `-Wnonunit-statement` und
+    `-Wconf:msg=(unused.*value|discarded.*value|pure.*statement):error` „required“, dazu `-language:strictEquality`. CE empfiehlt die
+    Non-Unit-Warnung (Getting Started). Strenge Warnungen als Fehler sind also für beide Bibliotheken der dokumentierte Normalfall
+    (`notes/typical-error-kinds.md`). Offen: `-language:strictEquality` für alle Varianten?
+  - **Nachgeprüft 2026-12-24:**
+    - CE empfiehlt nur die Warnung, nicht den Fehler: Getting Started „It is recommended to enable warnings for non-unit statements“,
+      FAQ „We recommend to enable the compiler warning -Wnonunit-statement“. Kein `-Werror`, kein `-Wconf`.
+    - CE-Projekt-Template (`sbt new typelevel/ce3.g8`, verlinkt in Getting Started) bindet sbt-tpolecat ein: lokal ohne fatale Warnungen
+      (`VerboseMode`), in der CI mit `-Werror` (Umgebungsvariable `SBT_TPOLECAT_CI`), wahlweise immer.
+    - Kyo verlangt von Nutzern das gezielte Set (README): nur die Discard-Warnungen werden per `-Wconf` zu Fehlern, nicht alle Warnungen.
+      Kyos eigener Build (RC7, `build.sbt`) nutzt dasselbe Set und zusätzlich `-Werror` für Scala 3.
+    - Verbreitung sbt-tpolecat: 409 GitHub-Sterne (CE 2255, Kyo 833), im offiziellen CE-Template und in sbt-typelevel. Über kommerzielle Nutzung
+      gibt es keine belastbaren Zahlen.
+    - Pilot mit dem Kyo-README-Set: identisch zu `-Wall -Werror` (nur ex4 wird Compile-Time).
+  - **Vorschlag Claude (überarbeitet):** Hauptmessung mit dem Kyo-README-Set (`-Wvalue-discard -Wnonunit-statement` + `-Wconf:…:error`)
+    in allen Varianten. Es ist das, was eine der Bibliotheken ausdrücklich verlangt und CE als Warnung empfiehlt, und es ist gezielt.
+    `-Wall -Werror` geht über beide Dokus hinaus. Ursprünglicher Vorschlag war `-Wall -Werror`. Begründung: Die Flags kosten keinen Code, gelten
+    für alle gleich, und ohne sie misst man eher die Aufmerksamkeit des Entwicklers als das Typsystem. Ergebnis ohne Flags
+    zusätzlich protokollieren. Entscheidung `[offen]`; mit `-Werror` muss auch der gemessene Code warnungsfrei sein (Code-Umfang prüfen).
+- Lesen: Doku zu den Compiler-Optionen von Scala 3. Welche Flags es genau gibt, gegen die Doku prüfen, nicht aus dem Gedächtnis.
+
+### E4. Fehlerliste und Auslöser `[offen]`
+
+Pro Kategorie ein konkreter, für alle Varianten gleicher Auslöser und die Stufe, ab der er gilt. Braucht keine Literatur, nur die Fachlogik.
+
+| Kategorie | möglicher Auslöser | ab Stufe |
+| --- | --- | --- |
+| Verbindungsabbruch | DB-Container stoppen | `[offen]` |
+| Serialisierungsfehler | ungültiger JSON-Body | `[offen]` |
+| nicht gefundene Ressource | unbekannte ID | `[offen]` |
+| Nebenläufigkeitskonflikt | zwei gleichzeitige Updates | `[offen]` |
+| Timeout | langsame Query, z. B. per `pg_sleep` | `[offen]` |
+
+### E5. Ablauf und Protokoll `[offen]`
+
+- Wer ordnet zu? Felix, nach schriftlicher Regel.
+- In welcher Tabelle? Variante × Stufe × Fehlerfall → Klasse.
+- Grenzfälle: **Vorschlag Claude:** protokollieren, nicht stillschweigend entscheiden.
+- Lesen: Abschnitt zur Validität bei Gao et al., optional Wohlin et al. (2012).
+
+### E6. Zusammenspiel mit getypten Fehlern **Entschieden 2026-12-24 (Felix): CE in beiden Varianten messen**
+
+Die Taxonomie muss mit beiden Antworten des Profs funktionieren: CE einmal mit `Throwable` und einmal mit `EitherT` (Abschnitt 5.1).
+Wahrscheinlich ändert das nur, welche Varianten gemessen werden, nicht die Taxonomie selbst.
+Pilot: `IO[Either]` (ex3) und `EitherT` (ex3b) landen in verschiedenen Klassen, beide Varianten zu messen ist also aussagekräftig.
+Damit ist auch Abschnitt 5.1 vorerst entschieden: nicht auf den Prof warten, beide Varianten bauen und schauen, ob es zeitlich passt.
+Zeitgrenze (Vorschlag Claude): Liegt die Implementierung Ende Woche 5 (So 17.01.) hinter dem Plan, die `EitherT`-Variante nur
+für Stufe 2 und 3 messen (dort entsteht der Transformer-Stapel) und das im Validitätsabschnitt nennen.
+
+## 5. Was noch zu bedenken ist
 
 1. **Getypte Fehler (wichtigste offene Entscheidung):** Mit `Throwable` braucht CE kein `EitherT`, mit getypten Fehlern schon.
    Das verändert beide Kennzahlen stark. Vorschlag: CE in Stufe 2 und 3 zweimal messen. Mit dem Prof klären (`orga/supervisor-questions.md`).

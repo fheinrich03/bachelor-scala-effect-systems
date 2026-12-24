@@ -14,3 +14,12 @@ Status: **gilt** · **vorläufig** (kann sich noch ändern) · **entfällt** (do
 - **Grund:** Keine Scala-erfahrene Person persönlich bekannt. Belege machen „idiomatisch“ für jeden Leser nachprüfbar.
 - **In der Arbeit erwähnen:** Methodik (Entscheidung und Begründung), Validität (Doku zeigt nicht immer den kürzesten Weg;
   Konstrukte ohne Beleg nennen; ein unabhängiger Blick auf den Code fehlt).
+
+## 2. Vierte Fehlerklasse „still falsch“
+
+- **Status:** vorläufig (seit 2026-12-24). Hängt an E2 (`method/evaluation-framework.md` Abschnitt 4), mit Prof. Gärtner zu besprechen (`orga/supervisor-questions.md`, Punkt Wertesystem).
+- **Exposé:** Drei Fehlerklassen: Compile-Time, Runtime mit Typ-Hinweis, Runtime ohne Hinweis.
+- **Stattdessen:** Zusätzlich die Klasse „still falsch“: kein Absturz, falsches Ergebnis.
+- **Grund:** Im Pilot (`test/taxonomy-pilot/cats-effect/ex3_result_ignored.scala`) wird ein Fehler, der im Typ steht (`IO[Either[…]]`),
+  stillschweigend verworfen. Das Programm läuft fehlerfrei durch und liefert ein falsches Ergebnis. Keine der drei Klassen passt.
+- **In der Arbeit erwähnen:** Methodik (Abschnitt Pilot und Fehlerklassen-Taxonomie, `thesis/04-methodology.typ`).
