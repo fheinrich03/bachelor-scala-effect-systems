@@ -1,13 +1,16 @@
-# Typische Fehlerarten (Beleg für „typisch“, E1)
+# Typische Entwicklerfehler (Beleg für „typisch“, E1)
 
 Stand: 2026-12-24 · Recherche mit Claude Code (drei Sub-Agenten: Future/Compiler, Cats Effect, Kyo), Stichproben von Claude nachgeprüft.
-**Zum Ansehen für Felix:** Liste der Fehlerarten festlegen (Abschnitt „Vorschlag“), dann E1 in `method/evaluation-framework.md` entscheiden.
+**Zum Ansehen für Felix:** Liste der Entwicklerfehler festlegen (Abschnitt „Vorschlag“), dann E1 in `method/evaluation-framework.md` entscheiden.
 
 ## Zweck
 
-Die Taxonomie ordnet selbst eingebaute Entwicklerfehler in Fehlerklassen ein (E1, Variante C: Fehlerfall × Fehlerart).
+Die Taxonomie ordnet selbst eingebaute Entwicklerfehler in Fehlerklassen ein (E1, Variante C: Umgebungsfehler × Entwicklerfehler).
+
+Begriffe: Ein **Umgebungsfehler** hat seine Ursache außerhalb des Programms (Client, Datenbank, Netzwerk) und tritt auch bei korrektem
+Code auf (die fünf aus dem Exposé, E4). Ein **Entwicklerfehler** ist ein Fehler im Code selbst (F1–F12 unten).
 Anders als bei Gao et al. (echte Bugs aus GitHub) sind die Fehler konstruiert. Damit die Aussage „typische Fehler“ trägt,
-muss jede Fehlerart **von außen belegt** sein: Die Doku warnt davor, Nutzer berichten davon, oder Werkzeuge existieren dagegen.
+muss jeder Entwicklerfehler **von außen belegt** sein: Die Doku warnt davor, Nutzer berichten davon, oder Werkzeuge existieren dagegen.
 Diese Notiz ist der Beleg und gehört später in Methodik und Validität.
 
 ## Vorgehen
@@ -20,7 +23,7 @@ Diese Notiz ist der Beleg und gehört später in Methodik und Validität.
 - ✓ = Zitat von Claude am 2026-12-24 direkt an der Quelle nachgeprüft. Ohne ✓: aus dem Bericht des Sub-Agenten, vor dem Zitieren prüfen.
 - Wie der Fehler auffällt (Klasse), ist für die meisten Einträge **erwartet, nicht getestet**. Getestet sind nur die Pilot-Szenarien.
 
-## Fehlerarten (bibliotheksübergreifend zusammengefasst)
+## Entwicklerfehler (bibliotheksübergreifend zusammengefasst)
 
 ### F1. Effekt verworfen (als Anweisung, nicht verkettet) · Stufe 1 · Pilot ex4
 
@@ -136,7 +139,7 @@ Diese Notiz ist der Beleg und gehört später in Methodik und Validität.
 
 ## Abgleich mit dem Pilot
 
-| Pilot | Fehlerart | Belegstärke |
+| Pilot | Entwicklerfehler | Belegstärke |
 | --- | --- | --- |
 | ex1 Behandlung vergessen | F3 | mittel (vor allem Kyo-Doku) |
 | ex2 nur als Exception | F4 | stark |
@@ -145,7 +148,7 @@ Diese Notiz ist der Beleg und gehört später in Methodik und Validität.
 
 ## Feste Liste: Vorschlag Claude, **akzeptiert von Felix am 2026-12-24**
 
-Bedingung (Felix): Jede Fehlerart muss in den gepinnten Versionen auftreten können (Scala 3.10.1, CE 3.7.1, Kyo 1.0.0-RC7). Prüfung: Abschnitt „Aktualität“.
+Bedingung (Felix): Jeder Entwicklerfehler muss in den gepinnten Versionen auftreten können (Scala 3.10.1, CE 3.7.1, Kyo 1.0.0-RC7). Prüfung: Abschnitt „Aktualität“.
 
 Kriterien: (a) in mindestens zwei Bibliotheken belegt, (b) mindestens ein Beleg aus offizieller Doku oder einem Issue,
 (c) führt zu Absturz oder falschem Ergebnis (in Klassen einordnbar), (d) in die Beispielanwendung einbaubar.
@@ -153,17 +156,17 @@ Kriterien: (a) in mindestens zwei Bibliotheken belegt, (b) mindestens ein Beleg 
 - **Aufnehmen:** F1, F3, F4, F6, F7, F10, F11 (je Stufe die passenden). F2 aufnehmen, weil eng an F1 und in Kyo anders kodiert.
 - **Unter Vorbehalt:** F5 (aus dem Pilot, Beleg schwach). Als „aus dem Pilot abgeleitet“ kennzeichnen.
 - **Nicht aufnehmen:** F8, F9 (Leistung, kein falsches Ergebnis), F12 (nur eine Bibliothek).
-- Nicht jede Fehlerart passt zu jedem Fehlerfall (z. B. F10 nur zu Timeout). Die Matrix wird deshalb dünn besetzt sein.
+- Nicht jeder Entwicklerfehler passt zu jedem Umgebungsfehler (z. B. F10 nur zu Timeout). Die Matrix wird deshalb dünn besetzt sein.
 
 ## Aktualität: Prüfung in den gepinnten Versionen (2026-12-24)
 
-Pro Fehlerart und Bibliothek ein Programm in `test/error-kinds-check/{future,cats-effect,kyo}/fN_*.scala`, geschrieben von drei Sub-Agenten,
+Pro Entwicklerfehler und Bibliothek ein Programm in `test/error-kinds-check/{future,cats-effect,kyo}/fN_*.scala`, geschrieben von drei Sub-Agenten,
 ausgeführt auf Scala 3.10.1, CE 3.7.1, Kyo 1.0.0-RC7. Ergebnisse stehen im Kopf jeder Datei. Von Claude nachgeprüft: CE F2, F10; Future F3; Kyo F7
 und die Flags aller Kyo-Dateien.
 
 Klasse ohne Flags → mit dem festgelegten Flag-Set (E3, Kyo-README-Set), falls verschieden:
 
-| Fehlerart | Future | Cats Effect | Kyo | tritt auf? |
+| Entwicklerfehler | Future | Cats Effect | Kyo | tritt auf? |
 | --- | --- | --- | --- | --- |
 | F1 Effekt verworfen | still falsch → Compile-Time | still falsch → Compile-Time | still falsch → Compile-Time | ja, überall |
 | F2 verschachtelter Effekt | still falsch (mit Rückgabetyp-Annotation → Compile-Time) | still falsch, auch mit Flags (`>>`) | `map` = `flatMap`, also kein Fehler; konkrete Verschachtelung Compile-Time; generische Hilfsfunktion + `andThen` still falsch | ja / ja / teilweise |
@@ -175,7 +178,7 @@ Klasse ohne Flags → mit dem festgelegten Flag-Set (E3, Kyo-README-Set), falls 
 | F10 Timeout greift nicht | Timeout greift, Arbeit läuft weiter (nicht bewertet) | still falsch (Ergebnis nach 2 s, keine `TimeoutException`) | still falsch (Ergebnis zu spät) | ja |
 | F11 Ressource falsch freigegeben | Runtime ohne Hinweis | Runtime ohne Hinweis (hängt von der Ressource ab) | Leck (still falsch) / Runtime ohne Hinweis | ja, überall |
 
-**Ergebnis:** Alle Fehlerarten der festen Liste können in den aktuellen Versionen auftreten. Ausnahmen sind selbst Ergebnisse:
+**Ergebnis:** Alle Entwicklerfehler der festen Liste können in den aktuellen Versionen auftreten. Ausnahmen sind selbst Ergebnisse:
 F3 lässt sich in CE nicht still einbauen (der Compiler verlangt die Behandlung), F2 entsteht in Kyo nur in einer bestimmten Form.
 
 Weitere Befunde:
@@ -185,8 +188,8 @@ Weitere Befunde:
 - **F3 bei Future:** Die Warnung „match may not be exhaustive“ gehört nicht zum Kyo-README-Set, bleibt also eine Warnung (E2.2: zählt nicht als Compile-Time).
 - **Flag-Matrix** (`test/flag-matrix.sh`, Ergebnis `test/flag-matrix-result.tsv`): 40 Dateien × 6 Einstellungen. Nur 7 Dateien ändern sich:
   F1/ex4 in allen Bibliotheken durch `-Wnonunit-statement`, Future F2 durch `-Wvalue-discard`. `-language:strictEquality` ändert nichts.
-- **Offen: Einbauregel je Fehlerart.** Die Sub-Agenten haben F2 unterschiedlich eingebaut (Future mit Rückgabetyp, CE mit `>>`, Kyo über eine generische
-  Hilfsfunktion). Das Ergebnis hing davon ab. Vor der Messung muss pro Fehlerart feststehen, wie sie in jeder Variante eingebaut wird, sonst misst
+- **Offen: Einbauregel je Entwicklerfehler.** Die Sub-Agenten haben F2 unterschiedlich eingebaut (Future mit Rückgabetyp, CE mit `>>`, Kyo über eine generische
+  Hilfsfunktion). Das Ergebnis hing davon ab. Vor der Messung muss pro Entwicklerfehler feststehen, wie er in jeder Variante eingebaut wird, sonst misst
   man den Schreibstil statt der Bibliothek.
 - **Korrektur:** Der Kyo-Sub-Agent meldete, `-Wall -Werror` breche fast jedes Kyo-Programm wegen „@nowarn annotation does not suppress any warnings“ ab.
   Nachgeprüft: falsch, der Hinweis kommt von scala-cli und bricht nicht ab („Compiled project“). In den Dateiköpfen korrigiert. Achtung: Der Exit-Code

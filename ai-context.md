@@ -25,7 +25,7 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 - **Erledigt:** Scala-Basics, sbt, Cats Effect Getting Started + Vortrag (Notizen in `notes/cats-effect-intro.md`), CE-Tutorial begonnen.
   Plan-Review und Notizen-Korrektur (2026-12-17), Ordner `thesis/` angelegt.
 - **Mail an Prof** am 2026-12-21 verschickt (Umfang, Sprache, KI, Format, Code, Updates), Antwort offen.
-- **Wertesystem v0** (`method/evaluation-framework.md`): Code-Umfang und Diff-Kennzahl am 2026-12-21 entschieden. Taxonomie: Pilot am 2026-12-23/24 mit Future, CE und Kyo (`test/taxonomy-pilot/`, vierte Klasse „still falsch“ vorläufig, in `thesis/04-methodology.typ` beschrieben). E2, E3 (Flag-Set der Kyo-README für alle) und E6 (beide CE-Varianten) entschieden, E1 Tendenz C, E4/E5 offen. Cognitive Dimensions fehlen (ab 28.12.).
+- **Wertesystem v0** (`method/evaluation-framework.md`): Code-Umfang und Diff-Kennzahl am 2026-12-21 entschieden. Taxonomie: Pilot am 2026-12-23/24 mit Future, CE und Kyo (`test/taxonomy-pilot/`, vierte Klasse „still falsch“ vorläufig, in `thesis/04-methodology.typ` beschrieben). E2, E3 (Flag-Set der Kyo-README für alle) und E6 (beide CE-Varianten) entschieden, E1 (Variante C) entschieden, Einbauregel/E4/E5 offen. Cognitive Dimensions fehlen (ab 28.12.).
 - **Als Nächstes:** siehe Kalender in [`todo.md`](todo.md): Wertesystem v0 bis 23.12., dann Pilot.
 - **Offene Kernfrage:** Müssen Fehler getypt sein? Nur dann braucht Cats Effect `EitherT` (entscheidet Sub-Frage 3).
 - **Externer Review → Belegpflicht** (2026-12-22): jedes Muster mit offizieller Doku belegen, Abweichung vom Exposé, mit Prof zu klären.
@@ -54,7 +54,7 @@ Kombinierbarkeit von Effekten. Kern: prüfen, ob Kyo das Monad-Transformer-Probl
 | [`notes/cats-effect-tutorial.md`](notes/cats-effect-tutorial.md) | Kurznotizen zum CE-Tutorial |
 | [`notes/effect-systems-overview.md`](notes/effect-systems-overview.md) | Erste Gegenüberstellung der drei Ansätze, FP-Videos |
 | [`notes/scala.md`](notes/scala.md) | Scala-Grundlagen |
-| [`notes/typical-error-kinds.md`](notes/typical-error-kinds.md) | Recherche typischer Fehlerarten (F1–F12) mit Quellen, Beleg für „typisch“ (E1), Flags (E3) |
+| [`notes/typical-error-kinds.md`](notes/typical-error-kinds.md) | Recherche typischer Entwicklerfehler (F1–F12) mit Quellen, Beleg für „typisch“ (E1), Flags (E3) |
 | `test/` | Prototypen, siehe unten |
 
 `#relevant` in den Notizen markiert Beobachtungen, die direkt in den Vergleich eingehen sollen.

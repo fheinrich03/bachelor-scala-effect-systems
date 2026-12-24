@@ -54,11 +54,12 @@
   - ex4: ce und kyo führen den effekt nie aus (still falsch), future lässt ihn unkontrolliert nebenher laufen
 - compiler-flags getestet (e3): `-Wall` ändert ex3 nicht, macht ex4 aber in allen drei bibliotheken zur warnung
 - entschieden: e2.1 `Throwable` ist kein typ-hinweis, e2.2 warnung zählt nur mit `-Werror` als compile-time, e2.3 `.value.void` ist kein neuer fall (ohne behandlung = compile-time wie ex1, ex3b jetzt mit `foldF`), e6 ce mit `Throwable` und mit `EitherT` messen (nicht auf prof warten)
-- e1: tendenz variante c (fehlerfall × fehlerart), fehler selbst einbauen, future als nullpunkt (wie untypisiertes js bei gao)
-- recherche typischer fehlerarten (doku, issues, stack overflow) als beleg für "typisch" → notes/typical-error-kinds.md (noch ansehen)
+- e1: tendenz variante c (umgebungsfehler × entwicklerfehler), fehler selbst einbauen, future als nullpunkt (wie untypisiertes js bei gao)
+- recherche typischer entwicklerfehler (doku, issues, stack overflow) als beleg für "typisch" → notes/typical-error-kinds.md (noch ansehen)
   - kyo-readme nennt `-Wvalue-discard` und `-Wnonunit-statement` als fehler "required", ce empfiehlt sie → wichtig für e3
 - e3 entschieden: flag-set aus der kyo-readme (`-Wvalue-discard`, `-Wnonunit-statement`, `-Wconf:…:error`) für alle varianten, begründung: empfehlung der doku, keine eigene wahl → kap. 4 „compiler-einstellungen“
-- aktualitätsprüfung: je fehlerart ein programm pro bibliothek in test/error-kinds-check/ (läuft)
-- aktualitätsprüfung fertig: alle fehlerarten können in den gepinnten versionen auftreten (f3 nicht in ce, f2 in kyo nur teilweise), flags fangen fast nur f1
+- aktualitätsprüfung: je entwicklerfehler ein programm pro bibliothek in test/error-kinds-check/ (läuft)
+- aktualitätsprüfung fertig: alle entwicklerfehler können in den gepinnten versionen auftreten (f3 nicht in ce, f2 in kyo nur teilweise), flags fangen fast nur f1
 - e3 ergänzt: `-language:strictEquality` auch für alle, `CanEqual`-zeilen getrennt zählen
 - flag-matrix (40 dateien × 6 einstellungen): nur f1/ex4 (`-Wnonunit-statement`) und future f2 (`-Wvalue-discard`) ändern sich, strictEquality ändert nichts
+- e1 entschieden: variante c. begriffe festgelegt: umgebungsfehler (ursache außerhalb des programms) × entwicklerfehler (fehler im code), überall umbenannt, in kap. 4 definiert

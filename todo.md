@@ -15,7 +15,7 @@ Ordnet die Aufgaben unten Tagen zu. Annahme: 24.–27.12. und 31.12.–01.01. fr
 | Mi 23.12. | ✅ Gao et al. Methodik · ✅ Taxonomie-Pilot ex1–ex3 (Kyo, CE) · ~~getypte Fehler~~ (24.12. entschieden: beide CE-Varianten) · Cognitive Dimensions → nach 28.12. verschoben · Kyo-Vortrag Lambda Days |
 | Do 24.12. | eigentlich frei. ✅ Pilot: ex3b (`EitherT`), ex4, Future-Variante, Flag-Test (E3) · ✅ E2.1 und E6 entschieden · ✅ Rohtext Kap. 4 · ✅ E2 komplett entschieden · offen: E1, E3 |
 | Fr 25. – So 27.12. | frei |
-| Mo 28.12. | **Taxonomie-Entscheidungen fertig** (E1, E2, E3, dann E4/E5 grob) · **Cognitive Dimensions** anfangen (Green & Petre 1996, Clarke 2005 S. 131f.) · `for`/`flatMap`, `Either`, `EitherT` lesen |
+| Mo 28.12. | ~~Taxonomie-Entscheidungen~~ (am 24.12. erledigt, Rest nach der Fachlogik) · **Cognitive Dimensions** anfangen (Green & Petre 1996, Clarke 2005 S. 131f.) · `for`/`flatMap`, `Either`, `EitherT` lesen |
 | Di 29.12. | Pilot Stufe 1 und 2 in allen drei Varianten |
 | Mi 30.12. | Pilot Stufe 3 und 4 |
 | Do 31.12. – Fr 01.01. | frei |
@@ -71,11 +71,14 @@ Datei: `method/evaluation-framework.md`. Braucht noch kein Bibliothekswissen.
   (Verbindungsabbruch, Serialisierung, nicht gefunden, Nebenläufigkeitskonflikt, Timeout)
   - [x] Pilot `test/taxonomy-pilot/` (ex1–ex4, Future, CE, Kyo, Flag-Test), 2026-12-23/24
   - [x] E2.1 (`Throwable` ist kein Typ-Hinweis), E2.2 (Warnung zählt nur mit `-Werror` als Compile-Time), E2.3 (`.value.void` ist kein neuer Fall), E6 (CE mit `Throwable` und `EitherT`), 2026-12-24
-  - [x] Liste der Fehlerarten festgelegt (2026-12-24): F1, F2, F3, F4, F6, F7, F10, F11, F5 unter Vorbehalt (`notes/typical-error-kinds.md`)
+  - [x] Liste der Entwicklerfehler festgelegt (2026-12-24): F1, F2, F3, F4, F6, F7, F10, F11, F5 unter Vorbehalt (`notes/typical-error-kinds.md`)
   - [ ] Ergebnis der Aktualitätsprüfung ansehen (`test/error-kinds-check/`, Abschnitt „Aktualität“ in `notes/typical-error-kinds.md`)
-  - [ ] Einbauregel je Fehlerart festlegen (gleich in allen Varianten), siehe „Aktualität“ in `notes/typical-error-kinds.md`
+  - [ ] Einbauregel je Entwicklerfehler festlegen (gleich in allen Varianten), siehe „Aktualität“ in `notes/typical-error-kinds.md`
   - [x] E3 Flags (2026-12-24): Set aus der Kyo-README für alle Varianten, inkl. `-language:strictEquality`, in Kap. 4 begründet. `CanEqual`-Zeilen getrennt zählen (Abschnitt 1.3, entschieden). Flag-Matrix: nur F1/ex4 (und Future F2) ändern sich
-  - [ ] E1 Was wird klassifiziert? (Tendenz: Variante C, Fehlerfall × Fehlerart) · Einbauregel je Fehlerart (gleich in allen Varianten) · E4 Fehlerliste · E5 Protokoll
+  - [ ] **Review lesen:** `orga/review-2026-12-24-taxonomy.md` (Entscheidungen prüfen, Recherche Umgebungsfehler, offene Fragen A–H)
+  - [x] E1 Variante C: Umgebungsfehler × Entwicklerfehler (2026-12-24)
+  - [x] E4 Liste der Umgebungsfehler, E5 Protokoll (2026-12-24)
+  - [ ] Einbauregel fertig (Formen je Entwicklerfehler und Bibliothek) und E4-Stufen, nach der Fachlogik (03.01.)
 - [x] **Getypte Fehler:** nicht auf den Prof warten, CE einmal mit `Throwable` und einmal mit `EitherT` messen (2026-12-24, E6). Zeitgrenze Ende Woche 5
 - [ ] **Cognitive Dimensions (so bald wie möglich, ab 28.12.):** Green & Petre 1996 und Clarke 2005 (S. 131f.) lesen, Dimensionen auswählen, Skala und Fragen festlegen.
   Quellen in `src/expose/expose.bib` (`green_petre_1996`, `clarke2005`, PDF-Link dort)
@@ -90,6 +93,7 @@ Eine winzige Funktion (zwei Aufrufe, einer kann scheitern), dreimal gebaut. Kein
 - [ ] Stufe 4, Timeout (`timeout` vs. `Async.timeout`)
 - [ ] Stufe 5, Ressource (`Resource` vs. `Scope`)
 - [ ] Alle Stufen einmal mit den v0-Regeln messen, Regeln nachschärfen
+- [ ] Auswertung (Kap. 6/7) nach „erzwungen / nachrüstbar / nimmt die Bibliothek es ab / nicht erreichbar“ gliedern (Wertesystem Abschnitt 4)
 - [ ] **Related Work:** VirtusLab-Serie Teil 1 bis 3 lesen, [Repo](https://github.com/lbialy/comparing-effect-systems) ansehen
   (`future`, `cats`, `kyo`, Achtung Kyo RC1), Notizen in `notes/`
 
