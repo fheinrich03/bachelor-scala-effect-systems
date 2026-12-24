@@ -1,0 +1,241 @@
+file	config	result	message
+taxonomy-pilot/cats-effect/ex1_typed_error_forgotten.scala	none	error	value name is not a member of Either[pilot.catseffect.ex1.NotFound, pilot.catseffect.ex1.Order]
+taxonomy-pilot/cats-effect/ex1_typed_error_forgotten.scala	value-discard	error	value name is not a member of Either[pilot.catseffect.ex1.NotFound, pilot.catseffect.ex1.Order]
+taxonomy-pilot/cats-effect/ex1_typed_error_forgotten.scala	nonunit-statement	error	value name is not a member of Either[pilot.catseffect.ex1.NotFound, pilot.catseffect.ex1.Order]
+taxonomy-pilot/cats-effect/ex1_typed_error_forgotten.scala	strictEquality	error	value name is not a member of Either[pilot.catseffect.ex1.NotFound, pilot.catseffect.ex1.Order]
+taxonomy-pilot/cats-effect/ex1_typed_error_forgotten.scala	kyo-set	error	value name is not a member of Either[pilot.catseffect.ex1.NotFound, pilot.catseffect.ex1.Order]
+taxonomy-pilot/cats-effect/ex1_typed_error_forgotten.scala	kyo-set+strictEquality	error	value name is not a member of Either[pilot.catseffect.ex1.NotFound, pilot.catseffect.ex1.Order]
+taxonomy-pilot/cats-effect/ex2_exception.scala	none	ok	
+taxonomy-pilot/cats-effect/ex2_exception.scala	value-discard	ok	
+taxonomy-pilot/cats-effect/ex2_exception.scala	nonunit-statement	ok	
+taxonomy-pilot/cats-effect/ex2_exception.scala	strictEquality	ok	
+taxonomy-pilot/cats-effect/ex2_exception.scala	kyo-set	ok	
+taxonomy-pilot/cats-effect/ex2_exception.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/cats-effect/ex3_result_ignored.scala	none	ok	
+taxonomy-pilot/cats-effect/ex3_result_ignored.scala	value-discard	ok	
+taxonomy-pilot/cats-effect/ex3_result_ignored.scala	nonunit-statement	ok	
+taxonomy-pilot/cats-effect/ex3_result_ignored.scala	strictEquality	ok	
+taxonomy-pilot/cats-effect/ex3_result_ignored.scala	kyo-set	ok	
+taxonomy-pilot/cats-effect/ex3_result_ignored.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/cats-effect/ex3b_result_ignored_eithert.scala	none	ok	
+taxonomy-pilot/cats-effect/ex3b_result_ignored_eithert.scala	value-discard	ok	
+taxonomy-pilot/cats-effect/ex3b_result_ignored_eithert.scala	nonunit-statement	ok	
+taxonomy-pilot/cats-effect/ex3b_result_ignored_eithert.scala	strictEquality	ok	
+taxonomy-pilot/cats-effect/ex3b_result_ignored_eithert.scala	kyo-set	ok	
+taxonomy-pilot/cats-effect/ex3b_result_ignored_eithert.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/cats-effect/ex4_effect_discarded.scala	none	ok	
+taxonomy-pilot/cats-effect/ex4_effect_discarded.scala	value-discard	ok	
+taxonomy-pilot/cats-effect/ex4_effect_discarded.scala	nonunit-statement	error	unused value of type cats.effect.IO[Unit]
+taxonomy-pilot/cats-effect/ex4_effect_discarded.scala	strictEquality	ok	
+taxonomy-pilot/cats-effect/ex4_effect_discarded.scala	kyo-set	error	unused value of type cats.effect.IO[Unit]
+taxonomy-pilot/cats-effect/ex4_effect_discarded.scala	kyo-set+strictEquality	error	unused value of type cats.effect.IO[Unit]
+taxonomy-pilot/future/ex1_typed_error_forgotten.scala	none	error	value name is not a member of Either[pilot.future.ex1.NotFound, pilot.future.ex1.Order]
+taxonomy-pilot/future/ex1_typed_error_forgotten.scala	value-discard	error	value name is not a member of Either[pilot.future.ex1.NotFound, pilot.future.ex1.Order]
+taxonomy-pilot/future/ex1_typed_error_forgotten.scala	nonunit-statement	error	value name is not a member of Either[pilot.future.ex1.NotFound, pilot.future.ex1.Order]
+taxonomy-pilot/future/ex1_typed_error_forgotten.scala	strictEquality	error	value name is not a member of Either[pilot.future.ex1.NotFound, pilot.future.ex1.Order]
+taxonomy-pilot/future/ex1_typed_error_forgotten.scala	kyo-set	error	value name is not a member of Either[pilot.future.ex1.NotFound, pilot.future.ex1.Order]
+taxonomy-pilot/future/ex1_typed_error_forgotten.scala	kyo-set+strictEquality	error	value name is not a member of Either[pilot.future.ex1.NotFound, pilot.future.ex1.Order]
+taxonomy-pilot/future/ex2_exception.scala	none	ok	
+taxonomy-pilot/future/ex2_exception.scala	value-discard	ok	
+taxonomy-pilot/future/ex2_exception.scala	nonunit-statement	ok	
+taxonomy-pilot/future/ex2_exception.scala	strictEquality	ok	
+taxonomy-pilot/future/ex2_exception.scala	kyo-set	ok	
+taxonomy-pilot/future/ex2_exception.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/future/ex3_result_ignored.scala	none	ok	
+taxonomy-pilot/future/ex3_result_ignored.scala	value-discard	ok	
+taxonomy-pilot/future/ex3_result_ignored.scala	nonunit-statement	ok	
+taxonomy-pilot/future/ex3_result_ignored.scala	strictEquality	ok	
+taxonomy-pilot/future/ex3_result_ignored.scala	kyo-set	ok	
+taxonomy-pilot/future/ex3_result_ignored.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/future/ex4_effect_discarded.scala	none	ok	
+taxonomy-pilot/future/ex4_effect_discarded.scala	value-discard	ok	
+taxonomy-pilot/future/ex4_effect_discarded.scala	nonunit-statement	error	unused value of type scala.concurrent.Future[Unit]
+taxonomy-pilot/future/ex4_effect_discarded.scala	strictEquality	ok	
+taxonomy-pilot/future/ex4_effect_discarded.scala	kyo-set	error	unused value of type scala.concurrent.Future[Unit]
+taxonomy-pilot/future/ex4_effect_discarded.scala	kyo-set+strictEquality	error	unused value of type scala.concurrent.Future[Unit]
+taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala	none	error	Found:    String < kyo.Abort[pilot.kyo².ex1.NotFound]
+taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala	value-discard	error	Found:    String < kyo.Abort[pilot.kyo².ex1.NotFound]
+taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala	nonunit-statement	error	Found:    String < kyo.Abort[pilot.kyo².ex1.NotFound]
+taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala	strictEquality	error	Found:    String < kyo.Abort[pilot.kyo².ex1.NotFound]
+taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala	kyo-set	error	Found:    String < kyo.Abort[pilot.kyo².ex1.NotFound]
+taxonomy-pilot/kyo/ex1_typed_error_forgotten.scala	kyo-set+strictEquality	error	Found:    String < kyo.Abort[pilot.kyo².ex1.NotFound]
+taxonomy-pilot/kyo/ex2_exception.scala	none	ok	
+taxonomy-pilot/kyo/ex2_exception.scala	value-discard	ok	
+taxonomy-pilot/kyo/ex2_exception.scala	nonunit-statement	ok	
+taxonomy-pilot/kyo/ex2_exception.scala	strictEquality	ok	
+taxonomy-pilot/kyo/ex2_exception.scala	kyo-set	ok	
+taxonomy-pilot/kyo/ex2_exception.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/kyo/ex3_result_ignored.scala	none	ok	
+taxonomy-pilot/kyo/ex3_result_ignored.scala	value-discard	ok	
+taxonomy-pilot/kyo/ex3_result_ignored.scala	nonunit-statement	ok	
+taxonomy-pilot/kyo/ex3_result_ignored.scala	strictEquality	ok	
+taxonomy-pilot/kyo/ex3_result_ignored.scala	kyo-set	ok	
+taxonomy-pilot/kyo/ex3_result_ignored.scala	kyo-set+strictEquality	ok	
+taxonomy-pilot/kyo/ex4_effect_discarded.scala	none	ok	
+taxonomy-pilot/kyo/ex4_effect_discarded.scala	value-discard	ok	
+taxonomy-pilot/kyo/ex4_effect_discarded.scala	nonunit-statement	error	unused value of type Unit < kyo.Sync
+taxonomy-pilot/kyo/ex4_effect_discarded.scala	strictEquality	ok	
+taxonomy-pilot/kyo/ex4_effect_discarded.scala	kyo-set	error	unused value of type Unit < kyo.Sync
+taxonomy-pilot/kyo/ex4_effect_discarded.scala	kyo-set+strictEquality	error	unused value of type Unit < kyo.Sync
+error-kinds-check/cats-effect/f1_effect_discarded.scala	none	ok	
+error-kinds-check/cats-effect/f1_effect_discarded.scala	value-discard	ok	
+error-kinds-check/cats-effect/f1_effect_discarded.scala	nonunit-statement	error	unused value of type cats.effect.IO[Unit]
+error-kinds-check/cats-effect/f1_effect_discarded.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f1_effect_discarded.scala	kyo-set	error	unused value of type cats.effect.IO[Unit]
+error-kinds-check/cats-effect/f1_effect_discarded.scala	kyo-set+strictEquality	error	unused value of type cats.effect.IO[Unit]
+error-kinds-check/cats-effect/f10_timeout_not_firing.scala	none	ok	
+error-kinds-check/cats-effect/f10_timeout_not_firing.scala	value-discard	ok	
+error-kinds-check/cats-effect/f10_timeout_not_firing.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f10_timeout_not_firing.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f10_timeout_not_firing.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f10_timeout_not_firing.scala	kyo-set+strictEquality	ok	
+error-kinds-check/cats-effect/f11_resource_used_after_release.scala	none	ok	
+error-kinds-check/cats-effect/f11_resource_used_after_release.scala	value-discard	ok	
+error-kinds-check/cats-effect/f11_resource_used_after_release.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f11_resource_used_after_release.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f11_resource_used_after_release.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f11_resource_used_after_release.scala	kyo-set+strictEquality	ok	
+error-kinds-check/cats-effect/f2_nested_effect.scala	none	ok	
+error-kinds-check/cats-effect/f2_nested_effect.scala	value-discard	ok	
+error-kinds-check/cats-effect/f2_nested_effect.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f2_nested_effect.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f2_nested_effect.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f2_nested_effect.scala	kyo-set+strictEquality	ok	
+error-kinds-check/cats-effect/f3_typed_error_unhandled.scala	none	error	Found:    cats.data.EitherT[cats.effect.IO, errorkinds.catseffect.f3.NotFound, String]
+error-kinds-check/cats-effect/f3_typed_error_unhandled.scala	value-discard	error	Found:    cats.data.EitherT[cats.effect.IO, errorkinds.catseffect.f3.NotFound, String]
+error-kinds-check/cats-effect/f3_typed_error_unhandled.scala	nonunit-statement	error	Found:    cats.data.EitherT[cats.effect.IO, errorkinds.catseffect.f3.NotFound, String]
+error-kinds-check/cats-effect/f3_typed_error_unhandled.scala	strictEquality	error	Found:    cats.data.EitherT[cats.effect.IO, errorkinds.catseffect.f3.NotFound, String]
+error-kinds-check/cats-effect/f3_typed_error_unhandled.scala	kyo-set	error	Found:    cats.data.EitherT[cats.effect.IO, errorkinds.catseffect.f3.NotFound, String]
+error-kinds-check/cats-effect/f3_typed_error_unhandled.scala	kyo-set+strictEquality	error	Found:    cats.data.EitherT[cats.effect.IO, errorkinds.catseffect.f3.NotFound, String]
+error-kinds-check/cats-effect/f4_exception_instead_of_typed.scala	none	ok	
+error-kinds-check/cats-effect/f4_exception_instead_of_typed.scala	value-discard	ok	
+error-kinds-check/cats-effect/f4_exception_instead_of_typed.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f4_exception_instead_of_typed.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f4_exception_instead_of_typed.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f4_exception_instead_of_typed.scala	kyo-set+strictEquality	ok	
+error-kinds-check/cats-effect/f5_either_result_ignored.scala	none	ok	
+error-kinds-check/cats-effect/f5_either_result_ignored.scala	value-discard	ok	
+error-kinds-check/cats-effect/f5_either_result_ignored.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f5_either_result_ignored.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f5_either_result_ignored.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f5_either_result_ignored.scala	kyo-set+strictEquality	ok	
+error-kinds-check/cats-effect/f6_eithert_handler_misses_exception.scala	none	ok	
+error-kinds-check/cats-effect/f6_eithert_handler_misses_exception.scala	value-discard	ok	
+error-kinds-check/cats-effect/f6_eithert_handler_misses_exception.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f6_eithert_handler_misses_exception.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f6_eithert_handler_misses_exception.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f6_eithert_handler_misses_exception.scala	kyo-set+strictEquality	ok	
+error-kinds-check/cats-effect/f7_fiber_error_unobserved.scala	none	ok	
+error-kinds-check/cats-effect/f7_fiber_error_unobserved.scala	value-discard	ok	
+error-kinds-check/cats-effect/f7_fiber_error_unobserved.scala	nonunit-statement	ok	
+error-kinds-check/cats-effect/f7_fiber_error_unobserved.scala	strictEquality	ok	
+error-kinds-check/cats-effect/f7_fiber_error_unobserved.scala	kyo-set	ok	
+error-kinds-check/cats-effect/f7_fiber_error_unobserved.scala	kyo-set+strictEquality	ok	
+error-kinds-check/future/f1_effect_discarded.scala	none	ok	
+error-kinds-check/future/f1_effect_discarded.scala	value-discard	ok	
+error-kinds-check/future/f1_effect_discarded.scala	nonunit-statement	error	unused value of type scala.concurrent.Future[Unit]
+error-kinds-check/future/f1_effect_discarded.scala	strictEquality	ok	
+error-kinds-check/future/f1_effect_discarded.scala	kyo-set	error	unused value of type scala.concurrent.Future[Unit]
+error-kinds-check/future/f1_effect_discarded.scala	kyo-set+strictEquality	error	unused value of type scala.concurrent.Future[Unit]
+error-kinds-check/future/f10_timeout_keeps_running.scala	none	ok	
+error-kinds-check/future/f10_timeout_keeps_running.scala	value-discard	ok	
+error-kinds-check/future/f10_timeout_keeps_running.scala	nonunit-statement	ok	
+error-kinds-check/future/f10_timeout_keeps_running.scala	strictEquality	ok	
+error-kinds-check/future/f10_timeout_keeps_running.scala	kyo-set	ok	
+error-kinds-check/future/f10_timeout_keeps_running.scala	kyo-set+strictEquality	ok	
+error-kinds-check/future/f11_resource_closed_early.scala	none	ok	
+error-kinds-check/future/f11_resource_closed_early.scala	value-discard	ok	
+error-kinds-check/future/f11_resource_closed_early.scala	nonunit-statement	ok	
+error-kinds-check/future/f11_resource_closed_early.scala	strictEquality	ok	
+error-kinds-check/future/f11_resource_closed_early.scala	kyo-set	ok	
+error-kinds-check/future/f11_resource_closed_early.scala	kyo-set+strictEquality	ok	
+error-kinds-check/future/f2_nested_effect.scala	none	ok	
+error-kinds-check/future/f2_nested_effect.scala	value-discard	error	discarded non-Unit value of type scala.concurrent.Future[Unit]. Add `: Unit` to discard silently.
+error-kinds-check/future/f2_nested_effect.scala	nonunit-statement	ok	
+error-kinds-check/future/f2_nested_effect.scala	strictEquality	ok	
+error-kinds-check/future/f2_nested_effect.scala	kyo-set	error	discarded non-Unit value of type scala.concurrent.Future[Unit]. Add `: Unit` to discard silently.
+error-kinds-check/future/f2_nested_effect.scala	kyo-set+strictEquality	error	discarded non-Unit value of type scala.concurrent.Future[Unit]. Add `: Unit` to discard silently.
+error-kinds-check/future/f3_typed_error_unhandled.scala	none	warn	match may not be exhaustive.
+error-kinds-check/future/f3_typed_error_unhandled.scala	value-discard	warn	match may not be exhaustive.
+error-kinds-check/future/f3_typed_error_unhandled.scala	nonunit-statement	warn	match may not be exhaustive.
+error-kinds-check/future/f3_typed_error_unhandled.scala	strictEquality	warn	match may not be exhaustive.
+error-kinds-check/future/f3_typed_error_unhandled.scala	kyo-set	warn	match may not be exhaustive.
+error-kinds-check/future/f3_typed_error_unhandled.scala	kyo-set+strictEquality	warn	match may not be exhaustive.
+error-kinds-check/future/f4_exception_instead_of_typed.scala	none	ok	
+error-kinds-check/future/f4_exception_instead_of_typed.scala	value-discard	ok	
+error-kinds-check/future/f4_exception_instead_of_typed.scala	nonunit-statement	ok	
+error-kinds-check/future/f4_exception_instead_of_typed.scala	strictEquality	ok	
+error-kinds-check/future/f4_exception_instead_of_typed.scala	kyo-set	ok	
+error-kinds-check/future/f4_exception_instead_of_typed.scala	kyo-set+strictEquality	ok	
+error-kinds-check/future/f5_either_ignored.scala	none	ok	
+error-kinds-check/future/f5_either_ignored.scala	value-discard	ok	
+error-kinds-check/future/f5_either_ignored.scala	nonunit-statement	ok	
+error-kinds-check/future/f5_either_ignored.scala	strictEquality	ok	
+error-kinds-check/future/f5_either_ignored.scala	kyo-set	ok	
+error-kinds-check/future/f5_either_ignored.scala	kyo-set+strictEquality	ok	
+error-kinds-check/future/f6_too_broad_handler.scala	none	ok	
+error-kinds-check/future/f6_too_broad_handler.scala	value-discard	ok	
+error-kinds-check/future/f6_too_broad_handler.scala	nonunit-statement	ok	
+error-kinds-check/future/f6_too_broad_handler.scala	strictEquality	ok	
+error-kinds-check/future/f6_too_broad_handler.scala	kyo-set	ok	
+error-kinds-check/future/f6_too_broad_handler.scala	kyo-set+strictEquality	ok	
+error-kinds-check/future/f7_fire_and_forget.scala	none	ok	
+error-kinds-check/future/f7_fire_and_forget.scala	value-discard	ok	
+error-kinds-check/future/f7_fire_and_forget.scala	nonunit-statement	ok	
+error-kinds-check/future/f7_fire_and_forget.scala	strictEquality	ok	
+error-kinds-check/future/f7_fire_and_forget.scala	kyo-set	ok	
+error-kinds-check/future/f7_fire_and_forget.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f1_effect_discarded.scala	none	ok	
+error-kinds-check/kyo/f1_effect_discarded.scala	value-discard	ok	
+error-kinds-check/kyo/f1_effect_discarded.scala	nonunit-statement	error	unused value of type Unit < kyo.Sync
+error-kinds-check/kyo/f1_effect_discarded.scala	strictEquality	ok	
+error-kinds-check/kyo/f1_effect_discarded.scala	kyo-set	error	unused value of type Unit < kyo.Sync
+error-kinds-check/kyo/f1_effect_discarded.scala	kyo-set+strictEquality	error	unused value of type Unit < kyo.Sync
+error-kinds-check/kyo/f10_timeout_never_fires.scala	none	ok	
+error-kinds-check/kyo/f10_timeout_never_fires.scala	value-discard	ok	
+error-kinds-check/kyo/f10_timeout_never_fires.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f10_timeout_never_fires.scala	strictEquality	ok	
+error-kinds-check/kyo/f10_timeout_never_fires.scala	kyo-set	ok	
+error-kinds-check/kyo/f10_timeout_never_fires.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f11_resource_lifetime.scala	none	ok	
+error-kinds-check/kyo/f11_resource_lifetime.scala	value-discard	ok	
+error-kinds-check/kyo/f11_resource_lifetime.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f11_resource_lifetime.scala	strictEquality	ok	
+error-kinds-check/kyo/f11_resource_lifetime.scala	kyo-set	ok	
+error-kinds-check/kyo/f11_resource_lifetime.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f2_nested_effect.scala	none	ok	
+error-kinds-check/kyo/f2_nested_effect.scala	value-discard	ok	
+error-kinds-check/kyo/f2_nested_effect.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f2_nested_effect.scala	strictEquality	ok	
+error-kinds-check/kyo/f2_nested_effect.scala	kyo-set	ok	
+error-kinds-check/kyo/f2_nested_effect.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f3_typed_error_unhandled.scala	none	ok	
+error-kinds-check/kyo/f3_typed_error_unhandled.scala	value-discard	ok	
+error-kinds-check/kyo/f3_typed_error_unhandled.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f3_typed_error_unhandled.scala	strictEquality	ok	
+error-kinds-check/kyo/f3_typed_error_unhandled.scala	kyo-set	ok	
+error-kinds-check/kyo/f3_typed_error_unhandled.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f4_throw_instead_of_abort.scala	none	ok	
+error-kinds-check/kyo/f4_throw_instead_of_abort.scala	value-discard	ok	
+error-kinds-check/kyo/f4_throw_instead_of_abort.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f4_throw_instead_of_abort.scala	strictEquality	ok	
+error-kinds-check/kyo/f4_throw_instead_of_abort.scala	kyo-set	ok	
+error-kinds-check/kyo/f4_throw_instead_of_abort.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f5_error_value_ignored.scala	none	ok	
+error-kinds-check/kyo/f5_error_value_ignored.scala	value-discard	ok	
+error-kinds-check/kyo/f5_error_value_ignored.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f5_error_value_ignored.scala	strictEquality	ok	
+error-kinds-check/kyo/f5_error_value_ignored.scala	kyo-set	ok	
+error-kinds-check/kyo/f5_error_value_ignored.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f6_wrong_handler.scala	none	ok	
+error-kinds-check/kyo/f6_wrong_handler.scala	value-discard	ok	
+error-kinds-check/kyo/f6_wrong_handler.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f6_wrong_handler.scala	strictEquality	ok	
+error-kinds-check/kyo/f6_wrong_handler.scala	kyo-set	ok	
+error-kinds-check/kyo/f6_wrong_handler.scala	kyo-set+strictEquality	ok	
+error-kinds-check/kyo/f7_unobserved_fiber.scala	none	ok	
+error-kinds-check/kyo/f7_unobserved_fiber.scala	value-discard	ok	
+error-kinds-check/kyo/f7_unobserved_fiber.scala	nonunit-statement	ok	
+error-kinds-check/kyo/f7_unobserved_fiber.scala	strictEquality	ok	
+error-kinds-check/kyo/f7_unobserved_fiber.scala	kyo-set	ok	
+error-kinds-check/kyo/f7_unobserved_fiber.scala	kyo-set+strictEquality	ok	
