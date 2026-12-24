@@ -2,6 +2,7 @@
 //> using dep org.typelevel::cats-effect:3.7.1
 
 // Szenario 2: Fehler nur als Exception im IO, nicht im Typ.
+// Frage: Was passiert mit einem Fehler, den der Typ nicht kennt? (Gegenprobe, Grenze des Typsystems)
 //
 // Erwartet: kompiliert. Zur Runtime bricht das Programm mit NoSuchElementException ab.
 //           Der Typ IO[Order] sagt nichts über den konkreten Fehler (nur das allgemeine Throwable,

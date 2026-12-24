@@ -2,6 +2,7 @@
 //> using dep io.getkyo::kyo-core:1.0.0-RC7
 
 // Szenario 2: Fehler nur als Exception, nicht im Typ.
+// Frage: Was passiert mit einem Fehler, den der Typ nicht kennt? (Gegenprobe, Grenze des Typsystems)
 //
 // Erwartet: kompiliert. Zur Runtime bricht das Programm mit NoSuchElementException ab.
 //           Der Typ `Order < Sync` sagt nichts über den Fehler. Klasse: Runtime ohne Hinweis.
