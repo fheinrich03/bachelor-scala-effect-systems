@@ -2,7 +2,7 @@
 
 // Entwurf (2026-12-24, von Claude nach Felix' Vorgabe formuliert; Felix überarbeitet).
 // Grundlage: method/evaluation-framework.md Abschnitt 4, Pilot in test/taxonomy-pilot/.
-// Die Taxonomie-Entscheidungen E1–E6 sind noch offen; was hier steht, ist vorläufig.
+// Taxonomie-Entscheidungen E1–E6 am 2026-12-24 getroffen. Offen: Einbauregel-Tabelle und Stufen der Umgebungsfehler (nach der Fachlogik).
 
 == Ausgangshypothese
 
@@ -21,6 +21,86 @@ _wie_ der Fehler auffällt. Ein gutes Ergebnis heißt: Möglichst viele Fehler l
 sichtbaren Klasse. „Typsicherer“ bedeutet in dieser Arbeit konkret, dass mehr Fehler früher oder
 sichtbarer auffallen.
 
+Ein Testfall verbindet zwei Arten von Fehlern:
+
+- Ein _Umgebungsfehler_ hat seine Ursache außerhalb des Programms, etwa beim Client, in der Datenbank
+  oder im Netzwerk. Er tritt auch bei korrektem Code auf, zum Beispiel eine unbekannte Bestell-ID oder
+  eine abgebrochene Datenbankverbindung.
+- Ein _Entwicklerfehler_ ist ein Fehler im Code selbst, zum Beispiel ein Fehler, der nicht behandelt
+  wird, oder ein Ergebnis, das verworfen wird.
+
+Geprüft wird, wann ein Entwicklerfehler auffällt, wenn der zugehörige Umgebungsfehler eintritt.
+// Begriffe festgelegt 2026-12-24 (Felix). Liste der Entwicklerfehler und Belege: notes/typical-error-kinds.md.
+// Kein Glossar-Eintrag (Felix 2026-12-24): eigene Definitionen dieser Arbeit. Abgrenzung zu mistake/fault/failure: ieee_610_12_1990 in candidates.bib.
+
+=== Testfälle <test-cases>
+
+Das Vorgehen lehnt sich an #cite(<gao_bird_barr_2017>, form: "prose") an. Sie nehmen JavaScript-Code
+mit einem bekannten Bug, ergänzen von Hand Typannotationen und prüfen, ob Flow oder TypeScript den Bug
+melden. Das Ergebnis ist der Anteil der Bugs, den ein Typsystem erkannt hätte; bei ihnen 15 %. Das
+untypisierte JavaScript ist dort der Ausgangspunkt. In dieser Arbeit übernehmen Futures diese Rolle:
+Sie sind der Nullpunkt, an dem Cats Effect und Kyo gemessen werden. Der Wert des Vergleichs ist, wie
+viele typische Entwicklerfehler Cats Effect und Kyo früher oder sichtbarer machen als Futures, und wie
+viel Code das kostet.
+
+Anders als bei Gao et al. stammen die Fehler nicht aus echten Projekten, sondern werden gezielt in
+korrekten Code eingebaut. Vorbild dafür ist Mutation Testing: Fehler werden „deliberately seeded into
+the original program, by simple syntactic changes“, jede Änderung ergibt ein eigenes fehlerhaftes
+Programm, einen Mutanten @jia_harman_2011. Die eingebauten Fehler sollen dabei „the mistakes that
+programmers often make“ darstellen @jia_harman_2011. Hier entspricht jeder Entwicklerfehler einem
+Mutanten. Gemessen wird aber nicht, ob eine Test-Suite ihn findet, sondern in welcher Fehlerklasse er
+auffällt.
+
+Dass die Entwicklerfehler typisch sind, ist durch eine Recherche in der Dokumentation der
+Bibliotheken, in Issue-Trackern und auf Stack Overflow belegt. Jeder Entwicklerfehler muss außerdem in
+den verwendeten Versionen auftreten können; das wurde mit je einem kleinen Programm pro Bibliothek
+geprüft.
+// Liste und Belege: notes/typical-error-kinds.md (F1, F2, F3, F4, F6, F7, F10, F11, F5 unter Vorbehalt).
+// Prüfung: test/error-kinds-check/. Vor dem Zitieren die Belege ohne ✓ prüfen. Ggf. Tabelle der Entwicklerfehler hier einfügen.
+
+Damit die Varianten vergleichbar bleiben, wird jeder Entwicklerfehler nach derselben Regel eingebaut:
+an derselben Stelle der Fachlogik, mit der kleinsten Änderung, die den Fehler erzeugt, und ohne die
+Signatur der betroffenen Methode zu ändern. Die kleinste Änderung folgt der Annahme des Mutation
+Testing, dass Programmierer „tend to develop programs close to the correct version“ (Competent
+Programmer Hypothesis) @jia_harman_2011. Für jeden Entwicklerfehler und jede Bibliothek ist die
+genaue Form vor der Messung festgelegt.
+// Tabelle der Formen je Entwicklerfehler und Bibliothek folgt nach der Fachlogik (03.01.).
+
+=== Umgebungsfehler <environment-failures>
+
+Das Exposé nennt fünf erwartete Fehler aus der Domäne eines HTTP-Dienstes mit Datenbank. Sie werden
+übernommen und an drei Stellen präzisiert:
+
+- *Verbindungsabbruch:* Die Datenbank ist nicht erreichbar.
+- *Ungültiger Request-Body:* Der Client schickt ungültiges JSON. Das Exposé nennt das
+  „Serialisierungsfehler“. Der Name wird geändert, weil PostgreSQL mit _serialization failure_ einen
+  Konflikt zwischen Transaktionen bezeichnet @postgres_transaction_iso.
+- *Nicht gefundene Ressource:* Eine Bestellung mit der angefragten ID existiert nicht. Streng genommen
+  ist das ein erwartetes Ergebnis der Fachlogik und kein Ausfall der Umgebung.
+- *Nebenläufigkeitskonflikt:* Zwei Anfragen ändern gleichzeitig dieselbe Bestellung. Damit dabei
+  überhaupt ein Fehler entsteht, trägt jede Bestellung eine Versionsnummer. In der Standardeinstellung
+  von PostgreSQL (Read Committed) wartet das zweite Update sonst einfach und überschreibt das erste
+  ohne Fehler @postgres_transaction_iso.
+- *Timeout:* Eine Datenbankabfrage dauert zu lange.
+
+Neu hinzu kommen zwei Umgebungsfehler:
+
+- *Constraint-Verletzung:* Die Datenbank lehnt einen Datensatz ab, etwa eine doppelte Bestellnummer.
+  Geprüft wird, ob der Fehler der Datenbank in einen Fehler der Fachlogik übersetzt wird.
+- *Erschöpfter Connection-Pool:* Alle Verbindungen zur Datenbank sind belegt. Das macht sichtbar, wenn
+  Verbindungen nicht freigegeben werden.
+
+Für keinen dieser Fehler wurde eine Studie gefunden, die ihn als besonders häufig ausweist. Die Liste
+erhebt deshalb nicht den Anspruch, die häufigsten Fehler zu enthalten, sondern je einen typischen
+Vertreter der Fehler eines solchen Dienstes. Gestützt wird das Vorgehen durch die Beobachtung, dass
+Ausfälle oft nicht vom externen Fehler selbst kommen, sondern von seiner Behandlung im Code: In 92 %
+der katastrophalen Ausfälle, die #cite(<yuan_2014>, form: "prose") untersucht haben, war die Ursache
+„incorrect handling of non-fatal errors explicitly signaled in software“. Genau diese Verbindung aus
+Umgebungsfehler und Entwicklerfehler prüft die Taxonomie.
+// Abweichung vom Exposé: method/expose-deviations.md Abschnitt 3. Recherche: orga/review-2026-12-24-taxonomy.md Abschnitt 3.
+// Yuan et al. untersuchen verteilte Systeme (HDFS, Cassandra u. a.), nicht CRUD-Dienste; in der Validität erwähnen.
+// Auslöser und Stufen je Umgebungsfehler: method/evaluation-framework.md E4 (Stufen offen).
+
 === Fehlerklassen
 
 Von gut nach schlecht:
@@ -36,6 +116,16 @@ Sie liegt außerhalb der Fehlerarten nach #cite(<cardelli2004>, form: "prose"): 
 so, wie es geschrieben ist, es tritt also kein Execution Error auf. Falsch ist es trotzdem.
 
 // Abweichung vom Exposé, siehe method/expose-deviations.md Abschnitt 2 (Status vorläufig).
+
+Für die Zuordnung gelten feste Regeln:
+
+- Das allgemeine `Throwable`, das jeder `Future` und jedes `IO` tragen kann, zählt nicht als
+  Typ-Hinweis. Es steht überall und sagt deshalb nichts über den konkreten Fehler.
+- Eine Warnung des Compilers zählt nur dann als Compile-Time, wenn das Kompilieren mit den festgelegten
+  Einstellungen abbricht (@compiler-flags).
+- Ein Fehler gilt als behandelt, wenn er zu einer festgelegten Antwort führt, etwa einer Meldung oder
+  einem HTTP-Status. Ihn nur zu verwerfen, ist keine Behandlung.
+// Entscheidungen E2.1–E2.3, 2026-12-24 (method/evaluation-framework.md).
 
 === Compiler-Einstellungen <compiler-flags>
 
@@ -61,12 +151,52 @@ allen Varianten gleich ist, betrifft das vor allem dieselben Domänentypen. Dies
 Code-Umfang getrennt ausgewiesen.
 
 Wie stark das Ergebnis von den einzelnen Einstellungen abhängt, wurde an allen Programmen des Pilots und
-der Prüfung der Fehlerarten getestet: jede Einstellung einzeln und alle zusammen. Nur das Verwerfen eines
+der Prüfung der Entwicklerfehler getestet: jede Einstellung einzeln und alle zusammen. Nur das Verwerfen eines
 Effekts als Anweisung (Szenario 4) fällt durch `-Wnonunit-statement` beim Kompilieren auf, in allen drei
 Bibliotheken. `-Wvalue-discard` ändert nur einen Fall bei Futures, `-language:strictEquality` keinen.
-// Quelle: test/flag-matrix.sh, test/flag-matrix-result.tsv (2026-12-24). Prüfung der Fehlerarten: test/error-kinds-check/.
+// Quelle: test/flag-matrix.sh, test/flag-matrix-result.tsv (2026-12-24). Prüfung der Entwicklerfehler: test/error-kinds-check/.
 // Entscheidung Felix 2026-12-24: strictEquality für alle Varianten. Sensitivitätsanalyse: test/flag-matrix.sh.
 // Entscheidung E3, 2026-12-24 (method/evaluation-framework.md). Alternative -Wall -Werror verworfen, weil sie über beide Dokus hinausgeht.
+
+=== Kodierung der Fehler <error-encoding>
+
+Jede Variante kodiert Fehler so, wie es die Dokumentation der Bibliothek zeigt:
+
+- *Futures:* Ein Fehler lässt den Future mit einer Exception fehlschlagen. Das ist der Weg, den die
+  Scala-Dokumentation beschreibt: Wirft die Berechnung eine Exception, „we say that the Future was
+  failed with that exception“ @scala_futures. Der Typ `Future[Order]` zeigt den Fehler nicht.
+- *Cats Effect:* zweimal gemessen, einmal mit Exceptions im `IO` und einmal mit dem Fehlertyp in
+  `EitherT[IO, NotFound, Order]`. Typelevel selbst rät inzwischen davon ab, `EitherT` mit
+  Bibliotheken für Nebenläufigkeit wie fs2 zu kombinieren, weil „the practical outcomes can be very
+  unintuitive“ @spiewak_2025_mtl. Die Variante mit `EitherT` wird trotzdem in allen Stufen gemessen,
+  denn genau diesen Monad-Transformer-Aufwand untersucht die Arbeit. Ab Stufe 3 (parallele Ausführung)
+  ist ihr Ergebnis vor diesem Hintergrund zu lesen.
+  // Der Blog empfiehlt als Alternative Cats MTL 1.6.0 („without requiring complex monad transformers“). Entscheidung Felix offen.
+- *Kyo:* Der Fehlertyp steht als `Abort[NotFound]` im Effekttyp.
+
+Auch bei Futures lässt sich der Fehlertyp mit `EitherT` nachrüsten. Die Cats-Dokumentation zeigt
+`EitherT` sogar an einem Beispiel mit `Future[Either[String, Double]]` @cats_eithert. Die Auswertung
+unterscheidet deshalb, ob eine Bibliothek einen Entwicklerfehler von sich aus sichtbar macht oder ob
+man den Fehlertyp selbst ergänzen muss, und wie viel Code das kostet.
+// Entscheidung Felix 2026-12-24: Futures mit Exception (Variante B). Future + EitherT nicht gemessen: gleiche EitherT-API wie bei CE, Aufwand dort ablesbar. Auswertungsfragen: method/evaluation-framework.md, Abschnitt 4 „Auswertung: erzwungen oder nachrüstbar“.
+// Der Pilot nutzte für Futures noch Future[Either] (siehe unten), das ist dort als Gegenstück zu IO[Either] beabsichtigt.
+
+=== Ablauf der Messung <measurement-procedure>
+
+Jede Kombination aus Entwicklerfehler und Umgebungsfehler lässt sich ohne Änderung am Code
+nachvollziehen:
+
+- Jeder Entwicklerfehler liegt als eigene kleine Datei vor. Sie enthält nur die geänderte Methode, die
+  die korrekte Methode der Anwendung ersetzt.
+- Fehler, die zur Runtime auffallen, prüft eine Test-Suite: Sie startet die Anwendung mit dem
+  Entwicklerfehler, löst den passenden Umgebungsfehler aus und hält fest, wie das Programm reagiert.
+- Ob ein Entwicklerfehler schon beim Kompilieren auffällt, prüft ein Skript. Es kompiliert jede Datei
+  mit und ohne die festgelegten Einstellungen.
+
+Ein Werkzeug, das Kompilierfehler innerhalb der Test-Suite prüft (`compileErrors` in munit), wurde
+verworfen: Es meldet nur Typfehler, nicht die Fehler, die erst durch die Einstellungen in
+@compiler-flags entstehen. Grenzfälle der Zuordnung werden mit Begründung protokolliert.
+// Entscheidung E5, 2026-12-24. Test zu compileErrors: test/munit-compile-errors-check/.
 
 == Pilot zur Fehlerklassen-Taxonomie <pilot>
 
@@ -111,7 +241,15 @@ würde ein Bestellsystem „bestellt“ melden, ohne zu prüfen, ob es den Artik
   Der Compiler meldet trotzdem keinen Fehler, weil `KyoApp` unbehandelte Fehler am Programmrand annimmt.
   Das Programm stürzt mit `NotFound(42)` ab. Klasse: Runtime mit Typ-Hinweis, denn der Typ hat den Fehler
   angekündigt.
-  // Beleg: KyoApp.scala, Tag v1.0.0-RC7 (run nimmt Abort[Any] an); vor dem Zitieren als Quelle aufnehmen.
+
+  Das widerspricht der README von Kyo in derselben Version. Dort heißt es: „an error path left
+  unhandled does not compile“ @kyo_readme_rc7. Ein eigener Test ist anders ausgefallen: Ein Programm,
+  das einen `Abort[NotFound]` bis zu `KyoApp` durchreicht, kompiliert und stürzt erst zur Runtime ab.
+  Die README des Moduls kyo-core nennt den Grund: Der `run`-Block nimmt `A < (Async & Scope & Abort[Any])`
+  an @kyo_core_readme. Die Aussage stimmt nur, wenn ein Wert ohne `KyoApp` ausgeführt wird: `.eval`
+  verweigert der Compiler, solange `Abort` im Typ steht. Am Programmrand ist Cats Effect damit strenger,
+  denn `IOApp` verlangt ein `IO[Unit]` (Szenario 3b).
+  // Test: test/program-boundary-check/ (kyo-app kompiliert, kyo-eval und ce-ioapp nicht), 2026-12-24.
 - *Cats Effect* (`IO[Either[NotFound, Order]]`): Der Fehler ist nur ein Wert im `IO`, nämlich
   `Left(NotFound(42))`. Aus Sicht von `IO` ist alles gut gegangen. Die Funktion `_ => …` verwirft das
   `Either` und damit auch den Fehler. Die ganze Zeile hat den Typ `IO[Unit]`, der Fehler steht danach also

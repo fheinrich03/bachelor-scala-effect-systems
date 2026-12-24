@@ -18,12 +18,6 @@
   urldate = {2026-12-17}
 }
 
-@online{scala_futures,
-  author  = {Haller, Philipp and Prokopec, Aleksandar and Miller, Heather and Klang, Viktor and Kuhn, Roland and Jovanovic, Vojin},
-  title   = {Futures and Promises},
-  url     = {https://docs.scala-lang.org/overviews/core/futures.html},
-  urldate = {2026-12-17}
-}
 
 % --- Monad Transformer ------------------------------------------------------
 
@@ -46,12 +40,6 @@
   urldate = {2026-12-17}
 }
 
-@online{cats_eithert,
-  author  = {{Typelevel}},
-  title   = {Cats Documentation: {EitherT}},
-  url     = {https://typelevel.org/cats/datatypes/eithert.html},
-  urldate = {2026-12-17}
-}
 
 % --- Cats Effect ------------------------------------------------------------
 
@@ -71,13 +59,6 @@
 
 % --- Kyo (Stand v1.0.0-RC7) ---------------------------------------------------
 
-@online{kyo_core_readme,
-  author  = {{getkyo/kyo}},
-  title   = {kyo-core, Version 1.0.0-RC7},
-  year    = {2026},
-  url     = {https://github.com/getkyo/kyo/blob/v1.0.0-RC7/kyo-core/README.md},
-  urldate = {2026-12-17}
-}
 
 @online{kyo_examples,
   author  = {{getkyo/kyo}},
@@ -145,14 +126,6 @@
 % Über Crossref geprüft (2026-12-22).
 
 % Methodik als Vorlage: echte Bugs nachstellen und prüfen, ob der Type-Checker sie findet.
-@inproceedings{gao_bird_barr_2017,
-  author    = {Gao, Zheng and Bird, Christian and Barr, Earl T.},
-  title     = {To Type or Not to Type: Quantifying Detectable Bugs in {JavaScript}},
-  booktitle = {2017 IEEE/ACM 39th International Conference on Software Engineering (ICSE)},
-  pages     = {758--769},
-  year      = {2017},
-  doi       = {10.1109/ICSE.2017.75}
-}
 
 % Geprüft 2026-12-24: README (Modes, CI-Mode = fatal warnings, Standard) und ScalacOptions.default in typelevel/scalac-options.
 % Beleg für E3 (Compiler-Flags): strenge Warnungen + -Werror sind im Typelevel-Ökosystem Standard.
@@ -163,4 +136,16 @@
   version  = {0.5.7},
   url      = {https://github.com/typelevel/sbt-tpolecat},
   urldate  = {2026-12-24}
+}
+
+% Geprüft 2026-12-24 am Text des Standards (S. 31/32 und Eintrag „mistake“): mistake = „A human action that produces an
+% incorrect result.“ Note: „The fault tolerance discipline distinguishes between the human action (a mistake), its manifestation
+% (a hardware or software fault), the result of the fault (a failure), and the amount by which the result is incorrect (the error).“
+% Möglicher Beleg für „Entwicklerfehler“ (≈ mistake, im Code als fault). Standard ist zurückgezogen, Nachfolger ISO/IEC/IEEE 24765 (nicht geprüft).
+@standard{ieee_610_12_1990,
+  organization = {{IEEE}},
+  title        = {IEEE Standard Glossary of Software Engineering Terminology},
+  number       = {IEEE Std 610.12-1990},
+  year         = {1990},
+  doi          = {10.1109/IEEESTD.1990.101064}
 }
